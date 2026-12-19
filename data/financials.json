@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "unit": "VND billion",
+  "accountingBasis": "VAS",
+  "scope": "consolidated",
+  "period": "annual",
+  "coverageNote": "Historical FY2023–FY2024 dataset. Both years taken from 2024 consolidated reports. Figures rounded to whole VND billions; not a live feed.",
+  "companies": [
+    {
+      "ticker": "FPT",
+      "name": "FPT Corporation",
+      "sector": "Technology & telecom",
+      "financials": [
+        {
+          "year": 2023,
+          "revenue": 52618,
+          "grossProfit": 20320,
+          "netProfit": 7788,
+          "assets": 60283,
+          "liabilities": 30350,
+          "equity": 29933,
+          "currentAssets": 36706,
+          "currentLiabilities": 29652,
+          "operatingCashFlow": 9517,
+          "sources": [
+            {
+              "label": "2024 annual report · PDF pp. 148–155 · FPTS mirror",
+              "url": "https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"
+            },
+            {
+              "label": "FPT investor report library",
+              "url": "https://fpt.com/en/ir/report?tab=0"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "revenue": 62849,
+          "grossProfit": 23698,
+          "netProfit": 9427,
+          "assets": 72000,
+          "liabilities": 36272,
+          "equity": 35728,
+          "currentAssets": 45536,
+          "currentLiabilities": 34836,
+          "operatingCashFlow": 11704,
+          "sources": [
+            {
+              "label": "2024 annual report · PDF pp. 148–155 · FPTS mirror",
+              "url": "https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"
+            },
+            {
+              "label": "FPT investor report library",
+              "url": "https://fpt.com/en/ir/report?tab=0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "VNM",
+      "name": "Vinamilk",
+      "sector": "Consumer staples · dairy",
+      "financials": [
+        {
+          "year": 2023,
+          "revenue": 60369,
+          "grossProfit": 24545,
+          "netProfit": 9019,
+          "assets": 52673,
+          "liabilities": 17648,
+          "equity": 35026,
+          "currentAssets": 35936,
+          "currentLiabilities": 17139,
+          "operatingCashFlow": 7887,
+          "sources": [
+            {
+              "label": "2024 audited consolidated VAS report · PDF pp. 7–12 · 24HMoney mirror",
+              "url": "https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"
+            },
+            {
+              "label": "Report listing · published March 2025",
+              "url": "https://24hmoney.vn/report/52998/financialstatements"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "revenue": 61783,
+          "grossProfit": 25590,
+          "netProfit": 9453,
+          "assets": 55049,
+          "liabilities": 18875,
+          "equity": 36174,
+          "currentAssets": 37554,
+          "currentLiabilities": 18460,
+          "operatingCashFlow": 9686,
+          "sources": [
+            {
+              "label": "2024 audited consolidated VAS report · PDF pp. 7–12 · 24HMoney mirror",
+              "url": "https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"
+            },
+            {
+              "label": "Report listing · published March 2025",
+              "url": "https://24hmoney.vn/report/52998/financialstatements"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ticker": "HPG",
+      "name": "Hòa Phát Group",
+      "sector": "Materials · steel",
+      "financials": [
+        {
+          "year": 2023,
+          "revenue": 118953,
+          "grossProfit": 12938,
+          "netProfit": 6800,
+          "assets": 187783,
+          "liabilities": 84946,
+          "equity": 102836,
+          "currentAssets": 82716,
+          "currentLiabilities": 71513,
+          "operatingCashFlow": 8643,
+          "sources": [
+            {
+              "label": "2024 annual report · consolidated statements · PDF pp. 99–105",
+              "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"
+            }
+          ]
+        },
+        {
+          "year": 2024,
+          "revenue": 138855,
+          "grossProfit": 18498,
+          "netProfit": 12020,
+          "assets": 224490,
+          "liabilities": 109842,
+          "equity": 114647,
+          "currentAssets": 86674,
+          "currentLiabilities": 75225,
+          "operatingCashFlow": 6608,
+          "sources": [
+            {
+              "label": "2024 annual report · consolidated statements · PDF pp. 99–105",
+              "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

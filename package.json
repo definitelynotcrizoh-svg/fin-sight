@@ -1,0 +1,10 @@
+{
+  "name": "fin-sight",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An explainable financial statement explorer for Vietnamese listed companies.",
+  "type": "module",
+  "scripts": { "start": "node scripts/serve.mjs", "build": "node scripts/build.mjs", "test": "node --test && node scripts/build.mjs --check" },
+  "engines": { "node": ">=22" },
+  "license": "MIT"
+}
