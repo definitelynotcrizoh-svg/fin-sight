@@ -1,5 +1,9 @@
 # Fin Sight
 
+[Launch the terminal](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) · [Explore the homepage](https://definitelynotcrizoh-svg.github.io/fin-sight/)
+
+Fin Sight is an independent student project. The visual design draws on the [Fiscal Terminal product page](https://fiscal.ai/products/terminal/). The code, generated garden artwork and research dataset were assembled separately. There is no Fiscal integration or affiliation.
+
 A financial statement analysis web app for Vietnamese listed companies. Explore FPT, Vinamilk (VNM), and Hòa Phát (HPG), compare their fundamentals, and trace the figures back to company reports.
 
 Built as a first-year university fintech project using **HTML, CSS, and plain JavaScript**. No API keys, database, paid data feed, or npm dependencies are needed.
@@ -7,14 +11,18 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 ## What it does
 
 - Company dashboard with annual revenue, profit, margins and return on equity.
-- Revenue/profit charts and selected income statement, balance sheet and operating cash flow lines.
+- Source-linked income statements, balance sheets, cash flows, ratios, segment summaries and custom ratios.
+- Historical ownership, annual meeting announcements, dividend cash flows and management targets versus actuals.
+- Company search with / or Cmd/Ctrl + K, a screener, watchlist and saved notes.
+- Three-year user scenarios, interactive annual charts and links to market and ETF providers.
 - Side-by-side comparisons, sortable by revenue, growth, margin and ROE.
 - Transparent formulas and source links for each company-year.
 - CSV export, JSON dataset download, and validated custom JSON import.
 - Responsive layout, keyboard navigation, and readable tables alongside charts.
+- Filtered screen exports include only the selected year and matching companies. Company exports include all years.
 - Automated tests for accounting calculations, edge cases and data quality.
 
-**Data scope:** six company-year records covering **2023–2024**, taken from the consolidated VAS statements in the 2024 reports. Values are rounded to whole **VND billions**. This is historical data, not the latest available reporting period. There is no automatic refresh or live stock-price feed. See [data provenance](docs/DATA.md).
+**Data scope:** nine company-year records covering **2023–2025**, each with 22 consolidated VAS figures from 2024 and 2025 filings. Values are rounded to whole **VND billions**. This is historical data, not the latest available reporting period. There is no automatic refresh or live stock-price feed. See [data provenance](docs/DATA.md).
 
 ## Run locally
 
@@ -49,7 +57,9 @@ python3 -m http.server 4173 --bind 127.0.0.1
 ## Project structure
 
 ```text
-index.html             Page structure and methodology
+index.html             Page shell and local bundle loader
+garden.jpg             Generated homepage artwork
+src/research.js        Filing page map and supplemental issuer research
 styles.css             Responsive visual design
 src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
@@ -103,9 +113,9 @@ The `.nojekyll` file disables Jekyll processing. The GitHub Actions test workflo
 
 ## Limits and next steps
 
-This release is a browser-based analysis application, with a manually maintained public dataset. It does not include authentication, a backend API, automated PDF parsing, full statement reproduction, valuation, forecasting or investment recommendations. The fonts are optionally loaded from Google Fonts; system fonts work when unavailable. Custom financial data is processed locally and is not uploaded.
+This release is a browser-based analysis application, with a manually maintained public dataset. Notes and watchlists use local browser storage. Scenarios are hypothetical. Coverage excludes automated market feeds, cloud accounts, transcripts, analyst consensus, private AI models and complete statement reproduction. Quotes and ETF data open on external sites. The fonts are optionally loaded from Google Fonts; system fonts work when unavailable. Custom financial data is processed locally and is not uploaded.
 
-Good next milestones are adding 2025 statements, expanding one industry for more meaningful peer comparisons, a Vietnamese interface, and a licensed data-provider integration with a Python/SQLite backend. Keep each milestone small enough to explain and test. See the [student project guide](docs/PROJECT_GUIDE.md).
+Good next milestones are adding 2022 statements, expanding one industry for more meaningful peer comparisons, a Vietnamese interface, and a licensed data-provider integration with a Python/SQLite backend. Keep each milestone small enough to explain and test. See the [student project guide](docs/PROJECT_GUIDE.md).
 
 ## License
 

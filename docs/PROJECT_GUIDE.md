@@ -6,7 +6,7 @@ How can an accessible web application turn published financial statements from V
 
 ## What you should understand before presenting
 
-1. **HTML:** the page sections, controls and table containers in `index.html`.
+1. **HTML:** the page shell in `index.html` and the HTML templates in `src/app.js`.
 2. **CSS:** how grid layouts become single-column layouts on smaller screens.
 3. **JavaScript data:** arrays hold companies and annual records; objects name each field.
 4. **Functions:** `analyze()` selects a company-year; `metrics()` calculates financial ratios.
@@ -19,7 +19,10 @@ How can an accessible web application turn published financial statements from V
 ## Five-minute demo
 
 - Explain the question and why you chose the Vietnamese market.
-- Open FPT for FY2024 and point out revenue, profit and growth.
+- Select Get Started Free. In Financials, open FPT’s FY2025 net revenue and follow the source to PDF page 12.
+- In Ratios, select 28.27% for return on equity. Trace net profit and both equity balances.
+- In Screener, set a 15% minimum net margin for 2025. Only FPT passes.
+- In Modeling, change the growth assumption and explain why a scenario differs from management guidance.
 - Show the formula for ROE and explain why average equity is used.
 - Compare FPT, VNM and HPG; explain why different sectors limit direct rankings.
 - Open a source report and locate a financial-statement line.
@@ -35,7 +38,7 @@ Problem and intended users; requirements; source selection; data model; applicat
 
 | Milestone | What you learn | Completion criterion |
 | --- | --- | --- |
-| Add 2025 | Reading reports, provenance, JSON | Three sourced new records; calculations and tests pass |
+| Extend the panel | Reading reports and JSON | Add a fourth issuer and check every displayed source link |
 | Add 2022 | Comparative data and averages | FY2023 growth/ROA/ROE become available |
 | Vietnamese labels | UI copy and locale formatting | Language switch covers controls, formulas and number display |
 | Same-industry peers | Analytical comparability | At least three companies from one industry, with sector filter |

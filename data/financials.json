@@ -4,7 +4,7 @@
   "accountingBasis": "VAS",
   "scope": "consolidated",
   "period": "annual",
-  "coverageNote": "Historical FY2023–FY2024 dataset. Both years taken from 2024 consolidated reports. Figures rounded to whole VND billions; not a live feed.",
+  "coverageNote": "Historical FY2023–FY2025. FY2023 is the comparative column in the FY2024 filing. Rounded to VND billions.",
   "companies": [
     {
       "ticker": "FPT",
@@ -22,9 +22,22 @@
           "currentAssets": 36706,
           "currentLiabilities": 29652,
           "operatingCashFlow": 9517,
+          "sales": 52625,
+          "deductions": 7,
+          "cost": 32298,
+          "interest": 833,
+          "selling": 5243,
+          "operatingProfit": 9112,
+          "pretax": 9203,
+          "cash": 8279,
+          "inventory": 1593,
+          "capex": -3978,
+          "investing": -6548,
+          "financing": -1168,
+          "dividends": -2931,
           "sources": [
             {
-              "label": "2024 annual report · PDF pp. 148–155 · FPTS mirror",
+              "label": "2024 annual report · PDF pp. 148–156 · FPTS mirror",
               "url": "https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"
             },
             {
@@ -44,14 +57,58 @@
           "currentAssets": 45536,
           "currentLiabilities": 34836,
           "operatingCashFlow": 11704,
+          "sales": 62963,
+          "deductions": 114,
+          "cost": 39150,
+          "interest": 552,
+          "selling": 6116,
+          "operatingProfit": 11025,
+          "pretax": 11070,
+          "cash": 9315,
+          "inventory": 1857,
+          "capex": -3275,
+          "investing": -8462,
+          "financing": -2198,
+          "dividends": -3292,
           "sources": [
             {
-              "label": "2024 annual report · PDF pp. 148–155 · FPTS mirror",
+              "label": "2024 annual report · PDF pp. 148–156 · FPTS mirror",
               "url": "https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"
             },
             {
               "label": "FPT investor report library",
               "url": "https://fpt.com/en/ir/report?tab=0"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "revenue": 70113,
+          "grossProfit": 25889,
+          "netProfit": 11232,
+          "assets": 88142,
+          "liabilities": 44394,
+          "equity": 43748,
+          "currentAssets": 58137,
+          "currentLiabilities": 41525,
+          "operatingCashFlow": 10136,
+          "sales": 70208,
+          "deductions": 95,
+          "cost": 44224,
+          "interest": 810,
+          "selling": 7563,
+          "operatingProfit": 12952,
+          "pretax": 13044,
+          "cash": 10522,
+          "inventory": 2194,
+          "capex": -5098,
+          "investing": -11625,
+          "financing": 2801,
+          "dividends": -4574,
+          "sources": [
+            {
+              "label": "2025 consolidated financial statements · PDF pp. 8–14",
+              "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2445606/20260319%20-%20FPT%20-%20Audited%20Consolidated%20Financial%20Statements%20for%202025.pdf#page=8"
             }
           ]
         }
@@ -73,9 +130,22 @@
           "currentAssets": 35936,
           "currentLiabilities": 17139,
           "operatingCashFlow": 7887,
+          "sales": 60479,
+          "deductions": 110,
+          "cost": 35824,
+          "interest": 354,
+          "selling": 13018,
+          "operatingProfit": 10904,
+          "pretax": 10968,
+          "cash": 2912,
+          "inventory": 6128,
+          "capex": -1580,
+          "investing": -2989,
+          "financing": -4293,
+          "dividends": -8152,
           "sources": [
             {
-              "label": "2024 audited consolidated VAS report · PDF pp. 7–12 · 24HMoney mirror",
+              "label": "2024 audited consolidated VAS report · PDF pp. 7–13 · 24HMoney mirror",
               "url": "https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"
             },
             {
@@ -95,14 +165,58 @@
           "currentAssets": 37554,
           "currentLiabilities": 18460,
           "operatingCashFlow": 9686,
+          "sales": 61824,
+          "deductions": 41,
+          "cost": 36192,
+          "interest": 279,
+          "selling": 13358,
+          "operatingProfit": 11594,
+          "pretax": 11600,
+          "cash": 2226,
+          "inventory": 5687,
+          "capex": -1742,
+          "investing": -3739,
+          "financing": -6641,
+          "dividends": -8160,
           "sources": [
             {
-              "label": "2024 audited consolidated VAS report · PDF pp. 7–12 · 24HMoney mirror",
+              "label": "2024 audited consolidated VAS report · PDF pp. 7–13 · 24HMoney mirror",
               "url": "https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"
             },
             {
               "label": "Report listing · published March 2025",
               "url": "https://24hmoney.vn/report/52998/financialstatements"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "revenue": 63646,
+          "grossProfit": 26209,
+          "netProfit": 9414,
+          "assets": 53312,
+          "liabilities": 18829,
+          "equity": 34483,
+          "currentAssets": 36261,
+          "currentLiabilities": 18520,
+          "operatingCashFlow": 8668,
+          "sales": 63724,
+          "deductions": 78,
+          "cost": 37436,
+          "interest": 326,
+          "selling": 13642,
+          "operatingProfit": 11660,
+          "pretax": 11650,
+          "cash": 1795,
+          "inventory": 6839,
+          "capex": -1762,
+          "investing": 1976,
+          "financing": -11082,
+          "dividends": -11264,
+          "sources": [
+            {
+              "label": "2025 consolidated financial statements · PDF pp. 7–13",
+              "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2440890/20260227%20-%20VNM%20-%20BCTC%20HOP%20NHAT%202025%20-%20DA%20KIEM%20TOAN.pdf#page=7"
             }
           ]
         }
@@ -124,9 +238,22 @@
           "currentAssets": 82716,
           "currentLiabilities": 71513,
           "operatingCashFlow": 8643,
+          "sales": 120355,
+          "deductions": 1402,
+          "cost": 106015,
+          "interest": 3585,
+          "selling": 1961,
+          "operatingProfit": 7651,
+          "pretax": 7793,
+          "cash": 12252,
+          "inventory": 34504,
+          "capex": -17374,
+          "investing": -11995,
+          "financing": 7276,
+          "dividends": -8,
           "sources": [
             {
-              "label": "2024 annual report · consolidated statements · PDF pp. 99–105",
+              "label": "2024 annual report · consolidated statements · PDF pp. 99–107",
               "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"
             }
           ]
@@ -142,10 +269,54 @@
           "currentAssets": 86674,
           "currentLiabilities": 75225,
           "operatingCashFlow": 6608,
+          "sales": 140561,
+          "deductions": 1706,
+          "cost": 120358,
+          "interest": 2287,
+          "selling": 2337,
+          "operatingProfit": 13267,
+          "pretax": 13694,
+          "cash": 6888,
+          "inventory": 46091,
+          "capex": -35495,
+          "investing": -29788,
+          "financing": 17815,
+          "dividends": -5,
           "sources": [
             {
-              "label": "2024 annual report · consolidated statements · PDF pp. 99–105",
+              "label": "2024 annual report · consolidated statements · PDF pp. 99–107",
               "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"
+            }
+          ]
+        },
+        {
+          "year": 2025,
+          "revenue": 156116,
+          "grossProfit": 24498,
+          "netProfit": 15515,
+          "assets": 257899,
+          "liabilities": 126679,
+          "equity": 131220,
+          "currentAssets": 103659,
+          "currentLiabilities": 94186,
+          "operatingCashFlow": 17366,
+          "sales": 158332,
+          "deductions": 2216,
+          "cost": 131618,
+          "interest": 3115,
+          "selling": 2634,
+          "operatingProfit": 17906,
+          "pretax": 18041,
+          "cash": 8301,
+          "inventory": 52828,
+          "capex": -25748,
+          "investing": -25814,
+          "financing": 9862,
+          "dividends": -37,
+          "sources": [
+            {
+              "label": "2025 consolidated financial statements · PDF pp. 96–101",
+              "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/annual-report-2025.pdf#page=96"
             }
           ]
         }

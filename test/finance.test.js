@@ -1,14 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { ratio, growth, metrics, analyze, validateDataset, toCSV } from '../src/finance.js';
+import { ratio, growth, metrics, analyze, scenario, validateDataset, toCSV } from '../src/finance.js';
 
 const dataset = JSON.parse(await readFile(new URL('../data/financials.json', import.meta.url), 'utf8'));
 const near = (actual, expected) => assert.ok(Math.abs(actual - expected) < 1e-10, `${actual} != ${expected}`);
 
-test('packaged data has six valid, sourced annual records', () => {
+test('packaged data has nine valid, sourced annual records', () => {
   assert.equal(validateDataset(dataset), dataset);
-  assert.equal(dataset.companies.flatMap(company => company.financials).length, 6);
+  assert.equal(dataset.companies.flatMap(company => company.financials).length, 9);
 });
 test('FPT 2024 ratios use net revenue and average consolidated balances', () => {
   const row = analyze(dataset.companies.find(company => company.ticker === 'FPT'), 2024);
@@ -71,9 +71,51 @@ test('CSV includes all company-years, source URLs, escaped quotes and literal fo
   const copy = structuredClone(dataset);
   copy.companies[0].name = '=SUM(1,2) "Company"';
   const csv = toCSV(copy.companies);
-  assert.equal(csv.split('\r\n').length, 7);
+  assert.equal(csv.split('\r\n').length, 10);
   assert.ok(csv.includes('"\'=SUM(1,2) ""Company"""'));
   assert.ok(csv.includes('"VND billion"'));
   assert.ok(csv.includes('https://file.hoaphat.com.vn/'));
   assert.ok(!csv.includes('NaN') && !csv.includes('Infinity'));
+});
+
+test('FY2025 filings and detailed lines reconcile within rounding', () => {
+  const totals = {FPT:[70113,11232,88142,10136], VNM:[63646,9414,53312,8668], HPG:[156116,15515,257899,17366]};
+  for (const company of dataset.companies) {
+    const r = analyze(company, 2025);
+    assert.deepEqual([r.revenue, r.netProfit, r.assets, r.operatingCashFlow], totals[company.ticker]);
+    for(const item of company.financials) {
+      assert.ok(Math.abs(item.sales - item.deductions - item.revenue) <= 1);
+      assert.ok(Math.abs(item.revenue - item.cost - item.grossProfit) <= 1);
+      assert.ok(item.dividends <= 0 && item.capex <= 0);
+    }
+  }
+});
+test('cash flow and working capital use signed amounts', () => {
+  const r = analyze(dataset.companies.find(c => c.ticker === 'HPG'), 2025);
+  assert.equal(r.freeCashFlow, -8382);
+  assert.equal(r.workingCapital, 9473);
+});
+test('old nine-field imports remain valid and unavailable detail stays missing', () => {
+  const copy = structuredClone(dataset);
+  const r = copy.companies[0].financials[0];
+  delete r.capex;
+  assert.equal(analyze(validateDataset(copy).companies[0], 2023).freeCashFlow, null);
+  r.capex = 'bad';
+  assert.throws(() => validateDataset(copy));
+});
+test('scenario compounds revenue and keeps forecasts separate from source data', () => {
+  const base = {year:2025,revenue:100};
+  const forecast = scenario(base,10,20);
+  assert.equal(forecast[2].year,2028);
+  near(forecast[2].revenue,133.1);
+  near(forecast[2].netProfit,26.62);
+  assert.equal(base.revenue,100);
+  assert.throws(() => scenario(base,Infinity,2));
+  assert.throws(() => scenario(base,0,-110));
+});
+test('selected-year export retains calculations from the preceding year', () => {
+  const csv = toCSV([dataset.companies[0]], 2025);
+  assert.equal(csv.split('\r\n').length,2);
+  assert.ok(csv.includes(String((70113-62849)/62849)));
+  assert.ok(csv.includes('"freeCashFlow"'));
 });

@@ -21,12 +21,18 @@ export function metrics(row, previous) {
       ? ratio(row.netProfit, (row.equity + prior.equity) / 2) : null,
     liabilitiesToEquity: ratio(row.liabilities, row.equity),
     currentRatio: ratio(row.currentAssets, row.currentLiabilities),
+    workingCapital: row.currentAssets - row.currentLiabilities,
+    freeCashFlow: Number.isFinite(row.capex) ? row.operatingCashFlow + row.capex : null,
+    operatingMargin: ratio(row.operatingProfit, row.revenue),
     cashConversion: ratio(row.operatingCashFlow, row.netProfit)
   };
 }
 
 export const FIELDS = ['revenue', 'grossProfit', 'netProfit', 'assets', 'liabilities',
   'equity', 'currentAssets', 'currentLiabilities', 'operatingCashFlow'];
+
+export const DETAIL = ['sales', 'deductions', 'cost', 'interest', 'selling', 'operatingProfit',
+  'pretax', 'cash', 'inventory', 'capex', 'investing', 'financing', 'dividends'];
 
 export function validateDataset(data) {
   if (!data || data.schemaVersion !== 1 || data.unit !== 'VND billion'
@@ -37,7 +43,7 @@ export function validateDataset(data) {
     throw new Error('Version 1 requires accountingBasis "VAS", scope "consolidated", and period "annual".');
   const tickers = new Set();
   for (const company of data.companies) {
-    if (!/^[A-Z0-9]{2,8}$/.test(company.ticker) || tickers.has(company.ticker))
+    if (typeof company.ticker !== 'string' || !/^[A-Z0-9]{2,8}$/.test(company.ticker) || tickers.has(company.ticker))
       throw new Error('Each company needs a unique ticker of 2–8 uppercase letters or digits.');
     tickers.add(company.ticker);
     for (const key of ['name', 'sector']) {
@@ -52,7 +58,7 @@ export function validateDataset(data) {
       if (!Number.isInteger(row.year) || row.year < 2000 || row.year > 2100 || years.has(row.year))
         throw new Error(`${company.ticker}: years must be unique integers from 2000 to 2100.`);
       years.add(row.year);
-      for (const key of FIELDS) {
+      for (const key of [...FIELDS, ...DETAIL.filter(key => key in row)]) {
         if (!Number.isFinite(row[key]) || Math.abs(row[key]) > 1e9)
           throw new Error(`${label}: ${key} must be a finite number, at most 1 billion in magnitude.`);
       }
@@ -99,15 +105,25 @@ function csvCell(value) {
   return '"' + text.replaceAll('"', '""') + '"';
 }
 
-export function toCSV(companies) {
-  const headers = ['ticker', 'company', 'sector', 'year', 'unit', ...FIELDS,
-    'revenueGrowth', 'netMargin', 'roa', 'roe', 'liabilitiesToEquity', 'sourceURLs'];
-  const rows = companies.flatMap(company => annualRows(company).map(row => {
+export function toCSV(companies, year) {
+  const headers = ['ticker', 'company', 'sector', 'year', 'unit', ...FIELDS, ...DETAIL,
+    ...Object.keys(metrics({})), 'sourceURLs'];
+  const rows = companies.flatMap(company => annualRows(company).filter(row => year == null || row.year === year).map(row => {
     const calculated = analyze(company, row.year);
     return [company.ticker, company.name, company.sector, row.year, 'VND billion',
-      ...FIELDS.map(key => row[key]),
-      ...['revenueGrowth', 'netMargin', 'roa', 'roe', 'liabilitiesToEquity'].map(key => calculated[key]),
+      ...[...FIELDS, ...DETAIL].map(key => row[key]),
+      ...Object.keys(metrics({})).map(key => calculated[key]),
       row.sources.map(source => source.url).join(' | ')];
   }));
   return [headers, ...rows].map(row => row.map(csvCell).join(',')).join('\r\n');
+}
+
+// A scenario starts with actual revenue. Inputs are percentages, not fractions.
+export function scenario(base, rate, margin, years = 3) {
+  if (![rate, margin].every(x => Number.isFinite(x) && Math.abs(x) <= 100)
+    || !Number.isInteger(years) || years < 1 || years > 10) throw new Error('Invalid scenario inputs.');
+  return Array.from({ length: years }, (_, i) => {
+    const revenue = base.revenue * (1 + rate / 100) ** (i + 1);
+    return {year: base.year + i + 1, revenue, netProfit: revenue * margin / 100};
+  });
 }

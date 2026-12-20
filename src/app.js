@@ -1,179 +1,495 @@
-import { analyze, annualRows, toCSV, validateDataset } from './finance.js';
-import packagedData from '../data/financials.json' with { type: 'json' };
+import { analyze, annualRows, growth, ratio, scenario, toCSV, validateDataset } from './finance.js';
 
-const $ = id => document.getElementById(id);
-// Escape all imported text before inserting markup. Source URLs are validated as HTTPS.
-const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-const number = value => value == null ? '—' : new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(value);
-const percent = value => value == null ? '—' : `${(value * 100).toFixed(1)}%`;
-const multiple = value => value == null ? '—' : `${value.toFixed(2)}×`;
-let data;
-let original;
-let custom = false;
-
-function notice(text, error = false) {
-  $('message').textContent = text;
-  $('message').classList.toggle('error', error);
-  $('message').hidden = false;
+// The build script supplies packagedData and the reviewed issuer profiles.
+const root = document.querySelector('#app');
+const dialog = document.querySelector('#dialog');
+const repo = 'https://github.com/definitelynotcrizoh-svg/fin-sight';
+const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const external = (url, label) => `<a class="external" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
+const join = (items, fn) => items.map(fn).join('');
+const num = (v, d=0) => Number.isFinite(v) ? v.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}) : '—';
+const pct = v => Number.isFinite(v) ? num(v*100,2)+'%' : '—';
+const titles = {
+  sales:'Gross sales', deductions:'Revenue deductions', revenue:'Net revenue', cost:'Cost of sales', grossProfit:'Gross profit',
+  interest:'Interest expense', selling:'Selling expenses', operatingProfit:'Operating profit', pretax:'Profit before tax', netProfit:'Net profit',
+  cash:'Cash & equivalents', inventory:'Inventories', currentAssets:'Current assets', assets:'Total assets', currentLiabilities:'Current liabilities',
+  liabilities:'Total liabilities', equity:'Total equity', workingCapital:'Working capital', operatingCashFlow:'Operating cash flow',
+  capex:'Long-term asset purchases', investing:'Investing cash flow', dividends:'Cash distributions', financing:'Financing cash flow',
+  freeCashFlow:'Free cash flow', revenueGrowth:'Revenue growth', profitGrowth:'Net profit growth', netMargin:'Net margin',
+  grossMargin:'Gross margin', operatingMargin:'Operating margin', roe:'Return on equity', roa:'Return on assets',
+  currentRatio:'Current ratio', cashConversion:'Cash conversion', liabilitiesToEquity:'Liabilities / equity'
+};
+const formulas = {
+  revenueGrowth:'Net revenue ÷ prior-year revenue − 1', profitGrowth:'Net profit ÷ prior-year profit − 1',
+  netMargin:'Net profit ÷ net revenue', grossMargin:'Gross profit ÷ net revenue', operatingMargin:'Operating profit ÷ net revenue',
+  roe:'Net profit ÷ average equity', roa:'Net profit ÷ average assets', currentRatio:'Current assets ÷ current liabilities',
+  cashConversion:'Operating cash flow ÷ net profit', liabilitiesToEquity:'Total liabilities ÷ equity',
+  workingCapital:'Current assets − current liabilities', freeCashFlow:'Operating cash flow + signed purchases of fixed and other long-term assets'
+};
+const statements = {
+  'Income Statement':'sales deductions revenue revenueGrowth cost grossProfit grossMargin interest selling operatingProfit operatingMargin pretax netProfit profitGrowth netMargin',
+  'Balance Sheet':'cash inventory currentAssets assets currentLiabilities liabilities equity workingCapital currentRatio liabilitiesToEquity',
+  'Cash Flow Statement':'operatingCashFlow capex investing dividends financing freeCashFlow cashConversion',
+  Ratios:'revenueGrowth profitGrowth grossMargin operatingMargin netMargin roe roa currentRatio liabilitiesToEquity cashConversion',
+  'Segments & KPIs':'', 'Custom Metrics':''
+};
+const companyViews = {overview:'Overview',financials:'Financials',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
+const side = {dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',market:'Markets',sources:'Data',methodology:'Guide'};
+const icons = {
+  dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
+  charts:'M3 3v18h18 M6 15l5-6 4 3 6-8',compare:'M4 20V9h4v11z M10 20V3h4v17z M16 20V6h4v14z',
+  screener:'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11M9 4v4h4V4zM15 10v4h4v-4zM6 16v4h4v-4z',
+  watchlist:'M5 3h14v18l-7-5-7 5z',calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h1m4 0h1',
+  market:'M2 12h5l3-8 4 16 3-8h5',sources:'M4 5Q12 0 20 5V19Q12 24 4 19zM4 5Q12 10 20 5M4 12Q12 17 20 12',
+  methodology:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
+  search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',notes:'M13 5H4v15h15v-9M9 15l1-4 9-9 3 3-9 9z',
+  download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
+};
+const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
+const brand = '<a href="#home" class="brand"><img alt="" src="./favicon.svg">Fin Sight</a>';
+const labels = Object.keys(titles);
+let data = packagedData, company = data.companies[0], year = annualRows(company).at(-1).year;
+let view, statement = 'Income Statement', metric = 'revenue', unit = 'B', reverse = false, decimals = 0;
+let firstYear = 0, lastYear = 9999, filter = '', threshold = '', testKey = 'netMargin', sortKey = 'revenue', ascending = false;
+let numerator = 'cash', denominator = 'currentLiabilities', comparison = true;
+let watch = read('watch').split(','), notice;
+const isBuiltIn = () => data === packagedData;
+const profile = () => isBuiltIn() ? profiles[company.ticker] : null;
+const years = () => [...new Set(data.companies.flatMap(c=>c.financials.map(r=>r.year)))].sort();
+const latest = c => analyze(c, annualRows(c).at(-1).year);
+const row = () => analyze(company,year);
+const unitLabel = () => 'VND '+({M:'million',B:'billion',T:'trillion'})[unit];
+const percentKey = k => /Growth|Margin|^roe$|^roa$/.test(k);
+const multiple = k => ['currentRatio','liabilitiesToEquity','cashConversion','custom'].includes(k);
+function fmt(key,v) {
+  if (!Number.isFinite(v)) return '—';
+  if (percentKey(key)) return pct(v);
+  if (multiple(key)) return num(v,2)+'×';
+  return num(v*({M:1000,B:1,T:0.001})[unit], unit==='T'?3:decimals);
 }
-
-function sourcesHTML(sources) {
-  return sources.map(source => `<a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer">${escape(source.label)} ↗</a>`).join('');
+function read(key) { try { return localStorage.getItem('fs:'+key)||''; } catch { return ''; } }
+function save(key,value) {
+  try { localStorage.setItem('fs:'+key,value); return true; }
+  catch { notify('Browser storage is unavailable. Changes will only last in this tab.'); return false; }
 }
-
-function populate() {
-  $('company').innerHTML = data.companies.map(company => `<option value="${escape(company.ticker)}">${escape(company.ticker)} · ${escape(company.name)}</option>`).join('');
-  const years = [...new Set(data.companies.flatMap(company => company.financials.map(row => row.year)))].sort((a, b) => b - a);
-  $('compare-year').innerHTML = years.map(year => `<option>${year}</option>`).join('');
-  $('dataset-badge').textContent = `${custom ? 'Custom data' : 'Annual reports'} · ${years.at(-1)}–${years[0]}`;
-  $('coverage').textContent = `${data.companies.length} companies · ${data.companies.reduce((sum, company) => sum + company.financials.length, 0)} annual records · ${years.at(-1)}–${years[0]} · ${custom ? 'User-provided data, not independently verified' : 'Consolidated VAS statements'}.`;
-  $('source-cards').innerHTML = data.companies.map(company => `<article class="panel source-card"><div class="eyebrow">${escape(company.sector)}</div><h3>${escape(company.ticker)} · ${escape(company.name)}</h3>${annualRows(company).reverse().map(row => `<div class="year-sources"><strong>FY ${row.year}</strong>${sourcesHTML(row.sources)}</div>`).join('')}</article>`).join('');
-  selectCompany();
-  renderComparison();
-  $('loading').hidden = true;
-  switchView();
+function notify(message) {
+  const el=document.querySelector('#status');
+  el.textContent=message; el.hidden=false;
+  clearTimeout(notice); notice=setTimeout(()=>el.hidden=true,4000);
 }
-
-function selectCompany() {
-  const company = data.companies.find(item => item.ticker === $('company').value);
-  const oldYear = Number($('year').value);
-  const years = annualRows(company).reverse().map(row => row.year);
-  $('year').innerHTML = years.map(year => `<option>${year}</option>`).join('');
-  if (years.includes(oldYear)) $('year').value = oldYear;
-  renderOverview();
+function select(id,items,value,label,names={}) {
+  return `<select id="${id}" aria-label="${label}">${join(items,k=>`<option value="${escapeHTML(k)}" ${k==value?'selected':''}>${escapeHTML(names[k]??k)}</option>`)}</select>`;
 }
-
-function changeBadge(value) {
-  return value == null ? '<span class="muted">Prior year unavailable</span>' : `<span class="change ${value < 0 ? 'negative' : ''}">${value >= 0 ? '+' : ''}${percent(value)}</span><span>vs previous year</span>`;
+function logo(c) {
+  return `<span class="logo ${isBuiltIn()?c.ticker:''}">${c.ticker.slice(0,3)}</span>`;
 }
-
-function renderOverview() {
-  const company = data.companies.find(item => item.ticker === $('company').value);
-  const year = Number($('year').value);
-  const row = analyze(company, year);
-  $('company-heading').innerHTML = `<div class="ticker-icon">${escape(company.ticker)}</div><div><h2>${escape(company.name)}</h2><p>${escape(company.sector)} · Vietnam · ${custom ? 'Custom dataset' : 'HOSE'}</p></div><span class="small-tag">FY ${year} · CONSOLIDATED</span>`;
-  const cards = [
-    ['Net revenue', number(row.revenue), 'VND billion', changeBadge(row.revenueGrowth)],
-    ['Net profit', number(row.netProfit), 'VND billion · after tax', changeBadge(row.profitGrowth)],
-    ['Net profit margin', percent(row.netMargin), 'profit / net revenue', 'A measure of profitability'],
-    ['Return on equity', percent(row.roe), 'profit / average total equity', row.roe == null ? 'Needs positive equity & prior year' : 'Uses average annual equity']
+function route(key) { return '#'+key+'/'+company.ticker; }
+function companyLink(c,tab='financials') {
+  return `<a class="company-link" href="#${tab}/${c.ticker}">${logo(c)}<span>${escapeHTML(c.name)}<small>${c.ticker} · ${escapeHTML(c.sector)}</small></span></a>`;
+}
+function delta(v) {
+  return v==null?'—':`<span class="delta ${v<0?'red':''}">${v>0?'+':''}${pct(v)}</span>`;
+}
+function landing() {
+  const features=[
+    ['Financials & ratios','Read three consolidated statements and trace figures to filings.','financials'],
+    ['Segments & KPIs','See how each business earned its revenue in 2024.','segments'],
+    ['Company news','Explore selected announcements from investor relations teams.','news'],
+    ['Stock charts','Compare annual fundamentals and open HOSE quotes on TradingView.','charts'],
+    ['Filings','Look up company reports and audited financial statements.','filings'],
+    ['Custom metrics','Build a ratio from two reported figures.','custom'],
+    ['Ownership','Explore disclosed shareholder groups and major holders.','ownership'],
+    ['Investor relations','Find company publications and meeting coverage.','ir'],
+    ['Research notes','Keep your own notes for each company in this browser.','research'],
+    ['Events calendar','Review dated annual shareholder meetings.','calendar'],
+    ['Watchlist','Bookmark the companies you follow.','watchlist'],
+    ['Guidance vs. results','Compare management targets with reported outcomes.','estimates'],
+    ['Financial modeling','Test how growth and margins affect future earnings.','modeling'],
+    ['Vietnam funds','Explore fund holdings and profiles from ETF providers.','market'],
+    ['Stock screener','Filter companies by industry and financial metrics.','screener'],
+    ['Macro data','Check inflation and GDP growth from Vietnam’s statistics office.','market']
   ];
-  $('kpis').innerHTML = cards.map(([label, value, unit, bottom]) => `<article class="kpi"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-unit">${unit}</div><div class="kpi-bottom">${bottom}</div></article>`).join('');
-  drawChart(annualRows(company).filter(item => item.year <= year).slice(-5));
-  const growthText = row.revenueGrowth == null ? 'Add the immediately preceding year to calculate revenue growth.' : `Net revenue ${row.revenueGrowth >= 0 ? 'grew' : 'fell'} <strong>${percent(Math.abs(row.revenueGrowth))}</strong> compared with ${year - 1}.`;
-  const marginText = row.netMargin == null ? 'Net margin is unavailable because revenue is zero.' : `Every VND 100 of net revenue corresponded to <strong>VND ${Math.abs(row.netMargin * 100).toFixed(1)}</strong> of consolidated ${row.netMargin >= 0 ? 'profit' : 'loss'}.`;
-  const cashText = `Operating activities ${row.operatingCashFlow >= 0 ? 'generated' : 'used'} <strong>${number(Math.abs(row.operatingCashFlow))} billion VND</strong> in cash.${row.cashConversion == null ? '' : ` That is ${multiple(row.cashConversion)} reported profit.`}`;
-  $('insights').innerHTML = [growthText, marginText, cashText].map((text, i) => `<div class="insight"><span class="insight-number">0${i + 1}</span><p>${text}</p></div>`).join('');
-  const rows = annualRows(company).filter(item => item.year <= year).slice(-3);
-  const groups = [
-    ['INCOME STATEMENT', [['Net revenue', 'revenue'], ['Gross profit', 'grossProfit'], ['Consolidated profit after tax', 'netProfit']]],
-    ['BALANCE SHEET · YEAR-END', [['Total assets', 'assets'], ['Total liabilities', 'liabilities'], ['Total equity', 'equity'], ['Current assets', 'currentAssets'], ['Current liabilities', 'currentLiabilities']]],
-    ['CASH FLOW STATEMENT · SELECTED LINE', [['Operating cash flow', 'operatingCashFlow']]]
-  ];
-  $('statements').innerHTML = `<table><caption class="visually-hidden">Selected consolidated annual financial statements in VND billion</caption><thead><tr><th scope="col">Line item</th>${rows.map(item => `<th scope="col">${item.year}</th>`).join('')}</tr></thead><tbody>${groups.map(([label, fields]) => `<tr class="table-section"><td colspan="${rows.length + 1}">${label}</td></tr>${fields.map(([name, key]) => `<tr><td>${name}</td>${rows.map(item => `<td>${number(item[key])}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table>`;
-  const ratios = [['Gross margin', percent(row.grossMargin)], ['Net margin', percent(row.netMargin)], ['Return on assets', percent(row.roa)], ['Return on equity', percent(row.roe)], ['Liabilities / equity', multiple(row.liabilitiesToEquity)], ['Current ratio', multiple(row.currentRatio)], ['Operating cash / profit', multiple(row.cashConversion)]];
-  $('ratios').innerHTML = ratios.map(([label, value]) => `<div class="ratio-row"><span>${label}</span><strong>${value}</strong></div>`).join('');
-  $('overview-source').innerHTML = `Source: ${sourcesHTML(row.sources)} <span> · Rounded to VND billion · ${custom ? 'User-provided data' : 'Historical VAS data; 2023 comparatives from 2024 reports'}</span>`;
+  const menu=(label,items)=>`<details><summary>${label}</summary><div>${join(items,([k,t])=>`<a href="#${k}">${t}</a>`)}</div></details>`;
+  return `<div class="home"><header class="floating"><nav>${brand}
+    ${menu('Products',[['financials','Terminal'],['screener','Stock screener'],['compare','Compare companies']])}
+    <a href="#coverage">Coverage</a>${menu('Resources',[['sources','Data & sources'],['methodology','How it works'],['catalogue','All features']])}</nav>
+    <nav><a href="${repo}">GitHub</a><a class="white" href="#financials">${icon('arrow')} Open Terminal</a></nav></header>
+    <section class="hero"><div><h1><span>Fin Sight Terminal,</span> The<br> Vietnamese Company<br> Research Terminal</h1>
+    <p>Explore Vietnam’s listed companies. Compare financial statements, check ratios and trace every figure to its annual report.</p>
+    <div class="actions"><a class="white" href="#financials">${icon('arrow')} Get Started Free</a><a href="#tour">Tour The Platform</a></div></div></section>
+    <section class="intro" id="coverage"><small>VIETNAM EQUITIES · HISTORICAL ANNUAL DATA</small>
+    <div class="companies">${join(data.companies.slice(0,6),c=>companyLink(c))}</div></section>
+    <section class="intro" id="tour"><small>✦ &nbsp; PRODUCT</small><h2>Company research in one place</h2>
+    <p>Start with ${escapeHTML(company.name)}. Select a figure in the terminal to see its calculation or open the original filing. Use the search bar to switch companies.</p>
+    <a class="preview" href="#financials" aria-label="Open the financial statements"><div><b>Fin Sight &nbsp; / &nbsp; ${escapeHTML(company.name)}</b>
+    <p>Overview &nbsp; &nbsp; Financials &nbsp; &nbsp; Investor Relations &nbsp; &nbsp; Research &nbsp; &nbsp; Estimates</p>
+    <strong>Annual &nbsp; · &nbsp; ${unitLabel()}</strong>${simpleTable(company,'revenue grossProfit operatingProfit netProfit assets equity operatingCashFlow')}</div>
+    <aside>CONSOLIDATED<br>INCOME STATEMENT<hr>${simpleTable(company,'sales deductions revenue cost grossProfit selling pretax netProfit')}</aside></a></section>
+    <section class="intro"><small>✦ &nbsp; RESEARCH TOOLS</small><h2>From your first ratio to a financial model</h2>
+    <div class="tiles">${join([['overview','Explore a business','Start with earnings and cash generation.'],['compare','Compare companies','Read growth and profitability side by side.'],['modeling','Build a scenario','Set assumptions and project three years.']],([k,t,d])=>`<a href="#${k}"><b>${t} ↗</b>${d}</a>`)}</div></section>
+    <section class="intro" id="catalogue"><small>✦ &nbsp; DATA CATALOGUE</small><h2>Explore the terminal</h2><div class="tiles catalogue">
+    ${join(features,([t,d,k])=>`<a href="#${k}"><b>${t} ↗</b>${d}</a>`)}</div></section>
+    <section class="intro"><small>✦ &nbsp; SOURCE DOCUMENTS</small><h2>Check the original figures</h2>
+    <p>Each company’s statements link to the reports used for this project. Browse the sources or download the data to check the calculations yourself.</p>
+    <div class="actions"><a class="white" href="#sources">Data & sources</a><a href="#financials">Open Terminal</a></div></section>
+    <footer>${brand}<a href="${repo}">GitHub ↗</a> Educational project · Historical data · No investment advice</footer></div>`;
 }
 
-function drawChart(rows) {
-  const width = 620, height = 245, left = 57, right = 18, top = 25, bottom = 40;
-  const values = rows.flatMap(row => [row.revenue, row.netProfit]);
-  const maximum = Math.max(1, ...values) * 1.18;
-  const minimum = Math.min(0, ...values) * 1.18;
-  const plotHeight = height - top - bottom;
-  const y = value => top + (maximum - value) / (maximum - minimum) * plotHeight;
-  const step = (width - left - right) / rows.length;
-  const barWidth = Math.min(40, step / 3);
-  let content = '';
-  for (let i = 0; i <= 4; i++) {
-    const value = minimum + (maximum - minimum) * i / 4;
-    const lineY = y(value);
-    content += `<line x1="${left}" x2="${width - right}" y1="${lineY}" y2="${lineY}" stroke="#eaf0e7" stroke-dasharray="3 4"/><text x="${left - 10}" y="${lineY + 4}" text-anchor="end" class="chart-label">${number(value)}</text>`;
+function source(r,key) {
+  const url=r.sources[0].url;
+  if(!profile()) return url;
+  const group=['currentAssets cash inventory','assets','liabilities currentLiabilities','equity',
+    'sales deductions revenue cost grossProfit interest selling operatingProfit pretax netProfit','operatingCashFlow','capex','investing','financing dividends']
+    .findIndex(keys=>keys.split(' ').includes(key));
+  return group<0?url:url.split('#')[0]+'#page='+profile().pages[Number(r.year===2025)][group];
+}
+function annualLink(page,label) {
+  const file=profile().annual || analyze(company,2024).sources[0].url;
+  return external(file.split('#')[0]+'#page='+page,label+' · p. '+page);
+}
+function simpleTable(c,keys) {
+  const rows=annualRows(c).slice(-3).reverse();
+  return `<table><thead><tr><th>Fiscal year</th>${join(rows,r=>`<th>${r.year}</th>`)}</tr></thead><tbody>
+  ${join(keys.split(' '),k=>`<tr><td>${titles[k]}</td>${join(rows,r=>`<td>${fmt(k,r[k])}</td>`)}</tr>`)}</tbody></table>`;
+}
+function bookmark(c) {
+  const saved=watch.includes(c.ticker);
+  return `<button class="plain ${saved?'saved':''}" data-watch="${c.ticker}" aria-pressed="${saved}" title="${saved?'Remove from':'Add to'} watchlist" aria-label="Bookmark ${c.ticker}">${icon('watchlist')}</button>`;
+}
+function shell() {
+  const analysis=Object.hasOwn(companyViews,view);
+  const r=view==='overview'?row():latest(company);
+  const sideKey=analysis?'financials':view;
+  return `<div class="terminal"><nav class="rail" aria-label="Workspace"><a href="#home" aria-label="Fin Sight home"><img width="35" src="./favicon.svg" alt=""><small>v2.0</small></a>
+    ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${t}</a>`)}</nav>
+    <main><header class="bar"><button id="search">${icon('search')} Search companies or tools <kbd>/</kbd></button>
+    <a title="How it works" aria-label="How it works" href="#methodology">${icon('methodology')}</a>
+    <a title="Watchlist" aria-label="My watchlist" href="#watchlist">${icon('watchlist')}</a>
+    <button class="green" data-export>${icon('download')} Export CSV</button></header>
+    ${!isBuiltIn()?'<p class="notice">Custom data · This tab only <button data-reset>Restore bundled data</button></p>':''}
+    ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(company.name)}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
+    ${bookmark(company)}<a href="${route('research')}" title="Research notes" aria-label="Research notes">${icon('notes')}</a></div>
+    <div class="headline"><strong>${fmt('revenue',r.revenue)}</strong> ${delta(r.revenueGrowth)} <small>FY${r.year} revenue · ${unitLabel()} · YoY</small></div>
+    <a class="report" href="${route('filings')}">${icon('financials')} FY${r.year} filings &nbsp;⌄</a></div>
+    <nav class="tabs" aria-label="Company research">${join(Object.entries(companyViews),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${t}</a>`)}</nav>`:''}
+    <section class="panel">${content()}</section>
+    <footer>Fin Sight &nbsp;·&nbsp; ${isBuiltIn()?'Historical':'Imported'} consolidated VAS · ${unitLabel()} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
+    </main></div>`;
+}
+function units() {
+  return `<span class="toggle">VND ${join(['M','B','T'],u=>`<button data-unit="${u}" class="${u===unit?'on':''}">${u}</button>`)}</span>`;
+}
+function yearControl(all=false) {
+  return `<label>Fiscal year ${select('year',all?years():annualRows(company).map(r=>r.year),year,'Fiscal year')}</label>`;
+}
+function heading(title,controls='') {
+  return `<div class="wrap"><h2>${title}</h2>${controls}</div>`;
+}
+function statementsPanel() {
+  const dates=annualRows(company).map(r=>r.year);
+  const rows=dates.filter(y=>y>=firstYear&&y<=lastYear).map(y=>analyze(company,y));
+  if(!reverse) rows.reverse();
+  const findYear=(y,offset)=>dates.indexOf(y)/(dates.length-1||1)*100+offset;
+  return `<div class="timeline" ${statement==='Segments & KPIs'?'hidden':''}>${select('from',dates,Math.min(...rows.map(r=>r.year)),'First year')}
+    <div class="line"><div style="left:${findYear(Math.max(dates[0],firstYear),0)}%;right:${100-findYear(Math.min(dates.at(-1),lastYear),0)}%"></div>
+    ${join(dates,y=>`<button style="left:${findYear(y,0)}%" data-date="${y}" class="${y>=firstYear&&y<=lastYear?'in':''}" title="Show FY${y} only"><i></i>${dates.length<9?y:''}</button>`)}</div>
+    ${select('to',dates,Math.max(...rows.map(r=>r.year)),'Last year')}<button data-all>All years</button></div>
+    <div class="tools" ${statement==='Segments & KPIs'?'hidden':''}><input ${statement==='Custom Metrics'?'hidden':''} id="filter" placeholder="Search metrics" aria-label="Search metrics" value="${escapeHTML(filter)}">
+    <span class="toggle">${join([0,1,2],d=>`<button class="${d===decimals?'on':''}" data-precision="${d}">${['0','.0','.00'][d]}</button>`)}</span>
+    ${units()} <span class="tag">Annual</span> <span class="tag">Consolidated VAS</span>
+    <label><input id="reverse" type="checkbox" ${reverse?'checked':''}> Reverse dates</label>
+    <button data-export title="Download all company years" aria-label="Download company CSV">${icon('download')}</button></div>
+    <nav class="tabs subtabs">${join(Object.keys(statements),s=>`<button data-tab="${s}" class="${s===statement?'active':''}">${s}</button>`)}</nav>
+    ${statement==='Segments & KPIs'?breakdown(false):statement==='Custom Metrics'?custom(rows):grid(rows, statements[statement].split(' '))}`;
+}
+function grid(rows,keys) {
+  const money = k=>!multiple(k)&&!percentKey(k);
+  return `<div class="scroll"><table class="sheet"><thead><tr><th>${unitLabel()}</th>${join(rows,r=>`<th>Dec ’${String(r.year).slice(-2)}</th>`)}<th>Trend</th></tr></thead><tbody>
+  ${join(keys,k=>{
+    const values=rows.map(r=>r[k]);
+    const scale=Math.max(...values.map(v=>Math.abs(v||0)),1e-9);
+    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} <span>›</span></button></td>
+    ${join(rows,r=>`<td>${Number.isFinite(r[k])?`<button class="plain" data-audit="${k}" data-y="${r.year}" title="View source or calculation">${fmt(k,r[k])}</button>`:'—'}</td>`)}
+    <td><div class="spark">${join([...rows].sort((a,b)=>a.year-b.year),r=>`<i title="${r.year} · ${fmt(k,r[k])}" style="height:${r[k]==null?0:Math.max(2,Math.abs(r[k])/scale*100)}%;background:${r[k]<0?'#fc8981':'#72ceab'}"></i>`)}</div></td></tr>`;
+  })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
+  <p class="hint">Select a value to see its source or formula. Select a metric to chart it. Trends run oldest to newest. A dash means unavailable.</p>`;
+}
+function custom(rows) {
+  const keys=labels.filter(k=>!multiple(k)&&!percentKey(k));
+  return `<div class="tools">${select('numerator',keys,numerator,'Numerator',titles)} ÷ ${select('denominator',keys,denominator,'Denominator',titles)}</div>
+    <div class="cards">${join(rows,r=>`<article>FY${r.year}<strong>${fmt('custom',ratio(r[numerator],r[denominator]))}</strong>${fmt(numerator,r[numerator])} ÷ ${fmt(denominator,r[denominator])}</article>`)}</div><p>Only positive denominators produce a ratio.</p>`;
+}
+function chart(cList,k) {
+  const entries=cList.flatMap(c=>annualRows(c).map(r=>({name:c.ticker, year:r.year, value:analyze(c,r.year)[k]})));
+  const max=Math.max(...entries.map(e=>Math.abs(e.value||0)),1e-9);
+  return `<div class="chart">${join(entries,e=>`<div><span>${e.name} · ${e.year}</span><div><i class="${e.value<0?'loss':''}" style="width:${100*Math.abs(e.value||0)/max}%"></i></div><b>${fmt(k,e.value)}</b></div>`)}</div>
+    <p class="hint">Bar length shows magnitude. Negative values appear in red. ${!multiple(k)&&!percentKey(k)?unitLabel():''}</p>`;
+}
+function breakdown(owners) {
+  const p=profile();
+  if(!p) return '<p>Segment details are available for the bundled companies.</p>'+documents();
+  const entries=Object.entries(owners?p.owners:p.segments);
+  return `${heading(owners?'Ownership · '+p.asOf:'Revenue breakdown · FY2024')}
+  <div class="chart">${join(entries,([key,v])=>`<div><span>${key}</span><div><i class="${v<0?'loss':''}" style="width:${owners?v:100*Math.abs(v)/analyze(company,2024).revenue}%"></i></div><b>${owners?num(v,2)+'%':fmt('revenue',v)}</b></div>`)}</div>
+  <p>${owners?'Reported ownership snapshot. Categories vary by issuer.':unitLabel()+'. Figures are rounded individually. Eliminations remove sales within the group.'}</p>
+  ${annualLink(owners?p.ownershipPage:p.segmentPage,'2024 annual report')}`;
+}
+function overview() {
+  const r=row();
+  return `${heading('Company overview',yearControl()+units())}<p>${escapeHTML(company.sector)} · FY${r.year} · ${unitLabel()}</p>
+  <div class="cards">${join(['revenue','netProfit','netMargin','roe'],k=>`<article>${titles[k]}<strong>${fmt(k,r[k])}</strong>${k==='revenue'?delta(r.revenueGrowth):k==='netProfit'?delta(r.profitGrowth):formulas[k]}</article>`)}</div>
+  <div class="pair"><article>${heading('Net revenue')}${chart([company],'revenue')}</article><article>${heading('Operating cash flow')}${chart([company],'operatingCashFlow')}</article></div>
+  ${grid([r],['assets','liabilities','equity','roa','currentRatio','cashConversion'])}`;
+}
+function comparePanel() {
+  const screen=view==='screener', saved=view==='watchlist', industry=view==='industry';
+  const headingText=industry?'Industry · '+escapeHTML(company.sector):side[view];
+  const col=[...new Set(['revenue','revenueGrowth','netProfit','netMargin','roe','currentRatio',...(screen?[testKey]:[])])];
+  const sectors=[...new Set(data.companies.map(c=>c.sector))];
+  return `${heading(headingText,yearControl(true)+units())}
+  ${screen?`<form class="tools" id="criteria">${select('sector',['All sectors',...sectors],sector,'Sector')}
+  ${select('testKey',labels,testKey,'Screen metric',titles)}
+  <label>Minimum (${percentKey(testKey)?'%':multiple(testKey)?'×':'VND billion'}) <input id="threshold" type="number" step="any" placeholder="${percentKey(testKey)?'%':multiple(testKey)?'×':'VND billion'}" value="${threshold}"></label>
+  <button class="green">Apply</button><button type="button" data-clear>Reset</button></form>`:''}
+  <p>${industry?'Only companies in this sector are shown.':saved?'Use the bookmark beside a company name to manage your list.':'Compare companies across sectors with care. Select a column to sort.'}</p>
+  <div class="scroll"><table><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
+  ${join(data.companies.filter(c=>(!industry||company.sector===c.sector)&&(!saved||watch.includes(c.ticker))&&(!screen||sector==='All sectors'||sector===c.sector))
+    .map(c=>({c,r:analyze(c,year)})).filter(({r})=>r&&(!screen||threshold===''||(r[testKey]!=null&&r[testKey]>=Number(threshold)/(percentKey(testKey)?100:1))))
+    .sort((a,b)=>a.r[sortKey]==null?1:b.r[sortKey]==null?-1:(ascending?1:-1)*(a.r[sortKey]-b.r[sortKey])),
+    ({c,r})=>`<tr><td><div class="wrap">${companyLink(c,'overview')}${bookmark(c)}</div></td>${join(col,k=>`<td>${k==='revenueGrowth'?delta(r[k]):fmt(k,r[k])}</td>`)}</tr>`)}
+  </tbody></table></div><p class="empty">No matching companies for this year. <a href="#compare">Browse companies ↗</a></p>
+  ${industry?breakdown(false):''}`;
+}
+let sector='All sectors';
+
+function documents(companies=[company]) {
+  return join(companies,c=>{
+    const docs = new Map();
+    for(const r of annualRows(c).reverse()) for(const s of r.sources) docs.set(s.url,s.label);
+    return `<article class="document">${companyLink(c)}${join([...docs],([url,label])=>external(url,label))}</article>`;
+  });
+}
+function eventCard(c) {
+  const p=profiles[c.ticker];
+  return `<article><small>${p.date} · ${c.ticker} · Annual general meeting</small><h3>${p.event}</h3>
+  <p>Management target for FY2025 · ${p.guidance} of ${num(p.target)}${p.growth?'%':' VND billion'}</p>${external(p.article,'Company announcement')}</article>`;
+}
+function resultsCard(c) {
+  const r=latest(c);
+  return `<article><small>${c.ticker} · FY${r.year} · Annual results</small><h3>${escapeHTML(c.name)} reports ${fmt('netProfit',r.netProfit)} ${unitLabel()} in net profit</h3>
+    <p>Annual revenue growth ${delta(r.revenueGrowth)} &nbsp; Profit growth ${delta(r.profitGrowth)}</p>
+    ${external(source(r,'netProfit'),'Read the income statement')}</article>`;
+}
+function guidance() {
+  const p=profile(), r=latest(company);
+  const value=p.growth?growth(r[p.measure],analyze(company,2024)[p.measure])*100:r[p.measure];
+  const format=v=>num(v,p.growth?2:0)+(p.growth?'%':' bn');
+  return `${heading('FY2025 estimates vs. actuals')}<p>${p.guidance} · Company guidance from the annual meeting, compared with the consolidated filing.</p>
+  <div class="cards"><article>Management target<strong>${format(p.target)}</strong></article>
+  <article>Actual<strong>${format(value)}</strong>${external(source(r,p.measure),'Open filing')}</article>
+  <article>Difference<strong>${p.growth?num(value-p.target,2)+' pp':format(value-p.target)}</strong></article></div>
+  ${eventCard(company)}<p>These targets came from management. For your own assumptions, <a href="${route('modeling')}">open Modeling ↗</a></p>`;
+}
+function projection() {
+  return `${heading('Three-year scenario')}<p>Start from FY${latest(company).year} actuals and change the assumptions. This illustration assumes constant revenue growth and net margin.</p>
+    <div class="tools"><label>Annual growth (%) <input id="rate" type="number" min="-100" max="100" step="any" value="5"></label>
+    <label>Net margin (%) <input id="margin" type="number" min="-100" max="100" step="any" value="${Math.round((latest(company).netMargin??0)*1000)/10}"></label></div>
+    <div id="projection"></div><p>Figures are hypothetical. Revenue compounds each year. Projected profit equals projected revenue times the margin.</p>`;
+}
+function project() {
+  const rate=document.querySelector('#rate').valueAsNumber, margin=document.querySelector('#margin').valueAsNumber;
+  const el=document.querySelector('#projection'), base=latest(company);
+  if(![rate,margin].every(x=>Number.isFinite(x)&&Math.abs(x)<=100)) {el.textContent='Enter two percentages between −100 and 100.';return;}
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th>${unitLabel()}</th><th>Net revenue</th><th>Net profit</th></tr></thead><tbody>
+    ${join([base,...scenario(base,rate,margin)],(r,i)=>`<tr><td>${r.year} · ${i?'Scenario':'Actual'}</td><td>${fmt('revenue',r.revenue)}</td><td>${fmt('netProfit',r.netProfit)}</td></tr>`)}
+    </tbody></table></div>`;
+}
+const noteKey=()=>'notes:'+(isBuiltIn()?'reviewed:':'imported:')+company.ticker;
+function content() {
+  if(!isBuiltIn() && ['news','calendar','ownership','estimates'].includes(view)) return heading('Imported dataset')+'<p>Supplemental research is only available with the bundled companies.</p>'+documents();
+  switch(view) {
+    case 'financials':return statementsPanel();
+    case 'overview':return overview();
+    case 'charts':return heading('Charting',select('metric',labels,metric,'Chart metric',titles)+units())+
+      `<label><input type="checkbox" id="comparison" ${comparison?'checked':''}> Compare all companies</label>
+      ${chart(comparison?data.companies:[company],metric)}${companyLink(company)}<p>${profile()?external(profile().market,'Stock price & chart on TradingView'):''}</p>`;
+    case 'industry':case 'dashboard':case 'compare':case 'screener':case 'watchlist':
+      return comparePanel()+(view==='dashboard'?heading('Revenue by company')+chart(data.companies,'revenue'):'');
+    case 'estimates':return guidance();
+    case 'news':return heading('Company news · Archive')+resultsCard(company)+eventCard(company)+`<p>${external(profile().market,'More company updates on TradingView')}</p>`;
+    case 'calendar':return heading('Events calendar · 2025 archive')+join([...data.companies].sort((a,b)=>profiles[a.ticker].date.localeCompare(profiles[b.ticker].date)),eventCard);
+    case 'ir':return heading('Investor relations')+(profile()?eventCard(company)+`<p>${annualLink(1,'Annual report 2024')}</p>`:'')+documents();
+    case 'filings':return heading('Filings','<input type="search" id="docs" placeholder="Find reports" aria-label="Find reports">')+documents()+'<p hidden id="no-docs">No matching reports.</p>';
+    case 'ownership':return breakdown(true);
+    case 'research':return heading('Research notes · '+company.ticker)+
+      `<p>Saved only in this browser. Use this space to record questions and observations.</p>
+      <textarea id="notes" aria-label="Research notes" placeholder="Which line in the report helps explain the change in profit?">${escapeHTML(read(noteKey()))}</textarea>
+      <div class="tools"><button class="green" data-save>Save notes</button><button data-text>Download notes</button></div>${documents()}`;
+    case 'modeling':return projection();
+    case 'dividends':return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
+      grid(annualRows(company).reverse(),['dividends','financing'])+chart([company],'dividends');
+    case 'market':return heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
+      (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(profiles[c.ticker].market,c.name+' on TradingView')}</article>`):'');
+    case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?packagedData.coverageNote:'Custom dataset loaded in this tab.'} Imports replace the current view until reload. Files stay on your device.</p>
+      <div class="tools"><button data-json>Download JSON</button><button data-import>Import JSON</button><input hidden type="file" accept=".json" id="file"><button data-export>Export CSV</button></div>
+      ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md','Data dictionary and review notes')}</p>`;
+    case 'methodology':return heading('How it works')+`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
+      Annual rows follow consolidated Vietnamese Accounting Standards. Profit and equity include non-controlling interests.</p>
+      <p>Average assets and equity use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>
+      ${join(Object.entries(formulas),([k,f])=>`<article><b>${titles[k]}</b> &nbsp; ${f}</article>`)}
+      <p>Use the figures for historical analysis. Compare sectors with care. ${external(repo,'Project source')}</p>`;
   }
-  content += `<line x1="${left}" x2="${width - right}" y1="${y(0)}" y2="${y(0)}" stroke="#bdccba"/>`;
-  rows.forEach((row, i) => {
-    const center = left + step * (i + .5);
-    for (const [index, key, color] of [[0, 'revenue', '#2f6751'], [1, 'netProfit', '#b9d993']]) {
-      const x = center + (index === 0 ? -barWidth - 3 : 3);
-      const position = Math.min(y(row[key]), y(0));
-      content += `<rect x="${x}" y="${position}" width="${barWidth}" height="${Math.max(0, Math.abs(y(row[key]) - y(0)))}" rx="3" fill="${color}"><title>${row.year} ${key === 'revenue' ? 'net revenue' : 'net profit'}: ${number(row[key])} VND billion</title></rect>`;
-      content += `<text x="${x + barWidth / 2}" y="${row[key] >= 0 ? position - 7 : y(row[key]) + 14}" text-anchor="middle" class="chart-value">${number(row[key])}</text>`;
+}
+function modal(html) {
+  dialog.innerHTML='<button class="close" aria-label="Close" data-close>×</button>'+html;
+  dialog.showModal();
+}
+function audit(k,y) {
+  const r=analyze(company,y), calc=formulas[k];
+  const inputs={
+    roe:['netProfit','equity'],roa:['netProfit','assets'],revenueGrowth:['revenue'],profitGrowth:['netProfit'],
+    netMargin:['netProfit','revenue'],operatingMargin:['operatingProfit','revenue'],grossMargin:['grossProfit','revenue'],
+    cashConversion:['operatingCashFlow','netProfit'],currentRatio:['currentAssets','currentLiabilities'],
+    workingCapital:['currentAssets','currentLiabilities'],freeCashFlow:['operatingCashFlow','capex'],
+    liabilitiesToEquity:['liabilities','equity']
+  };
+  const links=calc?[r,...(/Growth|^ro[ae]$/.test(k)?[analyze(company,y-1)]:[])].filter(Boolean).map(item=>join(inputs[k].filter(key=>item===r||key!=='netProfit'||k==='profitGrowth'),key=>
+    `<p>${external(source(item,key),'FY'+item.year+' · '+titles[key]+' · '+fmt(key,item[key])+' '+unitLabel())}</p>`)).join(''):external(source(r,k),'Open filing · '+r.sources[0].label);
+  modal(`<small>${company.ticker} / FY${y}</small><h2>${titles[k]}</h2><h3>${fmt(k,r[k])} ${multiple(k)||percentKey(k)?'':unitLabel()}</h3>
+    <p>${calc||'Consolidated VAS figure, rounded to whole VND billions.'}</p>${links}<p><button data-chart="${k}">Chart metric ↗</button></p>`);
+}
+const normalized=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
+function results(value='') {
+  const match=s=>normalized(s).includes(normalized(value.trim()));
+  document.querySelector('#results').innerHTML=(join(data.companies.filter(c=>match(c.name+' '+c.ticker+' '+c.sector)),c=>companyLink(c, Object.hasOwn(companyViews,view)?view:'financials'))+
+    join(Object.entries({...side,...companyViews}).filter(([,t])=>match(t)),([k,t])=>`<a href="${route(k)}">${t} ↗</a>`))||'<p>No matching companies or tools.</p>';
+}
+function search() {
+  modal('<input id="query" placeholder="Search companies or tools" aria-label="Search companies or tools"><div id="results"></div>');
+  results(); document.querySelector('#query').focus();
+}
+function render() {
+  if(dialog.open) dialog.close();
+  root.innerHTML=view==='home'?landing():shell();
+  document.title=(view==='home'?'Vietnam Equity Research':(companyViews[view]||side[view])+' · '+company.ticker)+' | Fin Sight';
+  if(view==='modeling') project();
+  if(view==='financials') filterRows();
+  for(const active of document.querySelectorAll('.tabs .active, .rail .active')){
+    const nav=active.parentElement;
+    if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
+  }
+}
+function navigate() {
+  let [key,ticker]=location.hash.slice(1).split('/');
+  const next=data.companies.find(c=>c.ticker===ticker);
+  if(next&&next!==company) {company=next;year=latest(company).year;}
+  if(['segments','custom'].includes(key)) {statement=key==='segments'?'Segments & KPIs':'Custom Metrics';key='financials';}
+  view=Object.hasOwn(companyViews,key)||Object.hasOwn(side,key)?key:'home';
+  if(Object.hasOwn(companyViews,view)&&!row()) year=latest(company).year;
+  firstYear=0;lastYear=9999;filter='';
+  render();
+  if(['tour','coverage','catalogue'].includes(key)) document.getElementById(key).scrollIntoView();
+  else window.scrollTo(0,0);
+}
+function filterRows() {
+  let count=0;
+  for(const tr of document.querySelectorAll('[data-metric]')) {
+    tr.hidden=!titles[tr.dataset.metric].toLowerCase().includes(filter.toLowerCase());
+    if(!tr.hidden)count++;
+  }
+  const empty=document.querySelector('#no-metrics');
+  if(empty)empty.hidden=count>0;
+}
+function download(name,text,mime) {
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:mime}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function changeData(next) {
+  data=next; company=data.companies[0];year=latest(company).year;sector='All sectors';
+  threshold='';statement='Income Statement';firstYear=0;lastYear=9999;filter='';render();
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,a');
+  document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
+  if(!el)return;
+  if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}
+  const d=el.dataset;
+  if('close'in d)return dialog.close();
+  if(el.id==='search'||'search'in d)return search();
+  if('audit'in d)return audit(d.audit,Number(d.y));
+  if('chart'in d) {
+    metric=d.chart;comparison=false;dialog.close();location.hash=route('charts');return;
+  }
+  if('export'in d) {
+    if(['screener','watchlist','industry','compare','dashboard'].includes(view)){
+      const list=[...document.querySelectorAll('.panel tbody [data-watch]')].map(el=>data.companies.find(c=>c.ticker===el.dataset.watch));
+      if(!list.length)return notify('There are no companies in this selection.');
+      return download(view+'-'+year+'.csv',toCSV(list,year),'text/csv;charset=utf-8');
     }
-    content += `<text x="${center}" y="${height - 11}" text-anchor="middle" class="chart-label">${row.year}</text>`;
-  });
-  $('trend-chart').innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Annual revenue and profit in VND billion. Exact figures are available in the financial statements table below.">${content}</svg>`;
-}
-
-function renderComparison() {
-  const year = Number($('compare-year').value);
-  const sort = $('sort').value;
-  const rows = data.companies.map(company => ({ company, row: analyze(company, year) }))
-    .sort((a, b) => (b.row?.[sort] ?? -Infinity) - (a.row?.[sort] ?? -Infinity) || a.company.ticker.localeCompare(b.company.ticker));
-  $('comparison').innerHTML = `<table><caption class="visually-hidden">Company comparison for ${year}</caption><thead><tr>${['Company', 'Revenue (VND bn)', 'Growth', 'Net margin', 'ROA', 'ROE', 'Liabilities / equity', 'Current ratio'].map(label => `<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows.map(({ company, row }) => `<tr><td class="comparison-name"><button class="company-button" data-ticker="${escape(company.ticker)}">${escape(company.ticker)}<small>${escape(company.name)}</small></button></td>${row ? `<td>${number(row.revenue)}</td><td>${percent(row.revenueGrowth)}</td><td>${percent(row.netMargin)}</td><td>${percent(row.roa)}</td><td>${percent(row.roe)}</td><td>${multiple(row.liabilitiesToEquity)}</td><td>${multiple(row.currentRatio)}</td>` : '<td colspan="7">No data for this year</td>'}</tr>`).join('')}</tbody></table>`;
-}
-
-function switchView() {
-  if (!data) return;
-  const titles = { overview: 'Company overview', compare: 'Compare companies', sources: 'Data & sources', methodology: 'How it works' };
-  const view = Object.hasOwn(titles, location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
-  document.querySelectorAll('.view').forEach(section => { section.hidden = section.id !== view; });
-  document.querySelectorAll('[data-view]').forEach(link => {
-    link.classList.toggle('active', link.dataset.view === view);
-    if (link.dataset.view === view) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
-  });
-  $('breadcrumb').textContent = titles[view];
-  document.title = `${titles[view]} · Fin Sight`;
-}
-
-function download(content, filename, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  const link = document.createElement('a');
-  link.href = url; link.download = filename; link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  notice(`Downloaded ${filename}.`);
-}
-
-$('company').addEventListener('change', selectCompany);
-$('year').addEventListener('change', renderOverview);
-$('compare-year').addEventListener('change', renderComparison);
-$('sort').addEventListener('change', renderComparison);
-window.addEventListener('hashchange', switchView);
-$('comparison').addEventListener('click', event => {
-  const button = event.target.closest('[data-ticker]');
-  if (!button) return;
-  $('company').value = button.dataset.ticker;
-  selectCompany();
-  const company = data.companies.find(item => item.ticker === button.dataset.ticker);
-  if (analyze(company, $('compare-year').value)) $('year').value = $('compare-year').value;
-  renderOverview();
-  location.hash = 'overview';
+    const one=Object.hasOwn(companyViews,view);
+    return download((one?company.ticker:'fin-sight')+'.csv',toCSV(one?[company]:data.companies),'text/csv;charset=utf-8');
+  }
+  if('json'in d)return download('financials.json',JSON.stringify(data,null,2),'application/json');
+  if('import'in d)return document.querySelector('#file').click();
+  if('reset'in d)return changeData(packagedData);
+  if('save'in d) {if(save(noteKey(),document.querySelector('#notes').value))notify('Notes saved in this browser.');return;}
+  if('text'in d)return download(company.ticker+'.txt',document.querySelector('#notes').value,'text/plain');
+  if('watch'in d) {
+    watch=watch.includes(d.watch)?watch.filter(t=>t!==d.watch):[...watch,d.watch];
+    save('watch',watch.filter(Boolean).join(','));
+    if(view!=='watchlist'){el.outerHTML=bookmark(data.companies.find(c=>c.ticker===d.watch)); return;}
+  } else if(d.tab) {statement=d.tab;filter='';}
+  else if(d.unit)unit=d.unit;
+  else if('precision'in d)decimals=Number(d.precision);
+  else if('all'in d){firstYear=0;lastYear=9999;}
+  else if(d.date)firstYear=lastYear=Number(d.date);
+  else if(d.sort){ascending=d.sort===sortKey?!ascending:false;sortKey=d.sort;}
+  else if('clear'in d){threshold='';sector='All sectors';testKey='netMargin';}
+  else return;
+  render();
 });
-$('export-overview').addEventListener('click', () => {
-  const company = data.companies.find(item => item.ticker === $('company').value);
-  download(toCSV([company]), `${company.ticker}-financials.csv`, 'text/csv;charset=utf-8');
+document.addEventListener('input',({target:el})=>{
+  if(el.id==='query')results(el.value);
+  if(el.id==='filter'){filter=el.value;filterRows();}
+  if(el.id==='docs'){
+    const links=[...document.querySelectorAll('.document .external')];
+    links.forEach(a=>a.hidden=!normalized(a.textContent).includes(normalized(el.value)));
+    document.querySelector('#no-docs').hidden=links.some(a=>!a.hidden);
+  }
+  if(['rate','margin'].includes(el.id))project();
 });
-$('export-all').addEventListener('click', () => download(toCSV(data.companies), 'vietnam-company-financials.csv', 'text/csv;charset=utf-8'));
-$('download-json').addEventListener('click', () => download(JSON.stringify(data, null, 2), 'financials.json', 'application/json'));
-$('restore-data').addEventListener('click', () => { data = structuredClone(original); custom = false; populate(); notice('Original historical dataset restored.'); });
-$('import-json').addEventListener('change', async event => {
-  const file = event.target.files[0];
-  if (!file) return;
-  try {
-    if (file.size > 2_000_000) throw new Error('Choose a JSON file smaller than 2 MB.');
-    const candidate = validateDataset(JSON.parse(await file.text()));
-    data = candidate; custom = true; populate();
-    notice('Custom dataset loaded for this tab. Its structure passed validation; its figures have not been independently verified.');
-  } catch (error) { notice(`Import failed: ${error.message} The current dataset is unchanged.`, true); }
-  event.target.value = '';
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='criteria')return;
+  e.preventDefault();threshold=document.querySelector('#threshold').value;render();
 });
-
-try {
-  // Included by scripts/build.mjs so the same app also works from file:// offline.
-  original = validateDataset(packagedData);
-  data = structuredClone(original);
-  populate();
-} catch (error) {
-  $('loading').hidden = true;
-  notice(`Could not load the dashboard. ${error.message} Check the dataset and rebuild with node scripts/build.mjs.`, true);
-}
+document.addEventListener('change',async({target:el})=>{
+  const value=el.value;
+  switch(el.id){
+    case 'file':try {
+      const file=el.files[0];if(!file)return;
+      if(file.size>5000000)throw new Error('Maximum file size is 5 MB.');
+      return changeData(validateDataset(JSON.parse(await file.text())));
+    } catch(err){el.value='';notify(err.message);return;}
+    case 'year':year=Number(value);break;
+    case 'from':firstYear=Number(value);lastYear=Math.max(firstYear,lastYear);break;
+    case 'to':lastYear=Number(value);firstYear=Math.min(firstYear,lastYear);break;
+    case 'reverse':reverse=el.checked;break;
+    case 'numerator':numerator=value;break;
+    case 'denominator':denominator=value;break;
+    case 'metric':metric=value;break;
+    case 'comparison':comparison=el.checked;break;
+    case 'sector':sector=value;break;
+    case 'testKey':testKey=value;threshold='';break;
+    default:return;
+  }
+  render();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='query')return document.querySelector('#results a')?.click();
+  if(e.target.matches('input,select,textarea')||dialog.open)return;
+  if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search();}
+});
+window.addEventListener('hashchange',navigate);
+navigate();
