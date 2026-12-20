@@ -24,6 +24,10 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 
 **Data scope:** nine company-year records covering **2023–2025**, each with 22 consolidated VAS figures from 2024 and 2025 filings. Values are rounded to whole **VND billions**. This is historical data, not the latest available reporting period. There is no automatic refresh or live stock-price feed. See [data provenance](docs/DATA.md).
 
+## Opening page
+
+Scroll to move the garden and the terminal preview. The pause button saves your animation preference on this device. The page also honors the operating system’s reduced-motion setting. The terminal itself stays static. Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
+
 ## Run locally
 
 **Quickest option:** double-click `index.html`. The browser bundle includes the dataset, so the dashboard also works directly from your files. No server is required to view it.
@@ -60,6 +64,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 index.html             Page shell and local bundle loader
 garden.jpg             Generated homepage artwork
 src/research.js        Filing page map and supplemental issuer research
+src/motion.js          Scroll effects, ambient lighting and reduced-motion handling
 styles.css             Responsive visual design
 src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation

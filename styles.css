@@ -39,7 +39,7 @@ footer{color:#aaaab6;font-size:12px;gap:18px;padding:22px 0;flex-wrap:wrap}
 .hero:before{background:url(./garden.jpg) 65% 46%/cover no-repeat;filter:saturate(.63)}
 .hero:after{background:linear-gradient(0deg,#070910 0%,#070910c2 9%,transparent 36%,transparent 84%,#070910b0),linear-gradient(90deg,#070910e8 0%,#070910a6 37%,#07091030 74%,#0709103d)}
 .hero h1{font-size:clamp(48px,4.45vw,87px);line-height:1.055;letter-spacing:-.045em;font-weight:500;color:white}
-.hero h1 span,.intro>small{color:var(--orange)}
+.hero h1 em span,.intro>small{color:var(--orange)}
 .hero p{color:#edeef1;max-width:585px;margin:22px 0 30px;font-size:clamp(16px,1.14vw,21px);line-height:1.6}
 .actions{gap:16px}
 .actions a{justify-content:center;border:1px solid #faf9f7;border-radius:40px;font-size:17px;font-weight:550;min-height:50px;padding:0 26px;min-width:206px}
@@ -259,4 +259,59 @@ dialog h2{margin:12px 0}
   .bar .green{padding:8px}
   .timeline{gap:3px}
   .line button{font-size:8px}
+}
+
+/* Landing-page motion. The terminal and the default static view are unaffected. */
+.hero{overflow:hidden}
+.hero-copy{position:relative;z-index:2}
+.hero h1>span,.hero h1 em{display:block}
+.hero h1 em{font-style:normal}
+.hero canvas{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#motion,.scroll-cue,.progress{display:none}
+#motion{position:fixed;z-index:10;bottom:22px;right:var(--pad);width:38px;height:38px;place-items:center;border-radius:50%;background:#0e111990;border-color:#ffffff40;padding:0;backdrop-filter:blur(12px)}
+#motion svg{width:16px;stroke:currentColor;stroke-width:2.25;stroke-linejoin:round;fill:none}
+#motion:hover{background:#282d35}
+.scroll-cue{position:absolute;bottom:27px;left:50%;width:36px;height:54px;transform:translateX(-50%);z-index:3}
+.scroll-cue i{position:absolute;left:50%;width:1px;height:100%;background:linear-gradient(transparent,#f67736);transform-origin:top}
+.scroll-cue i:after{content:'';position:absolute;bottom:0;left:-3px;width:6px;height:6px;border-right:1px solid #ff8544;border-bottom:1px solid #ff8544;transform:rotate(45deg)}
+@media(prefers-reduced-motion:no-preference){
+  #motion{display:grid}
+  .moving .hero canvas,.moving .scroll-cue,.moving .progress{display:block}
+  .moving .progress{height:2px;position:fixed;inset:0 0 auto;background:linear-gradient(90deg,#e95c1e,#ffad75);z-index:11;transform:scaleX(var(--progress,0));transform-origin:left}
+  .moving .hero:before{will-change:transform;transform:translate3d(0,var(--depth,0px),0);animation:light-up 1.8s ease-out both}
+  .moving .hero:after{background-color:rgb(7 9 16 / var(--shade,0))}
+  .moving .hero-copy{opacity:var(--fade,1);transform:translate3d(0,var(--lift,0px),0)}
+  .moving .hero h1>span{overflow:hidden;padding:0 .08em .11em;margin:0 -.08em -.11em}
+  .moving .hero h1 em{animation:unveil .95s cubic-bezier(.19,.9,.23,1) both}
+  .moving .hero h1>span:nth-child(2) em{animation-delay:.105s}
+  .moving .hero h1>span:nth-child(3) em{animation-delay:.21s}
+  .moving .hero p,.moving .hero .actions{animation:arrive .78s .32s cubic-bezier(.2,.9,.3,1) both}
+  .moving .hero .actions{animation-delay:.46s}
+  .moving .scroll-cue{opacity:var(--fade,1)}
+  .moving .scroll-cue i{animation:descend 2.6s .8s ease-in-out infinite both}
+  .moving .floating nav{animation:drop-in .76s cubic-bezier(.15,.88,.3,1) both}
+  .moving .intro{position:relative;isolation:isolate}
+  .moving .intro:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--glow,0);background:radial-gradient(ellipse at 50% 52%,#1e365642,transparent 68%)}
+  .moving .intro>small,.moving .intro>h2,.moving .intro>p,.moving .intro>.actions,.moving .tiles a,.moving .companies a{
+    opacity:var(--reveal,1);translate:0 calc((1 - var(--reveal,1))*36px)}
+  .moving .preview{perspective:1300px;opacity:calc(1 - var(--entry,0)*.84)}
+  .moving .preview>div{transform-origin:50% 90%;transform:translateY(calc(var(--entry,0)*17%)) rotateX(calc(var(--entry,0)*23deg)) scale(calc(1 - var(--entry,0)*.14));box-shadow:0 20px 70px #0009}
+  .moving .preview aside{transform:translate3d(calc(var(--entry,0)*-84%),calc(var(--entry,0)*49%),0) rotate(calc(var(--entry,0)*-10deg));opacity:1}
+  .moving .preview:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 28%,#b2ceff17 46%,#fff2 50%,transparent 62%);transform:translateX(calc(var(--sweep,140%) - 45%))}
+  .moving .tiles a,.moving .actions a{transition:transform .32s,background-color .25s,border-color .25s}
+  .moving .tiles a:hover,.moving .actions a:hover{transform:translateY(-4px)}
+  .moving .actions a:active{transform:translateY(0)}
+}
+@keyframes light-up{from{opacity:.25;filter:saturate(.25) brightness(.55)}to{opacity:1;filter:saturate(.63) brightness(1)}}
+@keyframes unveil{from{transform:translateY(110%);opacity:.1}to{transform:none;opacity:1}}
+@keyframes arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes drop-in{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes descend{0%{transform:scaleY(.1);opacity:0}45%{transform:scaleY(.88);opacity:1}80%,100%{transform:translateY(11px) scaleY(.35);opacity:0}}
+@media(max-width:640px){
+  #motion{bottom:12px;width:32px;height:32px}
+  .scroll-cue{bottom:16px;height:35px}
+  .home footer{padding-bottom:62px}
+}
+@media(prefers-reduced-motion:reduce){
+  .home *{transition:none!important;animation:none!important}
 }

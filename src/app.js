@@ -111,13 +111,15 @@ function landing() {
     ['Macro data','Check inflation and GDP growth from Vietnam’s statistics office.','market']
   ];
   const menu=(label,items)=>`<details><summary>${label}</summary><div>${join(items,([k,t])=>`<a href="#${k}">${t}</a>`)}</div></details>`;
-  return `<div class="home"><header class="floating"><nav>${brand}
+  return `<div class="home"><div class="progress" aria-hidden="true"></div>
+    <button id="motion" aria-label="Pause animations"></button><header class="floating"><nav>${brand}
     ${menu('Products',[['financials','Terminal'],['screener','Stock screener'],['compare','Compare companies']])}
     <a href="#coverage">Coverage</a>${menu('Resources',[['sources','Data & sources'],['methodology','How it works'],['catalogue','All features']])}</nav>
     <nav><a href="${repo}">GitHub</a><a class="white" href="#financials">${icon('arrow')} Open Terminal</a></nav></header>
-    <section class="hero"><div><h1><span>Fin Sight Terminal,</span> The<br> Vietnamese Company<br> Research Terminal</h1>
+    <section class="hero"><canvas aria-hidden="true"></canvas><div class="hero-copy"><h1><span><em><span>Fin Sight Terminal,</span> The</em></span> <span><em>Vietnamese Company</em></span> <span><em>Research Terminal</em></span></h1>
     <p>Explore Vietnam’s listed companies. Compare financial statements, check ratios and trace every figure to its annual report.</p>
-    <div class="actions"><a class="white" href="#financials">${icon('arrow')} Get Started Free</a><a href="#tour">Tour The Platform</a></div></div></section>
+    <div class="actions"><a class="white" href="#financials">${icon('arrow')} Get Started Free</a><a href="#tour">Tour The Platform</a></div></div>
+    <a class="scroll-cue" href="#coverage" aria-label="Scroll to company coverage"><i></i></a></section>
     <section class="intro" id="coverage"><small>VIETNAM EQUITIES · HISTORICAL ANNUAL DATA</small>
     <div class="companies">${join(data.companies.slice(0,6),c=>companyLink(c))}</div></section>
     <section class="intro" id="tour"><small>✦ &nbsp; PRODUCT</small><h2>Company research in one place</h2>
@@ -369,10 +371,13 @@ function search() {
   modal('<input id="query" placeholder="Search companies or tools" aria-label="Search companies or tools"><div id="results"></div>');
   results(); document.querySelector('#query').focus();
 }
+let stopMotion=()=>{};
 function render() {
   if(dialog.open) dialog.close();
+  stopMotion();
   root.innerHTML=view==='home'?landing():shell();
   document.title=(view==='home'?'Vietnam Equity Research':(companyViews[view]||side[view])+' · '+company.ticker)+' | Fin Sight';
+  if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   if(view==='modeling') project();
   if(view==='financials') filterRows();
   for(const active of document.querySelectorAll('.tabs .active, .rail .active')){
@@ -414,6 +419,14 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
   document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
+  if(el.id==='motion')return;
+  if(view==='home'&&el.tagName==='A'&&['#home','#tour','#coverage','#catalogue'].includes(el.getAttribute('href'))&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
+    e.preventDefault();
+    if(el.hash!==location.hash)history.pushState(null,'',el.hash);
+    const dest=el.hash==='#home'?root:document.getElementById(el.hash.slice(1));
+    dest.scrollIntoView({behavior:root.firstElementChild.classList.contains('moving')?'smooth':'instant'});
+    return;
+  }
   if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}
   const d=el.dataset;
   if('close'in d)return dialog.close();
