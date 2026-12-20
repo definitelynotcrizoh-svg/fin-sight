@@ -21,7 +21,8 @@ export function metrics(row, previous) {
       ? ratio(row.netProfit, (row.equity + prior.equity) / 2) : null,
     liabilitiesToEquity: ratio(row.liabilities, row.equity),
     currentRatio: ratio(row.currentAssets, row.currentLiabilities),
-    workingCapital: row.currentAssets - row.currentLiabilities,
+    workingCapital: Number.isFinite(row.currentAssets) && Number.isFinite(row.currentLiabilities)
+      ? row.currentAssets - row.currentLiabilities : null,
     freeCashFlow: Number.isFinite(row.capex) ? row.operatingCashFlow + row.capex : null,
     operatingMargin: ratio(row.operatingProfit, row.revenue),
     cashConversion: ratio(row.operatingCashFlow, row.netProfit)
@@ -35,11 +36,14 @@ export const DETAIL = ['sales', 'deductions', 'cost', 'interest', 'selling', 'op
   'pretax', 'cash', 'inventory', 'capex', 'investing', 'financing', 'dividends'];
 
 export function validateDataset(data) {
-  if (!data || data.schemaVersion !== 1 || data.unit !== 'VND billion'
+  const interim = data?.schemaVersion === 2;
+  if (!data || (!interim && data.schemaVersion !== 1) || data.unit !== 'VND billion'
       || !Array.isArray(data.companies) || data.companies.length < 1 || data.companies.length > 100) {
-    throw new Error('Use schemaVersion 1, unit "VND billion", and 1–100 companies.');
+    throw new Error('Use schemaVersion 1 or 2, unit "VND billion", and 1–100 companies.');
   }
-  if (data.accountingBasis !== 'VAS' || data.scope !== 'consolidated' || data.period !== 'annual')
+  if (interim && (data.period !== '2026-09-30' || data.accountingBasis !== 'VAS'))
+    throw new Error('Version 2 requires the 30 September 2026 VAS snapshot.');
+  if (!interim && (data.accountingBasis !== 'VAS' || data.scope !== 'consolidated' || data.period !== 'annual'))
     throw new Error('Version 1 requires accountingBasis "VAS", scope "consolidated", and period "annual".');
   const tickers = new Set();
   for (const company of data.companies) {
@@ -50,10 +54,13 @@ export function validateDataset(data) {
       if (typeof company[key] !== 'string' || !company[key].trim() || company[key].length > 100)
         throw new Error(`${company.ticker}: ${key} must contain 1–100 characters.`);
     }
-    if (!Array.isArray(company.financials) || !company.financials.length || company.financials.length > 50)
+    if (interim) validateInterim(company);
+    else if (company.interim) throw new Error('Use version 2 for interim statements.');
+    if (!Array.isArray(company.financials) || (!interim && !company.financials.length) || company.financials.length > 50)
       throw new Error(`${company.ticker}: provide 1–50 annual records.`);
     const years = new Set();
     for (const row of company.financials) {
+      if (interim && row.year >= 2026) throw new Error('Only completed years before 2026 belong in the annual archive.');
       const label = `${company.ticker} ${row.year}`;
       if (!Number.isInteger(row.year) || row.year < 2000 || row.year > 2100 || years.has(row.year))
         throw new Error(`${company.ticker}: years must be unique integers from 2000 to 2100.`);
@@ -126,4 +133,98 @@ export function scenario(base, rate, margin, years = 3) {
     const revenue = base.revenue * (1 + rate / 100) ** (i + 1);
     return {year: base.year + i + 1, revenue, netProfit: revenue * margin / 100};
   });
+}
+
+// The September filing presents separate comparative periods for flows and balances.
+export const BALANCES = ['assets','liabilities','equity','currentAssets','currentLiabilities','cash','inventory','loans','deposits'];
+export const INCOME = {
+  bank: ['netInterest','fees','pretax','netProfit'],
+  broker: ['tradingRevenue','pretax','netProfit'],
+  corporate: ['revenue','cost','grossProfit','operatingProfit','pretax','netProfit']
+};
+export const CASH = ['operatingCashFlow','investing','financing','cashChange','capex','dividends'];
+export const SNAPSHOT = '9M 2026';
+
+function validateInterim(c) {
+  const report = c.interim;
+  if (!report || typeof report.kind!=='string' || !Object.hasOwn(INCOME,report.kind) || !['issuer','consolidated'].includes(report.scope))
+    throw new Error(c.ticker+' needs an interim statement type and scope.');
+  const url = new URL(report.url);
+  if (typeof report.url !== 'string' || url.protocol!=='https:' || url.username || url.password || url.hash)
+    throw new Error('Use an HTTPS filing URL without a page fragment.');
+  const income=INCOME[report.kind];
+  const required=[...income,...CASH.slice(0,4),'assets','liabilities','equity'];
+  if (report.kind==='bank') required.push('loans','deposits');
+  else required.push('currentAssets','currentLiabilities','cash');
+  if (report.kind==='corporate') required.push('inventory','capex');
+  const fields=report.lines;
+  if (!fields||typeof fields!=='object'||Array.isArray(fields)) throw new Error('Missing statement lines.');
+  for (const k of required) if (!Object.hasOwn(fields,k)) throw new Error(c.ticker+' is missing '+k);
+  for (const [k,line] of Object.entries(fields)) {
+    if (![...required,'dividends'].includes(k) || !Number.isInteger(line.page) || line.page<1 || line.page>2000)
+      throw new Error('Unrecognized line or invalid PDF page for '+k);
+    if (line.derived!==undefined && (line.derived!==true || k!=='liabilities'))
+      throw new Error('Only liabilities may be derived from assets less equity.');
+    const keys=income.includes(k)?['value','prior','q3','q3Prior']:['value','prior'];
+    for (const key of keys) if (!Number.isSafeInteger(line[key]) || Math.abs(line[key])>1e9)
+      throw new Error('Invalid '+key+' amount for '+k);
+  }
+  for (const col of ['value','prior','q3','q3Prior']) {
+    const amount=k=>fields[k][col];
+    const check=(a,b)=>{ if (Math.abs(a-b)>2) throw new Error(c.ticker+' totals do not reconcile for '+col); };
+    if (report.kind==='corporate') check(amount('revenue')-amount('cost'),amount('grossProfit'));
+    if (col.startsWith('q3')) continue;
+    check(amount('assets'),amount('liabilities')+amount('equity'));
+    check(amount('cashChange'),amount('operatingCashFlow')+amount('investing')+amount('financing'));
+    if (amount('assets')<0 || amount('liabilities')<0 || (report.kind!=='bank' &&
+        (amount('currentAssets')<0 || amount('currentLiabilities')<0 ||
+         amount('currentAssets')>amount('assets') || amount('currentLiabilities')>amount('liabilities'))))
+      throw new Error('Check the balance sheet for '+c.ticker);
+  }
+}
+
+// The prior balance is the opening balance for 2026. Prior-period returns
+// require other opening balances, so we leave them unavailable.
+export function interimRows(company,quarter=false) {
+  const {kind,lines}=company.interim;
+  const columns=quarter?['q3','q3Prior']:['value','prior'];
+  const rows=columns.map((col,index)=>{
+    const row={year:2026-index};
+    for (const [k,line] of Object.entries(lines)) {
+      if (!quarter || INCOME[kind].includes(k)) row[k]=line[col];
+    }
+    return row;
+  });
+  return rows.map((row,i)=>{
+    const prior=rows[i+1];
+    const calculated=metrics(row,prior);
+    if (quarter) calculated.roe=calculated.roa=null;
+    return {...row,...calculated};
+  });
+}
+
+export function interimCSV(companies) {
+  const rows=[['ticker','company','sector','scope','unit','field','period','value','comparisonPeriod','comparisonValue','source','calculation']];
+  for (const c of companies) {
+    const r=c.interim;
+    for (const [k,line] of Object.entries(r.lines)) {
+      const balance=BALANCES.includes(k);
+      const common=[c.ticker,c.name,c.sector,r.scope,'VND billion',k];
+      const source=r.url+'#page='+line.page;
+      rows.push([...common,balance?'2026-09-30':'9M 2026',line.value,balance?'2025-12-31':'9M 2025',line.prior,source,
+        line.derived?'Assets less equity':'']);
+      if (INCOME[r.kind].includes(k)) rows.push([...common,'Q3 2026',line.q3,'Q3 2025',line.q3Prior,source,'']);
+    }
+    const [current,previous]=interimRows(c);
+    for(const k of Object.keys(metrics({}))){
+      if (!Number.isFinite(current[k]))continue;
+      const balance=['currentRatio','liabilitiesToEquity','workingCapital'].includes(k);
+      const unit=['workingCapital','freeCashFlow'].includes(k)?'VND billion':
+        ['currentRatio','liabilitiesToEquity','cashConversion'].includes(k)?'multiple':'fraction';
+      const prior=Number.isFinite(previous[k]);
+      rows.push([c.ticker,c.name,c.sector,r.scope,unit,k,balance?'2026-09-30':'9M 2026',current[k],
+        prior?(balance?'2025-12-31':'9M 2025'):'',prior?previous[k]:'',r.url,'Calculated from rounded filing lines']);
+    }
+  }
+  return rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }

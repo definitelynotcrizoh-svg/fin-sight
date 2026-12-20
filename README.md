@@ -4,25 +4,27 @@
 
 Fin Sight is an independent student project. The visual design draws on the [Fiscal Terminal product page](https://fiscal.ai/products/terminal/). The code, generated garden artwork and research dataset were assembled separately. There is no Fiscal integration or affiliation.
 
-A financial statement analysis web app for Vietnamese listed companies. Explore FPT, Vinamilk (VNM), and Hòa Phát (HPG), compare their fundamentals, and trace the figures back to company reports.
+[Compare all 30 VN30 companies](https://definitelynotcrizoh-svg.github.io/fin-sight/#compare) using September 2026 filings. Switch between nine-month and Q3 earnings, read the balance sheet and cash flows, and follow links to the corresponding PDF pages.
 
 Built as a first-year university fintech project using **HTML, CSS, and plain JavaScript**. No API keys, database, paid data feed, or npm dependencies are needed.
 
 ## What it does
 
-- Company dashboard with annual revenue, profit, margins and return on equity.
+- Company dashboard with nine-month earnings, assets and unannualized returns. Banks show net interest income and brokers show operating revenue.
 - Source-linked income statements, balance sheets, cash flows, ratios, segment summaries and custom ratios.
-- Historical ownership, annual meeting announcements, dividend cash flows and management targets versus actuals.
+- Historical ownership, annual meetings, segments, modeling and management targets for FPT, VNM and HPG. Dividend lines appear when captured.
 - Company search with / or Cmd/Ctrl + K, a screener, watchlist and saved notes.
 - Three-year user scenarios, interactive annual charts and links to market and ETF providers.
 - Side-by-side comparisons, sortable by revenue, growth, margin and ROE.
 - Transparent formulas and source links for each company-year.
 - CSV export, JSON dataset download, and validated custom JSON import.
 - Responsive layout, keyboard navigation, and readable tables alongside charts.
-- Filtered screen exports include only the selected year and matching companies. Company exports include all years.
+- Filtered screen exports include matching companies. The interim CSV has paired reporting periods, raw figures and calculated metrics. The annual company CSV includes all available fiscal years.
 - Automated tests for accounting calculations, edge cases and data quality.
 
-**Data scope:** nine company-year records covering **2023–2025**, each with 22 consolidated VAS figures from 2024 and 2025 filings. Values are rounded to whole **VND billions**. This is historical data, not the latest available reporting period. There is no automatic refresh or live stock-price feed. See [data provenance](docs/DATA.md).
+The [September 2026 snapshot](docs/VN30.md) covers 30 companies in the July HOSE review. It contains selected statement lines and their 2025 comparatives. LPB and TCX use issuer-level reports. The other 28 use consolidated statements. FPT's treatment of FPT Telecom changed during 2026, limiting comparability.
+
+The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. There is no automatic refresh or live price feed. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
 
 ## Opening page
 
@@ -70,7 +72,9 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 data/financials.json   Sourced historical company data
 bundle.js              Generated browser code and data; also works with file://
-test/finance.test.js   Calculation and data-quality tests
+test/finance.test.js   Annual calculations and data-quality tests
+test/interim.test.js   VN30 membership, period handling, sources and exports
+docs/VN30.md           September 2026 source register
 scripts/serve.mjs      Small local development server
 scripts/build.mjs      Dependency-free browser bundle generation
 docs/DATA.md           Sources, units and transcription decisions
@@ -84,20 +88,20 @@ The data flow is **report → reviewed JSON → validation → ratio calculation
 | Metric | Formula |
 | --- | --- |
 | Revenue growth | (Current net revenue − previous net revenue) / previous net revenue |
-| Net margin | Consolidated profit after tax / net revenue |
+| Net margin | Profit after tax / net revenue |
 | Gross margin | Gross profit / net revenue |
-| ROA | Consolidated profit after tax / average total assets |
-| ROE | Consolidated profit after tax / average total equity |
+| ROA | Profit after tax / average total assets |
+| ROE | Profit after tax / average total equity |
 | Liabilities / equity | Total liabilities / total equity |
 | Current ratio | Current assets / current liabilities |
-| Operating cash / profit | Operating cash flow / consolidated profit after tax |
+| Operating cash / profit | Operating cash flow / profit after tax |
 
-Average balances use consecutive year-end observations. Unavailable or non-positive denominators return `null`, displayed as “—”; ROE requires positive opening and closing equity. The 2023 growth, ROA and ROE are unavailable because 2022 is not bundled. Total profit and equity both include non-controlling interests. Liabilities/equity is not the same as interest-bearing debt/equity. Ratios exported to CSV are fractions, e.g. `0.15` means 15%.
+Nine-month returns use average balances at 31 December 2025 and 30 September 2026 without annualizing. Annual returns use consecutive year-end observations. Unavailable or non-positive denominators return `null`, displayed as “—”; ROE requires positive opening and closing equity. The 2023 growth, ROA and ROE are unavailable because 2022 is not bundled. For consolidated reports, profit and equity both include non-controlling interests. Liabilities/equity is not the same as interest-bearing debt/equity. Ratios exported to CSV are fractions, e.g. `0.15` means 15%.
 
 ## Add data
 
 1. Download the JSON from **Data & sources**, or edit `data/financials.json`.
-2. Add a company or annual record using the existing schema and consolidated VAS basis.
+2. Use the version 2 schema for September 2026. Keep annual records separate. Version 1 remains supported for annual-only imports.
 3. Use VND billion for every numeric field. Keep negative profit/cash flow as negative numbers.
 4. Include HTTPS source links with report names and page numbers.
 5. Load the JSON in the app to preview it. Custom imports remain in the current tab only.
@@ -120,7 +124,7 @@ The `.nojekyll` file disables Jekyll processing. The GitHub Actions test workflo
 
 This release is a browser-based analysis application, with a manually maintained public dataset. Notes and watchlists use local browser storage. Scenarios are hypothetical. Coverage excludes automated market feeds, cloud accounts, transcripts, analyst consensus, private AI models and complete statement reproduction. Quotes and ETF data open on external sites. The fonts are optionally loaded from Google Fonts; system fonts work when unavailable. Custom financial data is processed locally and is not uploaded.
 
-Good next milestones are adding 2022 statements, expanding one industry for more meaningful peer comparisons, a Vietnamese interface, and a licensed data-provider integration with a Python/SQLite backend. Keep each milestone small enough to explain and test. See the [student project guide](docs/PROJECT_GUIDE.md).
+Good next milestones are adding 2022 statements, extending annual coverage to more VN30 issuers, a Vietnamese interface, and a licensed data-provider integration with a Python/SQLite backend. Keep each milestone small enough to explain and test. See the [student project guide](docs/PROJECT_GUIDE.md).
 
 ## License
 

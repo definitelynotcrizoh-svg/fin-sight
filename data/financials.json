@@ -1,15 +1,129 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "unit": "VND billion",
   "accountingBasis": "VAS",
-  "scope": "consolidated",
-  "period": "annual",
-  "coverageNote": "Historical FY2023–FY2025. FY2023 is the comparative column in the FY2024 filing. Rounded to VND billions.",
+  "period": "2026-09-30",
+  "membershipUrl": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2479382/15072026%20CBTT%20-%20Danh%20muc%20thanh%20phan%20HOSE-Index%20thang%207.2026.pdf#page=1",
+  "coverageNote": "VN30 · July 2026 HOSE review. All 30 issuers have September 2026 filings. Full-year history covers FPT, VNM and HPG for FY2023–FY2025. Amounts are rounded to VND billions.",
   "companies": [
     {
       "ticker": "FPT",
       "name": "FPT Corporation",
       "sector": "Technology & telecom",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2508914/20261028%20-%20FPT%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 75329,
+            "prior": 88142,
+            "page": 4
+          },
+          "liabilities": {
+            "value": 31290,
+            "prior": 44394,
+            "page": 5
+          },
+          "equity": {
+            "value": 44039,
+            "prior": 43748,
+            "page": 6
+          },
+          "currentAssets": {
+            "value": 45977,
+            "prior": 58137,
+            "page": 3
+          },
+          "currentLiabilities": {
+            "value": 27787,
+            "prior": 41525,
+            "page": 5
+          },
+          "cash": {
+            "value": 7377,
+            "prior": 10522,
+            "page": 3
+          },
+          "inventory": {
+            "value": 1965,
+            "prior": 2194,
+            "page": 3
+          },
+          "revenue": {
+            "value": 40023,
+            "prior": 49887,
+            "page": 7,
+            "q3": 13754,
+            "q3Prior": 17205
+          },
+          "cost": {
+            "value": 27234,
+            "prior": 31046,
+            "page": 7,
+            "q3": 9490,
+            "q3Prior": 10686
+          },
+          "grossProfit": {
+            "value": 12789,
+            "prior": 18841,
+            "page": 7,
+            "q3": 4264,
+            "q3Prior": 6519
+          },
+          "operatingProfit": {
+            "value": 8660,
+            "prior": 9470,
+            "page": 7,
+            "q3": 3027,
+            "q3Prior": 3346
+          },
+          "pretax": {
+            "value": 8770,
+            "prior": 9540,
+            "page": 7,
+            "q3": 3056,
+            "q3Prior": 3375
+          },
+          "netProfit": {
+            "value": 7776,
+            "prior": 8237,
+            "page": 7,
+            "q3": 2729,
+            "q3Prior": 2902
+          },
+          "operatingCashFlow": {
+            "value": 952,
+            "prior": 6028,
+            "page": 10
+          },
+          "investing": {
+            "value": -5543,
+            "prior": -8331,
+            "page": 10
+          },
+          "financing": {
+            "value": 1475,
+            "prior": 2852,
+            "page": 11
+          },
+          "cashChange": {
+            "value": -3116,
+            "prior": 549,
+            "page": 11
+          },
+          "capex": {
+            "value": -2029,
+            "prior": -4126,
+            "page": 10
+          },
+          "dividends": {
+            "value": -1716,
+            "prior": -2872,
+            "page": 11
+          }
+        }
+      },
       "financials": [
         {
           "year": 2023,
@@ -117,7 +231,121 @@
     {
       "ticker": "VNM",
       "name": "Vinamilk",
-      "sector": "Consumer staples · dairy",
+      "sector": "Consumer staples",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/VNM/Bao_cao_tai_chinh_Hop_nhat_Soat_xet_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 57892,
+            "prior": 53312,
+            "page": 9
+          },
+          "liabilities": {
+            "value": 19628,
+            "prior": 18829,
+            "page": 10
+          },
+          "equity": {
+            "value": 38264,
+            "prior": 34483,
+            "page": 10
+          },
+          "currentAssets": {
+            "value": 40803,
+            "prior": 36250,
+            "page": 7
+          },
+          "currentLiabilities": {
+            "value": 19305,
+            "prior": 18520,
+            "page": 10
+          },
+          "cash": {
+            "value": 3612,
+            "prior": 1795,
+            "page": 7
+          },
+          "inventory": {
+            "value": 7469,
+            "prior": 6530,
+            "page": 7
+          },
+          "revenue": {
+            "value": 53461,
+            "prior": 46689,
+            "page": 11,
+            "q3": 18465,
+            "q3Prior": 16983
+          },
+          "cost": {
+            "value": 30725,
+            "prior": 27419,
+            "page": 11,
+            "q3": 10829,
+            "q3Prior": 9912
+          },
+          "grossProfit": {
+            "value": 22737,
+            "prior": 19270,
+            "page": 11,
+            "q3": 7637,
+            "q3Prior": 7070
+          },
+          "operatingProfit": {
+            "value": 10603,
+            "prior": 8177,
+            "page": 11,
+            "q3": 3703,
+            "q3Prior": 3141
+          },
+          "pretax": {
+            "value": 10608,
+            "prior": 8173,
+            "page": 11,
+            "q3": 3694,
+            "q3Prior": 3126
+          },
+          "netProfit": {
+            "value": 8605,
+            "prior": 6586,
+            "page": 12,
+            "q3": 2962,
+            "q3Prior": 2511
+          },
+          "operatingCashFlow": {
+            "value": 7746,
+            "prior": 7008,
+            "page": 13
+          },
+          "investing": {
+            "value": -1149,
+            "prior": 2171,
+            "page": 14
+          },
+          "financing": {
+            "value": -4768,
+            "prior": -6259,
+            "page": 14
+          },
+          "cashChange": {
+            "value": 1829,
+            "prior": 2920,
+            "page": 15
+          },
+          "capex": {
+            "value": -1312,
+            "prior": -1416,
+            "page": 14
+          },
+          "dividends": {
+            "value": -3901,
+            "prior": -5257,
+            "page": 14
+          }
+        }
+      },
       "financials": [
         {
           "year": 2023,
@@ -225,7 +453,121 @@
     {
       "ticker": "HPG",
       "name": "Hòa Phát Group",
-      "sector": "Materials · steel",
+      "sector": "Materials",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/HPG/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 283450,
+            "prior": 257899,
+            "page": 4
+          },
+          "liabilities": {
+            "value": 133881,
+            "prior": 126679,
+            "page": 4
+          },
+          "equity": {
+            "value": 149568,
+            "prior": 131220,
+            "page": 5
+          },
+          "currentAssets": {
+            "value": 114130,
+            "prior": 103549,
+            "page": 2
+          },
+          "currentLiabilities": {
+            "value": 102808,
+            "prior": 94188,
+            "page": 4
+          },
+          "cash": {
+            "value": 6853,
+            "prior": 8325,
+            "page": 2
+          },
+          "inventory": {
+            "value": 46949,
+            "prior": 52131,
+            "page": 2
+          },
+          "revenue": {
+            "value": 170274,
+            "prior": 109940,
+            "page": 6,
+            "q3": 62214,
+            "q3Prior": 36407
+          },
+          "cost": {
+            "value": 139499,
+            "prior": 91838,
+            "page": 6,
+            "q3": 50292,
+            "q3Prior": 30320
+          },
+          "grossProfit": {
+            "value": 30775,
+            "prior": 18101,
+            "page": 6,
+            "q3": 11922,
+            "q3Prior": 6087
+          },
+          "operatingProfit": {
+            "value": 26681,
+            "prior": 13338,
+            "page": 6,
+            "q3": 8822,
+            "q3Prior": 4571
+          },
+          "pretax": {
+            "value": 27056,
+            "prior": 13440,
+            "page": 6,
+            "q3": 9109,
+            "q3Prior": 4628
+          },
+          "netProfit": {
+            "value": 23746,
+            "prior": 11627,
+            "page": 6,
+            "q3": 8265,
+            "q3Prior": 4012
+          },
+          "operatingCashFlow": {
+            "value": 20936,
+            "prior": 8802,
+            "page": 7
+          },
+          "investing": {
+            "value": -33419,
+            "prior": -22207,
+            "page": 7
+          },
+          "financing": {
+            "value": 11012,
+            "prior": 15610,
+            "page": 8
+          },
+          "cashChange": {
+            "value": -1471,
+            "prior": 2204,
+            "page": 8
+          },
+          "capex": {
+            "value": -14607,
+            "prior": -23863,
+            "page": 7
+          },
+          "dividends": {
+            "value": -3937,
+            "prior": -11,
+            "page": 8
+          }
+        }
+      },
       "financials": [
         {
           "year": 2023,
@@ -321,6 +663,2718 @@
           ]
         }
       ]
+    },
+    {
+      "ticker": "ACB",
+      "name": "Asia Commercial Bank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2508608/20261027%20-%20ACB%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 1104380,
+            "prior": 1025850,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 1000366,
+            "prior": 931330,
+            "page": 4
+          },
+          "equity": {
+            "value": 104013,
+            "prior": 94520,
+            "page": 4
+          },
+          "loans": {
+            "value": 757344,
+            "prior": 679153,
+            "page": 3
+          },
+          "deposits": {
+            "value": 596302,
+            "prior": 585180,
+            "page": 4
+          },
+          "netInterest": {
+            "value": 22969,
+            "prior": 19812,
+            "page": 6,
+            "q3": 8195,
+            "q3Prior": 6770
+          },
+          "fees": {
+            "value": 2610,
+            "prior": 2252,
+            "page": 6,
+            "q3": 791,
+            "q3Prior": 795
+          },
+          "pretax": {
+            "value": 16614,
+            "prior": 16072,
+            "page": 6,
+            "q3": 5879,
+            "q3Prior": 5382
+          },
+          "netProfit": {
+            "value": 13312,
+            "prior": 12840,
+            "page": 6,
+            "q3": 4699,
+            "q3Prior": 4281
+          },
+          "operatingCashFlow": {
+            "value": -45692,
+            "prior": -21191,
+            "page": 7
+          },
+          "investing": {
+            "value": -981,
+            "prior": -91,
+            "page": 8
+          },
+          "financing": {
+            "value": -3266,
+            "prior": -4467,
+            "page": 8
+          },
+          "cashChange": {
+            "value": -49939,
+            "prior": -25748,
+            "page": 8
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "BID",
+      "name": "BIDV",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510745/20261030%20-%20BID%20-%20CBTT%20BCTC%20HN%20giua%20nien%20do%20Q3.pdf",
+        "lines": {
+          "assets": {
+            "value": 3493271,
+            "prior": 3330826,
+            "page": 4
+          },
+          "equity": {
+            "value": 203020,
+            "prior": 173553,
+            "page": 5
+          },
+          "loans": {
+            "value": 2526924,
+            "prior": 2338010,
+            "page": 4
+          },
+          "deposits": {
+            "value": 2360525,
+            "prior": 2222992,
+            "page": 5
+          },
+          "netInterest": {
+            "value": 50594,
+            "prior": 44110,
+            "page": 7,
+            "q3": 17056,
+            "q3Prior": 15173
+          },
+          "fees": {
+            "value": 5442,
+            "prior": 5159,
+            "page": 7,
+            "q3": 1858,
+            "q3Prior": 1734
+          },
+          "pretax": {
+            "value": 29483,
+            "prior": 23632,
+            "page": 7,
+            "q3": 10579,
+            "q3Prior": 7594
+          },
+          "netProfit": {
+            "value": 23647,
+            "prior": 18940,
+            "page": 7,
+            "q3": 8473,
+            "q3Prior": 6087
+          },
+          "operatingCashFlow": {
+            "value": -42484,
+            "prior": 111840,
+            "page": 8
+          },
+          "investing": {
+            "value": -1622,
+            "prior": -1286,
+            "page": 9
+          },
+          "financing": {
+            "value": 16383,
+            "prior": 14307,
+            "page": 9
+          },
+          "cashChange": {
+            "value": -27723,
+            "prior": 124861,
+            "page": 9
+          },
+          "liabilities": {
+            "value": 3290251,
+            "prior": 3157273,
+            "page": 5,
+            "derived": true
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "BSR",
+      "name": "Bình Sơn Refining and Petrochemical",
+      "sector": "Energy",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510023/20261030%20-%20BSR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%203%20nam%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 120135,
+            "prior": 85143,
+            "page": 4
+          },
+          "liabilities": {
+            "value": 36610,
+            "prior": 24630,
+            "page": 5
+          },
+          "equity": {
+            "value": 83525,
+            "prior": 60513,
+            "page": 5
+          },
+          "currentAssets": {
+            "value": 106594,
+            "prior": 70241,
+            "page": 4
+          },
+          "currentLiabilities": {
+            "value": 35766,
+            "prior": 23774,
+            "page": 5
+          },
+          "cash": {
+            "value": 1758,
+            "prior": 7663,
+            "page": 4
+          },
+          "inventory": {
+            "value": 15430,
+            "prior": 12667,
+            "page": 4
+          },
+          "revenue": {
+            "value": 164217,
+            "prior": 103957,
+            "page": 6,
+            "q3": 59581,
+            "q3Prior": 35290
+          },
+          "cost": {
+            "value": 136262,
+            "prior": 101550,
+            "page": 6,
+            "q3": 49930,
+            "q3Prior": 34282
+          },
+          "grossProfit": {
+            "value": 27955,
+            "prior": 2407,
+            "page": 6,
+            "q3": 9651,
+            "q3Prior": 1009
+          },
+          "operatingProfit": {
+            "value": 27937,
+            "prior": 2479,
+            "page": 6,
+            "q3": 10060,
+            "q3Prior": 1057
+          },
+          "pretax": {
+            "value": 27998,
+            "prior": 2504,
+            "page": 6,
+            "q3": 10072,
+            "q3Prior": 1051
+          },
+          "netProfit": {
+            "value": 24902,
+            "prior": 2155,
+            "page": 6,
+            "q3": 8969,
+            "q3Prior": 909
+          },
+          "operatingCashFlow": {
+            "value": 14483,
+            "prior": 267,
+            "page": 7
+          },
+          "investing": {
+            "value": -21845,
+            "prior": -16875,
+            "page": 7
+          },
+          "financing": {
+            "value": 1517,
+            "prior": -1732,
+            "page": 8
+          },
+          "cashChange": {
+            "value": -5845,
+            "prior": -18340,
+            "page": 8
+          },
+          "capex": {
+            "value": -3155,
+            "prior": -715,
+            "page": 7
+          },
+          "dividends": {
+            "value": -1504,
+            "prior": -12,
+            "page": 8
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "CTG",
+      "name": "VietinBank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510436/20261030%20-%20CTG%20-%20BCTC%20hop%20nhat%20Quy%20III.2026%20va%20giai%20trinh%20bien%20dong%20loi%20nhuan_signed.pdf",
+        "lines": {
+          "assets": {
+            "value": 2951845,
+            "prior": 2767699,
+            "page": 4
+          },
+          "liabilities": {
+            "value": 2744379,
+            "prior": 2588044,
+            "page": 5
+          },
+          "equity": {
+            "value": 207466,
+            "prior": 179655,
+            "page": 5
+          },
+          "loans": {
+            "value": 2100105,
+            "prior": 1957463,
+            "page": 4
+          },
+          "deposits": {
+            "value": 1944301,
+            "prior": 1793732,
+            "page": 5
+          },
+          "netInterest": {
+            "value": 61931,
+            "prior": 48494,
+            "page": 7,
+            "q3": 21816,
+            "q3Prior": 17176
+          },
+          "fees": {
+            "value": 6602,
+            "prior": 4632,
+            "page": 7,
+            "q3": 2487,
+            "q3Prior": 1587
+          },
+          "pretax": {
+            "value": 39557,
+            "prior": 29535,
+            "page": 7,
+            "q3": 13689,
+            "q3Prior": 10614
+          },
+          "netProfit": {
+            "value": 31615,
+            "prior": 23764,
+            "page": 8,
+            "q3": 10871,
+            "q3Prior": 8512
+          },
+          "operatingCashFlow": {
+            "value": 71620,
+            "prior": 78700,
+            "page": 9
+          },
+          "investing": {
+            "value": 1137,
+            "prior": -1155,
+            "page": 10
+          },
+          "financing": {
+            "value": -4274,
+            "prior": 6323,
+            "page": 10
+          },
+          "cashChange": {
+            "value": 68483,
+            "prior": 83868,
+            "page": 10
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "GAS",
+      "name": "PV GAS",
+      "sector": "Energy",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/GAS/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 105020,
+            "prior": 93568,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 30402,
+            "prior": 25915,
+            "page": 4
+          },
+          "equity": {
+            "value": 74618,
+            "prior": 67653,
+            "page": 4
+          },
+          "currentAssets": {
+            "value": 79942,
+            "prior": 69902,
+            "page": 3
+          },
+          "currentLiabilities": {
+            "value": 23750,
+            "prior": 20574,
+            "page": 4
+          },
+          "cash": {
+            "value": 15541,
+            "prior": 6876,
+            "page": 3
+          },
+          "inventory": {
+            "value": 2571,
+            "prior": 4399,
+            "page": 3
+          },
+          "revenue": {
+            "value": 120977,
+            "prior": 91446,
+            "page": 5,
+            "q3": 39708,
+            "q3Prior": 35690
+          },
+          "cost": {
+            "value": 102457,
+            "prior": 78300,
+            "page": 5,
+            "q3": 33490,
+            "q3Prior": 31588
+          },
+          "grossProfit": {
+            "value": 18520,
+            "prior": 13146,
+            "page": 5,
+            "q3": 6219,
+            "q3Prior": 4102
+          },
+          "operatingProfit": {
+            "value": 16972,
+            "prior": 12599,
+            "page": 5,
+            "q3": 5764,
+            "q3Prior": 3209
+          },
+          "pretax": {
+            "value": 16981,
+            "prior": 12616,
+            "page": 5,
+            "q3": 5773,
+            "q3Prior": 3206
+          },
+          "netProfit": {
+            "value": 13595,
+            "prior": 10184,
+            "page": 5,
+            "q3": 4569,
+            "q3Prior": 2613
+          },
+          "operatingCashFlow": {
+            "value": 12071,
+            "prior": 12549,
+            "page": 6
+          },
+          "investing": {
+            "value": -4555,
+            "prior": -5573,
+            "page": 6
+          },
+          "financing": {
+            "value": 1191,
+            "prior": -905,
+            "page": 6
+          },
+          "cashChange": {
+            "value": 8707,
+            "prior": 6072,
+            "page": 6
+          },
+          "capex": {
+            "value": -3670,
+            "prior": -1511,
+            "page": 6
+          },
+          "dividends": {
+            "value": 0,
+            "prior": -999,
+            "page": 6
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "GVR",
+      "name": "Vietnam Rubber Group",
+      "sector": "Materials",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510027/20261030%20-%20GVR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20quy%203%20nam%202026%20%28kem%20Giai%20trinh%29.pdf",
+        "lines": {
+          "assets": {
+            "value": 95337,
+            "prior": 86341,
+            "page": 7
+          },
+          "liabilities": {
+            "value": 25548,
+            "prior": 24187,
+            "page": 8
+          },
+          "equity": {
+            "value": 69789,
+            "prior": 62154,
+            "page": 9
+          },
+          "currentAssets": {
+            "value": 43791,
+            "prior": 32876,
+            "page": 6
+          },
+          "currentLiabilities": {
+            "value": 10883,
+            "prior": 10970,
+            "page": 8
+          },
+          "cash": {
+            "value": 9928,
+            "prior": 8237,
+            "page": 6
+          },
+          "inventory": {
+            "value": 4681,
+            "prior": 6595,
+            "page": 6
+          },
+          "revenue": {
+            "value": 25434,
+            "prior": 20434,
+            "page": 10,
+            "q3": 9506,
+            "q3Prior": 9294
+          },
+          "cost": {
+            "value": 18001,
+            "prior": 14270,
+            "page": 10,
+            "q3": 6580,
+            "q3Prior": 6646
+          },
+          "grossProfit": {
+            "value": 7433,
+            "prior": 6164,
+            "page": 10,
+            "q3": 2926,
+            "q3Prior": 2648
+          },
+          "operatingProfit": {
+            "value": 6156,
+            "prior": 4952,
+            "page": 10,
+            "q3": 2425,
+            "q3Prior": 2160
+          },
+          "pretax": {
+            "value": 10249,
+            "prior": 6220,
+            "page": 10,
+            "q3": 4423,
+            "q3Prior": 2619
+          },
+          "netProfit": {
+            "value": 8626,
+            "prior": 5217,
+            "page": 10,
+            "q3": 3679,
+            "q3Prior": 2187
+          },
+          "operatingCashFlow": {
+            "value": 9554,
+            "prior": 4348,
+            "page": 11
+          },
+          "investing": {
+            "value": -7297,
+            "prior": 1356,
+            "page": 11
+          },
+          "financing": {
+            "value": -396,
+            "prior": -4416,
+            "page": 12
+          },
+          "cashChange": {
+            "value": 1861,
+            "prior": 1289,
+            "page": 12
+          },
+          "capex": {
+            "value": -1123,
+            "prior": -545,
+            "page": 11
+          },
+          "dividends": {
+            "value": -104,
+            "prior": -372,
+            "page": 12
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "HDB",
+      "name": "HDBank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/HDB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 1142906,
+            "prior": 931104,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 1048602,
+            "prior": 852818,
+            "page": 4
+          },
+          "equity": {
+            "value": 94304,
+            "prior": 78286,
+            "page": 4
+          },
+          "loans": {
+            "value": 708564,
+            "prior": 539071,
+            "page": 3
+          },
+          "deposits": {
+            "value": 709167,
+            "prior": 560714,
+            "page": 4
+          },
+          "netInterest": {
+            "value": 27524,
+            "prior": 24991,
+            "page": 6,
+            "q3": 9288,
+            "q3Prior": 7763
+          },
+          "fees": {
+            "value": 4028,
+            "prior": 3252,
+            "page": 6,
+            "q3": 1677,
+            "q3Prior": 1187
+          },
+          "pretax": {
+            "value": 18379,
+            "prior": 14803,
+            "page": 6,
+            "q3": 5176,
+            "q3Prior": 4735
+          },
+          "netProfit": {
+            "value": 14766,
+            "prior": 11833,
+            "page": 6,
+            "q3": 4066,
+            "q3Prior": 3799
+          },
+          "operatingCashFlow": {
+            "value": -1295,
+            "prior": 26715,
+            "page": 8
+          },
+          "investing": {
+            "value": -8199,
+            "prior": 50,
+            "page": 9
+          },
+          "financing": {
+            "value": 11426,
+            "prior": 4624,
+            "page": 9
+          },
+          "cashChange": {
+            "value": 1933,
+            "prior": 31389,
+            "page": 9
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "LPB",
+      "name": "LPBank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "issuer",
+        "url": "https://cdn.simplize.vn/simplizevn/report/LPB/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 694183,
+            "prior": 605585,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 647591,
+            "prior": 558392,
+            "page": 4
+          },
+          "equity": {
+            "value": 46592,
+            "prior": 47192,
+            "page": 4
+          },
+          "loans": {
+            "value": 475910,
+            "prior": 386867,
+            "page": 3
+          },
+          "deposits": {
+            "value": 421831,
+            "prior": 337583,
+            "page": 4
+          },
+          "netInterest": {
+            "value": 11689,
+            "prior": 11253,
+            "page": 6,
+            "q3": 3923,
+            "q3Prior": 4235
+          },
+          "fees": {
+            "value": 5977,
+            "prior": 2533,
+            "page": 6,
+            "q3": 3395,
+            "q3Prior": 853
+          },
+          "pretax": {
+            "value": 10421,
+            "prior": 9612,
+            "page": 6,
+            "q3": 4448,
+            "q3Prior": 3448
+          },
+          "netProfit": {
+            "value": 8361,
+            "prior": 7692,
+            "page": 7,
+            "q3": 3562,
+            "q3Prior": 2762
+          },
+          "operatingCashFlow": {
+            "value": -26396,
+            "prior": 4299,
+            "page": 8
+          },
+          "investing": {
+            "value": 525,
+            "prior": -541,
+            "page": 9
+          },
+          "financing": {
+            "value": -4945,
+            "prior": -7468,
+            "page": 9
+          },
+          "cashChange": {
+            "value": -30816,
+            "prior": -3710,
+            "page": 9
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "MBB",
+      "name": "Military Commercial Joint Stock Bank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510179/20261030%20-%20MBB%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026.pdf",
+        "lines": {
+          "assets": {
+            "value": 1837857,
+            "prior": 1615764,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 1673716,
+            "prior": 1473741,
+            "page": 4
+          },
+          "equity": {
+            "value": 164142,
+            "prior": 142023,
+            "page": 4
+          },
+          "loans": {
+            "value": 1269947,
+            "prior": 1070869,
+            "page": 3
+          },
+          "deposits": {
+            "value": 993988,
+            "prior": 921368,
+            "page": 4
+          },
+          "netInterest": {
+            "value": 49643,
+            "prior": 37055,
+            "page": 6,
+            "q3": 17836,
+            "q3Prior": 12991
+          },
+          "fees": {
+            "value": 5192,
+            "prior": 4478,
+            "page": 6,
+            "q3": 1678,
+            "q3Prior": 1327
+          },
+          "pretax": {
+            "value": 30518,
+            "prior": 23139,
+            "page": 6,
+            "q3": 10330,
+            "q3Prior": 7250
+          },
+          "netProfit": {
+            "value": 24400,
+            "prior": 18480,
+            "page": 6,
+            "q3": 8252,
+            "q3Prior": 5800
+          },
+          "operatingCashFlow": {
+            "value": -65265,
+            "prior": 11922,
+            "page": 7
+          },
+          "investing": {
+            "value": -1522,
+            "prior": -1178,
+            "page": 7
+          },
+          "financing": {
+            "value": 7072,
+            "prior": 7771,
+            "page": 8
+          },
+          "cashChange": {
+            "value": -59715,
+            "prior": 18515,
+            "page": 8
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "MCH",
+      "name": "Masan Consumer",
+      "sector": "Consumer staples",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506905/20261022%20-%20MCH%20-%20BCTC%20hop%20nhat%20quy%203.2026%20-%20signed.pdf",
+        "lines": {
+          "assets": {
+            "value": 34636,
+            "prior": 33933,
+            "page": 5
+          },
+          "liabilities": {
+            "value": 15882,
+            "prior": 15271,
+            "page": 6
+          },
+          "equity": {
+            "value": 18754,
+            "prior": 18662,
+            "page": 6
+          },
+          "currentAssets": {
+            "value": 15911,
+            "prior": 17765,
+            "page": 4
+          },
+          "currentLiabilities": {
+            "value": 13302,
+            "prior": 12642,
+            "page": 6
+          },
+          "cash": {
+            "value": 5034,
+            "prior": 8297,
+            "page": 4
+          },
+          "inventory": {
+            "value": 3242,
+            "prior": 2895,
+            "page": 4
+          },
+          "revenue": {
+            "value": 24380,
+            "prior": 21281,
+            "page": 8,
+            "q3": 8743,
+            "q3Prior": 7517
+          },
+          "cost": {
+            "value": 13262,
+            "prior": 11582,
+            "page": 8,
+            "q3": 4775,
+            "q3Prior": 4087
+          },
+          "grossProfit": {
+            "value": 11118,
+            "prior": 9699,
+            "page": 8,
+            "q3": 3969,
+            "q3Prior": 3430
+          },
+          "operatingProfit": {
+            "value": 6103,
+            "prior": 5336,
+            "page": 8,
+            "q3": 2272,
+            "q3Prior": 1951
+          },
+          "pretax": {
+            "value": 6098,
+            "prior": 5332,
+            "page": 8,
+            "q3": 2269,
+            "q3Prior": 1948
+          },
+          "netProfit": {
+            "value": 5222,
+            "prior": 4660,
+            "page": 9,
+            "q3": 1938,
+            "q3Prior": 1698
+          },
+          "operatingCashFlow": {
+            "value": 4897,
+            "prior": 395,
+            "page": 11
+          },
+          "investing": {
+            "value": -3031,
+            "prior": 1426,
+            "page": 12
+          },
+          "financing": {
+            "value": -5131,
+            "prior": -511,
+            "page": 12
+          },
+          "cashChange": {
+            "value": -3264,
+            "prior": 1311,
+            "page": 12
+          },
+          "capex": {
+            "value": -704,
+            "prior": -834,
+            "page": 12
+          },
+          "dividends": {
+            "value": -5252,
+            "prior": -2634,
+            "page": 12
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "MSN",
+      "name": "Masan Group",
+      "sector": "Consumer staples",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/MSN/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 150223,
+            "prior": 128322,
+            "page": 7
+          },
+          "liabilities": {
+            "value": 96592,
+            "prior": 83244,
+            "page": 8
+          },
+          "equity": {
+            "value": 53631,
+            "prior": 45079,
+            "page": 9
+          },
+          "currentAssets": {
+            "value": 47814,
+            "prior": 36229,
+            "page": 6
+          },
+          "currentLiabilities": {
+            "value": 59105,
+            "prior": 40257,
+            "page": 8
+          },
+          "cash": {
+            "value": 8626,
+            "prior": 12129,
+            "page": 6
+          },
+          "inventory": {
+            "value": 17468,
+            "prior": 10782,
+            "page": 6
+          },
+          "revenue": {
+            "value": 89118,
+            "prior": 58376,
+            "page": 11,
+            "q3": 36981,
+            "q3Prior": 21164
+          },
+          "cost": {
+            "value": 61881,
+            "prior": 40050,
+            "page": 11,
+            "q3": 26561,
+            "q3Prior": 14722
+          },
+          "grossProfit": {
+            "value": 27237,
+            "prior": 18325,
+            "page": 11,
+            "q3": 10420,
+            "q3Prior": 6442
+          },
+          "operatingProfit": {
+            "value": 11635,
+            "prior": 5279,
+            "page": 11,
+            "q3": 5122,
+            "q3Prior": 2136
+          },
+          "pretax": {
+            "value": 11504,
+            "prior": 5221,
+            "page": 11,
+            "q3": 5021,
+            "q3Prior": 2152
+          },
+          "netProfit": {
+            "value": 10325,
+            "prior": 4468,
+            "page": 11,
+            "q3": 4552,
+            "q3Prior": 1866
+          },
+          "operatingCashFlow": {
+            "value": 2428,
+            "prior": 2525,
+            "page": 14
+          },
+          "investing": {
+            "value": -8803,
+            "prior": 20772,
+            "page": 14
+          },
+          "financing": {
+            "value": 2871,
+            "prior": -28634,
+            "page": 15
+          },
+          "cashChange": {
+            "value": -3505,
+            "prior": -5337,
+            "page": 15
+          },
+          "capex": {
+            "value": -1795,
+            "prior": -1283,
+            "page": 14
+          },
+          "dividends": {
+            "value": -2679,
+            "prior": -783,
+            "page": 15
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "MWG",
+      "name": "Mobile World Investment Corporation",
+      "sector": "Retail",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509350/20261029%20-%20MWG%20-%20CBTT%20Dinh%20Chinh%20BCTC%20Hop%20Nhat%20Quy%203%20Nam%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 107392,
+            "prior": 83946,
+            "page": 9
+          },
+          "liabilities": {
+            "value": 54997,
+            "prior": 50770,
+            "page": 10
+          },
+          "equity": {
+            "value": 52395,
+            "prior": 33176,
+            "page": 10
+          },
+          "currentAssets": {
+            "value": 99592,
+            "prior": 77202,
+            "page": 8
+          },
+          "currentLiabilities": {
+            "value": 54558,
+            "prior": 50381,
+            "page": 10
+          },
+          "cash": {
+            "value": 6456,
+            "prior": 5000,
+            "page": 8
+          },
+          "inventory": {
+            "value": 35054,
+            "prior": 27267,
+            "page": 8
+          },
+          "revenue": {
+            "value": 147827,
+            "prior": 113607,
+            "page": 11,
+            "q3": 52614,
+            "q3Prior": 39853
+          },
+          "cost": {
+            "value": 115886,
+            "prior": 91360,
+            "page": 11,
+            "q3": 41192,
+            "q3Prior": 32374
+          },
+          "grossProfit": {
+            "value": 31941,
+            "prior": 22247,
+            "page": 11,
+            "q3": 11421,
+            "q3Prior": 7478
+          },
+          "operatingProfit": {
+            "value": 11630,
+            "prior": 6172,
+            "page": 11,
+            "q3": 4248,
+            "q3Prior": 2190
+          },
+          "pretax": {
+            "value": 11600,
+            "prior": 6135,
+            "page": 11,
+            "q3": 4239,
+            "q3Prior": 2172
+          },
+          "netProfit": {
+            "value": 9634,
+            "prior": 4989,
+            "page": 12,
+            "q3": 3521,
+            "q3Prior": 1784
+          },
+          "operatingCashFlow": {
+            "value": 3044,
+            "prior": 6708,
+            "page": 13
+          },
+          "investing": {
+            "value": -10478,
+            "prior": -6236,
+            "page": 13
+          },
+          "financing": {
+            "value": 8890,
+            "prior": 142,
+            "page": 14
+          },
+          "cashChange": {
+            "value": 1456,
+            "prior": 613,
+            "page": 14
+          },
+          "capex": {
+            "value": -1216,
+            "prior": -539,
+            "page": 13
+          },
+          "dividends": {
+            "value": -2188,
+            "prior": -1481,
+            "page": 14
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "SAB",
+      "name": "SABECO",
+      "sector": "Consumer staples",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/SAB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 29922,
+            "prior": 32597,
+            "page": 7
+          },
+          "liabilities": {
+            "value": 7238,
+            "prior": 9598,
+            "page": 8
+          },
+          "equity": {
+            "value": 22684,
+            "prior": 23000,
+            "page": 9
+          },
+          "currentAssets": {
+            "value": 20886,
+            "prior": 22139,
+            "page": 6
+          },
+          "currentLiabilities": {
+            "value": 6543,
+            "prior": 8880,
+            "page": 8
+          },
+          "cash": {
+            "value": 2392,
+            "prior": 4017,
+            "page": 6
+          },
+          "inventory": {
+            "value": 1641,
+            "prior": 2027,
+            "page": 6
+          },
+          "revenue": {
+            "value": 20029,
+            "prior": 19052,
+            "page": 10,
+            "q3": 6684,
+            "q3Prior": 6437
+          },
+          "cost": {
+            "value": 12414,
+            "prior": 12345,
+            "page": 10,
+            "q3": 4138,
+            "q3Prior": 4050
+          },
+          "grossProfit": {
+            "value": 7615,
+            "prior": 6706,
+            "page": 10,
+            "q3": 2547,
+            "q3Prior": 2386
+          },
+          "operatingProfit": {
+            "value": 4641,
+            "prior": 4160,
+            "page": 10,
+            "q3": 1558,
+            "q3Prior": 1563
+          },
+          "pretax": {
+            "value": 4660,
+            "prior": 4279,
+            "page": 10,
+            "q3": 1576,
+            "q3Prior": 1696
+          },
+          "netProfit": {
+            "value": 3761,
+            "prior": 3454,
+            "page": 10,
+            "q3": 1272,
+            "q3Prior": 1404
+          },
+          "operatingCashFlow": {
+            "value": 4124,
+            "prior": 3351,
+            "page": 11
+          },
+          "investing": {
+            "value": 909,
+            "prior": 1940,
+            "page": 11
+          },
+          "financing": {
+            "value": -6658,
+            "prior": -6858,
+            "page": 12
+          },
+          "cashChange": {
+            "value": -1625,
+            "prior": -1567,
+            "page": 12
+          },
+          "capex": {
+            "value": -220,
+            "prior": -182,
+            "page": 11
+          },
+          "dividends": {
+            "value": -6499,
+            "prior": -6489,
+            "page": 12
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "SHB",
+      "name": "Saigon – Hanoi Bank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510172/20261030%20-%20SHB%20-%20Bao%20cao%20tai%20chinh%20Q3.2026%20Hop%20nhat.pdf",
+        "lines": {
+          "assets": {
+            "value": 993512,
+            "prior": 892009,
+            "page": 4
+          },
+          "liabilities": {
+            "value": 914311,
+            "prior": 823878,
+            "page": 5
+          },
+          "equity": {
+            "value": 79200,
+            "prior": 68131,
+            "page": 5
+          },
+          "loans": {
+            "value": 658143,
+            "prior": 604364,
+            "page": 4
+          },
+          "deposits": {
+            "value": 646402,
+            "prior": 572150,
+            "page": 5
+          },
+          "netInterest": {
+            "value": 18751,
+            "prior": 20028,
+            "page": 7,
+            "q3": 6493,
+            "q3Prior": 5324
+          },
+          "fees": {
+            "value": 5744,
+            "prior": 1888,
+            "page": 7,
+            "q3": 1920,
+            "q3Prior": 875
+          },
+          "pretax": {
+            "value": 14309,
+            "prior": 12235,
+            "page": 7,
+            "q3": 5166,
+            "q3Prior": 3288
+          },
+          "netProfit": {
+            "value": 11447,
+            "prior": 9750,
+            "page": 7,
+            "q3": 4119,
+            "q3Prior": 2607
+          },
+          "operatingCashFlow": {
+            "value": 1347,
+            "prior": 12582,
+            "page": 8
+          },
+          "investing": {
+            "value": -585,
+            "prior": -127,
+            "page": 9
+          },
+          "financing": {
+            "value": -1,
+            "prior": 1025,
+            "page": 9
+          },
+          "cashChange": {
+            "value": 761,
+            "prior": 13481,
+            "page": 9
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "SSB",
+      "name": "SeABank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510607/20261030%20-%20SSB%20-%20BCTC%20hop%20nhat%20Q3.2026%20va%20Giai%20trinh%20bien%20dong%20LNST.pdf",
+        "lines": {
+          "assets": {
+            "value": 429376,
+            "prior": 396443,
+            "page": 6
+          },
+          "liabilities": {
+            "value": 386127,
+            "prior": 356071,
+            "page": 7
+          },
+          "equity": {
+            "value": 43249,
+            "prior": 40373,
+            "page": 7
+          },
+          "loans": {
+            "value": 254279,
+            "prior": 233780,
+            "page": 6
+          },
+          "deposits": {
+            "value": 196600,
+            "prior": 191807,
+            "page": 7
+          },
+          "netInterest": {
+            "value": 7132,
+            "prior": 7252,
+            "page": 9,
+            "q3": 2468,
+            "q3Prior": 2337
+          },
+          "fees": {
+            "value": 584,
+            "prior": 552,
+            "page": 9,
+            "q3": 185,
+            "q3Prior": 204
+          },
+          "pretax": {
+            "value": 3940,
+            "prior": 6739,
+            "page": 9,
+            "q3": 1315,
+            "q3Prior": 956
+          },
+          "netProfit": {
+            "value": 3154,
+            "prior": 5405,
+            "page": 9,
+            "q3": 1052,
+            "q3Prior": 779
+          },
+          "operatingCashFlow": {
+            "value": 5858,
+            "prior": 17750,
+            "page": 10
+          },
+          "investing": {
+            "value": -114,
+            "prior": 4123,
+            "page": 11
+          },
+          "financing": {
+            "value": 0,
+            "prior": 100,
+            "page": 11
+          },
+          "cashChange": {
+            "value": 5744,
+            "prior": 21972,
+            "page": 11
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "SSI",
+      "name": "SSI Securities",
+      "sector": "Securities",
+      "interim": {
+        "kind": "broker",
+        "scope": "consolidated",
+        "url": "https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SSI_202610302020SSI2020Bao20cao20tai20chinh20hop20nhat20Quy20320nam202026_signed_06112026160959.pdf?v=1793956201011",
+        "lines": {
+          "assets": {
+            "value": 93827,
+            "prior": 94050,
+            "page": 5
+          },
+          "liabilities": {
+            "value": 54475,
+            "prior": 61984,
+            "page": 6
+          },
+          "equity": {
+            "value": 39352,
+            "prior": 32066,
+            "page": 6
+          },
+          "currentAssets": {
+            "value": 88646,
+            "prior": 89323,
+            "page": 4
+          },
+          "currentLiabilities": {
+            "value": 54412,
+            "prior": 61902,
+            "page": 6
+          },
+          "cash": {
+            "value": 1127,
+            "prior": 3646,
+            "page": 4
+          },
+          "tradingRevenue": {
+            "value": 9665,
+            "prior": 9329,
+            "page": 10,
+            "q3": 3168,
+            "q3Prior": 4177
+          },
+          "pretax": {
+            "value": 4511,
+            "prior": 4080,
+            "page": 13,
+            "q3": 1389,
+            "q3Prior": 1835
+          },
+          "netProfit": {
+            "value": 3634,
+            "prior": 3287,
+            "page": 13,
+            "q3": 1125,
+            "q3Prior": 1476
+          },
+          "operatingCashFlow": {
+            "value": 1367,
+            "prior": -22812,
+            "page": 15
+          },
+          "investing": {
+            "value": 433,
+            "prior": -476,
+            "page": 16
+          },
+          "financing": {
+            "value": -4320,
+            "prior": 23303,
+            "page": 16
+          },
+          "cashChange": {
+            "value": -2520,
+            "prior": 16,
+            "page": 17
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "STB",
+      "name": "Sacombank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/STB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 1057398,
+            "prior": 917120,
+            "page": 3
+          },
+          "liabilities": {
+            "value": 993261,
+            "prior": 857253,
+            "page": 4
+          },
+          "equity": {
+            "value": 64137,
+            "prior": 59867,
+            "page": 4
+          },
+          "loans": {
+            "value": 682457,
+            "prior": 606336,
+            "page": 3
+          },
+          "deposits": {
+            "value": 775422,
+            "prior": 618342,
+            "page": 4
+          },
+          "netInterest": {
+            "value": 17517,
+            "prior": 21323,
+            "page": 5,
+            "q3": 5228,
+            "q3Prior": 7874
+          },
+          "fees": {
+            "value": 8206,
+            "prior": 2320,
+            "page": 5,
+            "q3": 4255,
+            "q3Prior": 673
+          },
+          "pretax": {
+            "value": 5893,
+            "prior": 10988,
+            "page": 5,
+            "q3": 1757,
+            "q3Prior": 3657
+          },
+          "netProfit": {
+            "value": 4278,
+            "prior": 8692,
+            "page": 5,
+            "q3": 1347,
+            "q3Prior": 2901
+          },
+          "operatingCashFlow": {
+            "value": 17384,
+            "prior": 34871,
+            "page": 7
+          },
+          "investing": {
+            "value": -198,
+            "prior": -410,
+            "page": 8
+          },
+          "financing": {
+            "value": 12850,
+            "prior": -3386,
+            "page": 8
+          },
+          "cashChange": {
+            "value": 30036,
+            "prior": 31075,
+            "page": 8
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "TCB",
+      "name": "Techcombank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2505924/20261020%20-%20TCB%20-%20BCTC%20hop%20nhat%20Q3%20nam%202026%20%28VAS%29.pdf",
+        "lines": {
+          "assets": {
+            "value": 1318165,
+            "prior": 1192344,
+            "page": 7
+          },
+          "liabilities": {
+            "value": 1120841,
+            "prior": 1012843,
+            "page": 8
+          },
+          "equity": {
+            "value": 197325,
+            "prior": 179501,
+            "page": 8
+          },
+          "loans": {
+            "value": 856641,
+            "prior": 757119,
+            "page": 7
+          },
+          "deposits": {
+            "value": 661390,
+            "prior": 618912,
+            "page": 8
+          },
+          "netInterest": {
+            "value": 31985,
+            "prior": 27367,
+            "page": 10,
+            "q3": 11700,
+            "q3Prior": 9925
+          },
+          "fees": {
+            "value": 10425,
+            "prior": 6201,
+            "page": 10,
+            "q3": 3615,
+            "q3Prior": 2266
+          },
+          "pretax": {
+            "value": 28915,
+            "prior": 23385,
+            "page": 10,
+            "q3": 10375,
+            "q3Prior": 8250
+          },
+          "netProfit": {
+            "value": 23014,
+            "prior": 18975,
+            "page": 10,
+            "q3": 8337,
+            "q3Prior": 6614
+          },
+          "operatingCashFlow": {
+            "value": -8952,
+            "prior": 847,
+            "page": 11
+          },
+          "investing": {
+            "value": -412,
+            "prior": -514,
+            "page": 11
+          },
+          "financing": {
+            "value": -5184,
+            "prior": 12107,
+            "page": 12
+          },
+          "cashChange": {
+            "value": -14548,
+            "prior": 12439,
+            "page": 12
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "TCX",
+      "name": "Techcom Securities",
+      "sector": "Securities",
+      "interim": {
+        "kind": "broker",
+        "scope": "issuer",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2506073/20261020%20-%20TCX%20-%20Bao%20cao%20tai%20chinh%20va%20Giai%20trinh%20KQKD%20Q3.2026.pdf",
+        "lines": {
+          "assets": {
+            "value": 96974,
+            "prior": 80632,
+            "page": 10
+          },
+          "liabilities": {
+            "value": 49568,
+            "prior": 36533,
+            "page": 11
+          },
+          "equity": {
+            "value": 47406,
+            "prior": 44100,
+            "page": 11
+          },
+          "currentAssets": {
+            "value": 93292,
+            "prior": 76613,
+            "page": 10
+          },
+          "currentLiabilities": {
+            "value": 43655,
+            "prior": 35017,
+            "page": 11
+          },
+          "cash": {
+            "value": 4252,
+            "prior": 3108,
+            "page": 10
+          },
+          "tradingRevenue": {
+            "value": 10062,
+            "prior": 7852,
+            "page": 14,
+            "q3": 3534,
+            "q3Prior": 3164
+          },
+          "pretax": {
+            "value": 5708,
+            "prior": 5067,
+            "page": 16,
+            "q3": 2152,
+            "q3Prior": 2024
+          },
+          "netProfit": {
+            "value": 4587,
+            "prior": 4050,
+            "page": 16,
+            "q3": 1748,
+            "q3Prior": 1620
+          },
+          "operatingCashFlow": {
+            "value": -10529,
+            "prior": -20252,
+            "page": 17
+          },
+          "investing": {
+            "value": 141,
+            "prior": -69,
+            "page": 18
+          },
+          "financing": {
+            "value": 11532,
+            "prior": 22748,
+            "page": 18
+          },
+          "cashChange": {
+            "value": 1144,
+            "prior": 2427,
+            "page": 18
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VCB",
+      "name": "Vietcombank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510515/20261030%20-%20VCB%20-%20BCTC%20Hop%20nhat%20Q3%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 2682409,
+            "prior": 2442324,
+            "page": 16
+          },
+          "liabilities": {
+            "value": 2428648,
+            "prior": 2217736,
+            "page": 17
+          },
+          "equity": {
+            "value": 253761,
+            "prior": 224588,
+            "page": 17
+          },
+          "loans": {
+            "value": 1784925,
+            "prior": 1648545,
+            "page": 16
+          },
+          "deposits": {
+            "value": 1781703,
+            "prior": 1672535,
+            "page": 17
+          },
+          "netInterest": {
+            "value": 57179,
+            "prior": 42505,
+            "page": 19,
+            "q3": 20386,
+            "q3Prior": 14657
+          },
+          "fees": {
+            "value": 2707,
+            "prior": 2605,
+            "page": 19,
+            "q3": 904,
+            "q3Prior": 938
+          },
+          "pretax": {
+            "value": 40440,
+            "prior": 33133,
+            "page": 19,
+            "q3": 11218,
+            "q3Prior": 11239
+          },
+          "netProfit": {
+            "value": 33054,
+            "prior": 26565,
+            "page": 20,
+            "q3": 9041,
+            "q3Prior": 9026
+          },
+          "operatingCashFlow": {
+            "value": 81449,
+            "prior": 106283,
+            "page": 21
+          },
+          "investing": {
+            "value": -1375,
+            "prior": -718,
+            "page": 22
+          },
+          "financing": {
+            "value": -3760,
+            "prior": 0,
+            "page": 22
+          },
+          "cashChange": {
+            "value": 76314,
+            "prior": 105565,
+            "page": 22
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VHM",
+      "name": "Vinhomes",
+      "sector": "Real estate",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/VHM/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 1339199,
+            "prior": 794704,
+            "page": 10
+          },
+          "liabilities": {
+            "value": 1031406,
+            "prior": 545488,
+            "page": 11
+          },
+          "equity": {
+            "value": 307792,
+            "prior": 249217,
+            "page": 12
+          },
+          "currentAssets": {
+            "value": 930808,
+            "prior": 498687,
+            "page": 9
+          },
+          "currentLiabilities": {
+            "value": 741336,
+            "prior": 345921,
+            "page": 11
+          },
+          "cash": {
+            "value": 39530,
+            "prior": 49085,
+            "page": 9
+          },
+          "inventory": {
+            "value": 247303,
+            "prior": 131415,
+            "page": 9
+          },
+          "revenue": {
+            "value": 202586,
+            "prior": 50413,
+            "page": 13,
+            "q3": 85364,
+            "q3Prior": 16420
+          },
+          "cost": {
+            "value": 83961,
+            "prior": 32795,
+            "page": 13,
+            "q3": 33874,
+            "q3Prior": 12436
+          },
+          "grossProfit": {
+            "value": 118625,
+            "prior": 17618,
+            "page": 13,
+            "q3": 51490,
+            "q3Prior": 3984
+          },
+          "operatingProfit": {
+            "value": 93183,
+            "prior": 18348,
+            "page": 13,
+            "q3": 29569,
+            "q3Prior": 5240
+          },
+          "pretax": {
+            "value": 92811,
+            "prior": 18293,
+            "page": 13,
+            "q3": 29523,
+            "q3Prior": 5420
+          },
+          "netProfit": {
+            "value": 75059,
+            "prior": 15313,
+            "page": 13,
+            "q3": 23021,
+            "q3Prior": 4436
+          },
+          "operatingCashFlow": {
+            "value": 181070,
+            "prior": 42908,
+            "page": 15
+          },
+          "investing": {
+            "value": -259781,
+            "prior": -82804,
+            "page": 15
+          },
+          "financing": {
+            "value": 69156,
+            "prior": 59884,
+            "page": 16
+          },
+          "cashChange": {
+            "value": -9555,
+            "prior": 19987,
+            "page": 16
+          },
+          "capex": {
+            "value": -13838,
+            "prior": -7170,
+            "page": 15
+          },
+          "dividends": {
+            "value": -24405,
+            "prior": -107,
+            "page": 16
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VIB",
+      "name": "Vietnam International Bank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2509243/20261028%20-%20VIB%20-%20BCTC%20hop%20nhat%20soat%20xet%20Quy%203%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 599584,
+            "prior": 556098,
+            "page": 8
+          },
+          "liabilities": {
+            "value": 549818,
+            "prior": 509194,
+            "page": 9
+          },
+          "equity": {
+            "value": 49766,
+            "prior": 46905,
+            "page": 9
+          },
+          "loans": {
+            "value": 405812,
+            "prior": 377113,
+            "page": 8
+          },
+          "deposits": {
+            "value": 322211,
+            "prior": 294578,
+            "page": 9
+          },
+          "netInterest": {
+            "value": 13187,
+            "prior": 11879,
+            "page": 11,
+            "q3": 4781,
+            "q3Prior": 4173
+          },
+          "fees": {
+            "value": 4055,
+            "prior": 1272,
+            "page": 11,
+            "q3": 990,
+            "q3Prior": 494
+          },
+          "pretax": {
+            "value": 7592,
+            "prior": 7046,
+            "page": 12,
+            "q3": 2406,
+            "q3Prior": 2030
+          },
+          "netProfit": {
+            "value": 6071,
+            "prior": 5637,
+            "page": 12,
+            "q3": 1925,
+            "q3Prior": 1625
+          },
+          "operatingCashFlow": {
+            "value": -9571,
+            "prior": -9440,
+            "page": 13
+          },
+          "investing": {
+            "value": -343,
+            "prior": -171,
+            "page": 13
+          },
+          "financing": {
+            "value": -3063,
+            "prior": -2085,
+            "page": 13
+          },
+          "cashChange": {
+            "value": -12977,
+            "prior": -11697,
+            "page": 14
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VIC",
+      "name": "Vingroup",
+      "sector": "Conglomerates",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/VIC/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 1619213,
+            "prior": 1118623,
+            "page": 7
+          },
+          "liabilities": {
+            "value": 1382893,
+            "prior": 967134,
+            "page": 8
+          },
+          "equity": {
+            "value": 236319,
+            "prior": 151489,
+            "page": 9
+          },
+          "currentAssets": {
+            "value": 1123267,
+            "prior": 658772,
+            "page": 6
+          },
+          "currentLiabilities": {
+            "value": 887987,
+            "prior": 602600,
+            "page": 8
+          },
+          "cash": {
+            "value": 52603,
+            "prior": 72227,
+            "page": 6
+          },
+          "inventory": {
+            "value": 293816,
+            "prior": 201580,
+            "page": 6
+          },
+          "revenue": {
+            "value": 372499,
+            "prior": 167905,
+            "page": 10,
+            "q3": 150579,
+            "q3Prior": 39066
+          },
+          "cost": {
+            "value": 267618,
+            "prior": 146268,
+            "page": 10,
+            "q3": 101132,
+            "q3Prior": 44572
+          },
+          "grossProfit": {
+            "value": 104881,
+            "prior": 21637,
+            "page": 10,
+            "q3": 49447,
+            "q3Prior": -5506
+          },
+          "operatingProfit": {
+            "value": 46355,
+            "prior": -3463,
+            "page": 10,
+            "q3": 25271,
+            "q3Prior": 5035
+          },
+          "pretax": {
+            "value": 64336,
+            "prior": 15183,
+            "page": 10,
+            "q3": 29936,
+            "q3Prior": 4024
+          },
+          "netProfit": {
+            "value": 43665,
+            "prior": 7565,
+            "page": 10,
+            "q3": 22760,
+            "q3Prior": 3025
+          },
+          "operatingCashFlow": {
+            "value": 156529,
+            "prior": 78689,
+            "page": 12
+          },
+          "investing": {
+            "value": -325830,
+            "prior": -144536,
+            "page": 12
+          },
+          "financing": {
+            "value": 149677,
+            "prior": 95415,
+            "page": 13
+          },
+          "cashChange": {
+            "value": -19623,
+            "prior": 29568,
+            "page": 13
+          },
+          "capex": {
+            "value": -95925,
+            "prior": -68827,
+            "page": 12
+          },
+          "dividends": {
+            "value": -7005,
+            "prior": -893,
+            "page": 13
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VJC",
+      "name": "Vietjet Air",
+      "sector": "Transportation",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2510612/20261030%20%E2%80%93%20VJC%20%E2%80%93%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026%20sealed.pdf",
+        "lines": {
+          "assets": {
+            "value": 152790,
+            "prior": 139391,
+            "page": 6
+          },
+          "liabilities": {
+            "value": 126210,
+            "prior": 114582,
+            "page": 7
+          },
+          "equity": {
+            "value": 26580,
+            "prior": 24809,
+            "page": 7
+          },
+          "currentAssets": {
+            "value": 56266,
+            "prior": 49719,
+            "page": 5
+          },
+          "currentLiabilities": {
+            "value": 50438,
+            "prior": 46605,
+            "page": 7
+          },
+          "cash": {
+            "value": 5210,
+            "prior": 10987,
+            "page": 5
+          },
+          "inventory": {
+            "value": 2560,
+            "prior": 2194,
+            "page": 5
+          },
+          "revenue": {
+            "value": 74385,
+            "prior": 52769,
+            "page": 8,
+            "q3": 22849,
+            "q3Prior": 16931
+          },
+          "cost": {
+            "value": 67816,
+            "prior": 45852,
+            "page": 8,
+            "q3": 20812,
+            "q3Prior": 14836
+          },
+          "grossProfit": {
+            "value": 6569,
+            "prior": 6916,
+            "page": 8,
+            "q3": 2037,
+            "q3Prior": 2096
+          },
+          "operatingProfit": {
+            "value": 1969,
+            "prior": 1977,
+            "page": 8,
+            "q3": 408,
+            "q3Prior": 397
+          },
+          "pretax": {
+            "value": 1972,
+            "prior": 2051,
+            "page": 8,
+            "q3": 410,
+            "q3Prior": 400
+          },
+          "netProfit": {
+            "value": 1721,
+            "prior": 1614,
+            "page": 8,
+            "q3": 348,
+            "q3Prior": 320
+          },
+          "operatingCashFlow": {
+            "value": 429,
+            "prior": 281,
+            "page": 9
+          },
+          "investing": {
+            "value": -11036,
+            "prior": -14468,
+            "page": 9
+          },
+          "financing": {
+            "value": 4723,
+            "prior": 15084,
+            "page": 10
+          },
+          "cashChange": {
+            "value": -5884,
+            "prior": 897,
+            "page": 10
+          },
+          "capex": {
+            "value": -14104,
+            "prior": -16464,
+            "page": 9
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VPB",
+      "name": "VPBank",
+      "sector": "Banking",
+      "interim": {
+        "kind": "bank",
+        "scope": "consolidated",
+        "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2505255/20261019%20-%20VPB%20-%20BCTC%20hop%20nhat%20quy%203%20nam%202026.pdf",
+        "lines": {
+          "assets": {
+            "value": 1610787,
+            "prior": 1260150,
+            "page": 5
+          },
+          "liabilities": {
+            "value": 1410708,
+            "prior": 1079874,
+            "page": 6
+          },
+          "equity": {
+            "value": 200078,
+            "prior": 180276,
+            "page": 6
+          },
+          "loans": {
+            "value": 1191737,
+            "prior": 926473,
+            "page": 5
+          },
+          "deposits": {
+            "value": 793047,
+            "prior": 628045,
+            "page": 6
+          },
+          "netInterest": {
+            "value": 53092,
+            "prior": 41896,
+            "page": 8,
+            "q3": 18158,
+            "q3Prior": 15061
+          },
+          "fees": {
+            "value": 8644,
+            "prior": 4904,
+            "page": 8,
+            "q3": 3089,
+            "q3Prior": 2392
+          },
+          "pretax": {
+            "value": 29911,
+            "prior": 20396,
+            "page": 8,
+            "q3": 11031,
+            "q3Prior": 9166
+          },
+          "netProfit": {
+            "value": 23968,
+            "prior": 16236,
+            "page": 8,
+            "q3": 8863,
+            "q3Prior": 7364
+          },
+          "operatingCashFlow": {
+            "value": 46180,
+            "prior": 27398,
+            "page": 9
+          },
+          "investing": {
+            "value": -11842,
+            "prior": -32,
+            "page": 10
+          },
+          "financing": {
+            "value": -3965,
+            "prior": -3968,
+            "page": 10
+          },
+          "cashChange": {
+            "value": 30373,
+            "prior": 23398,
+            "page": 10
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VPL",
+      "name": "Vinpearl",
+      "sector": "Hospitality",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/VPL/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 129009,
+            "prior": 86846,
+            "page": 6
+          },
+          "liabilities": {
+            "value": 83000,
+            "prior": 50248,
+            "page": 7
+          },
+          "equity": {
+            "value": 46010,
+            "prior": 36598,
+            "page": 8
+          },
+          "currentAssets": {
+            "value": 74440,
+            "prior": 27739,
+            "page": 5
+          },
+          "currentLiabilities": {
+            "value": 60384,
+            "prior": 28024,
+            "page": 7
+          },
+          "cash": {
+            "value": 834,
+            "prior": 1463,
+            "page": 5
+          },
+          "inventory": {
+            "value": 23413,
+            "prior": 5491,
+            "page": 5
+          },
+          "revenue": {
+            "value": 10686,
+            "prior": 9014,
+            "page": 9,
+            "q3": 3892,
+            "q3Prior": 3101
+          },
+          "cost": {
+            "value": 7444,
+            "prior": 6576,
+            "page": 9,
+            "q3": 2974,
+            "q3Prior": 2282
+          },
+          "grossProfit": {
+            "value": 3242,
+            "prior": 2438,
+            "page": 9,
+            "q3": 917,
+            "q3Prior": 819
+          },
+          "operatingProfit": {
+            "value": 1578,
+            "prior": 579,
+            "page": 9,
+            "q3": 754,
+            "q3Prior": 145
+          },
+          "pretax": {
+            "value": 3285,
+            "prior": 526,
+            "page": 9,
+            "q3": 766,
+            "q3Prior": 145
+          },
+          "netProfit": {
+            "value": 2829,
+            "prior": 428,
+            "page": 9,
+            "q3": 649,
+            "q3Prior": 169
+          },
+          "operatingCashFlow": {
+            "value": -4207,
+            "prior": -2739,
+            "page": 11
+          },
+          "investing": {
+            "value": -12990,
+            "prior": 1835,
+            "page": 11
+          },
+          "financing": {
+            "value": 16568,
+            "prior": 4212,
+            "page": 12
+          },
+          "cashChange": {
+            "value": -629,
+            "prior": 3308,
+            "page": 12
+          },
+          "capex": {
+            "value": -1527,
+            "prior": -1590,
+            "page": 11
+          }
+        }
+      },
+      "financials": []
+    },
+    {
+      "ticker": "VRE",
+      "name": "Vincom Retail",
+      "sector": "Real estate",
+      "interim": {
+        "kind": "corporate",
+        "scope": "consolidated",
+        "url": "https://cdn.simplize.vn/simplizevn/report/VRE/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf",
+        "lines": {
+          "assets": {
+            "value": 62416,
+            "prior": 61279,
+            "page": 6
+          },
+          "liabilities": {
+            "value": 11583,
+            "prior": 12911,
+            "page": 7
+          },
+          "equity": {
+            "value": 50833,
+            "prior": 48368,
+            "page": 7
+          },
+          "currentAssets": {
+            "value": 8898,
+            "prior": 7961,
+            "page": 6
+          },
+          "currentLiabilities": {
+            "value": 3786,
+            "prior": 5174,
+            "page": 7
+          },
+          "cash": {
+            "value": 2775,
+            "prior": 4435,
+            "page": 6
+          },
+          "inventory": {
+            "value": 200,
+            "prior": 236,
+            "page": 6
+          },
+          "revenue": {
+            "value": 7041,
+            "prior": 6525,
+            "page": 8,
+            "q3": 2374,
+            "q3Prior": 2251
+          },
+          "cost": {
+            "value": 3168,
+            "prior": 3003,
+            "page": 8,
+            "q3": 1152,
+            "q3Prior": 1114
+          },
+          "grossProfit": {
+            "value": 3874,
+            "prior": 3522,
+            "page": 8,
+            "q3": 1222,
+            "q3Prior": 1137
+          },
+          "operatingProfit": {
+            "value": 5640,
+            "prior": 4289,
+            "page": 8,
+            "q3": 1828,
+            "q3Prior": 1448
+          },
+          "pretax": {
+            "value": 5895,
+            "prior": 4742,
+            "page": 9,
+            "q3": 1900,
+            "q3Prior": 1721
+          },
+          "netProfit": {
+            "value": 4737,
+            "prior": 3787,
+            "page": 9,
+            "q3": 1522,
+            "q3Prior": 1376
+          },
+          "operatingCashFlow": {
+            "value": 984,
+            "prior": -948,
+            "page": 10
+          },
+          "investing": {
+            "value": -354,
+            "prior": -939,
+            "page": 10
+          },
+          "financing": {
+            "value": -2290,
+            "prior": 1810,
+            "page": 11
+          },
+          "cashChange": {
+            "value": -1660,
+            "prior": -76,
+            "page": 11
+          },
+          "capex": {
+            "value": -1636,
+            "prior": -884,
+            "page": 10
+          }
+        }
+      },
+      "financials": []
     }
   ]
 }

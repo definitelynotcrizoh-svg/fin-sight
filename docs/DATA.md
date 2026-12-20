@@ -1,6 +1,10 @@
 # Dataset provenance and review notes
 
-## Scope
+## September 2026
+
+The [VN30 register](VN30.md) links each issuer's financial statements and the HOSE list. Schema version 2 stores the reporting date as `2026-09-30`, the accounting basis as `VAS` and the unit as `VND billion`. Each company has a required `interim` report and a separate `financials` array for previous full years. The latter can be empty. The register explains the interim fields, reporting periods and exceptions.
+
+## Annual archive
 
 Three Vietnamese listed non-financial companies, FY2023 through FY2025. The FY2024 VAS filing supplies FY2023 and FY2024. Each FY2025 row comes from the corresponding FY2025 consolidated filing. Opening balances at 1 January 2024 represent the FY2023 closing balances in this dataset. All periods end on 31 December.
 
@@ -29,7 +33,7 @@ FPT’s [investor report library](https://fpt.com/en/ir/report?tab=0) identifies
 
 These choices are specific to the cited report versions. The project does not claim to reconcile all differences between report summaries, preliminary releases, later restatements or accounting frameworks.
 
-## Field dictionary
+## Annual field dictionary
 
 | JSON field | Meaning | Typical VAS code |
 | --- | --- | --- |
@@ -60,12 +64,14 @@ Signed outflows are negative. Vinamilk reports two code 36 lines for 2023 and 20
 
 The page map and historical profiles in `src/research.js` apply only to the bundled dataset. Annual report page numbers use PDF numbering. FPT uses pages 29 and 197 for ownership and segments. HPG uses pages 64 and 124. [Vinamilk’s 2024 annual report](https://www.vinamilk.com.vn/bao-cao-thuong-nien/bao-cao/2024/doc/en/vinamilk-ar-eng-full-layout-interactive.pdf) supplies pages 18 and 6 for shareholder and geographic data. VNM’s Other percentage is the residual after subtracting four displayed stakes. Do not compare these ownership group definitions across companies.
 
-Each issuer’s 2025 meeting announcement is linked in Estimates. For FPT the comparison is pre-tax profit growth in percentage points. For VNM and HPG the comparisons are in VND billion, using pre-tax profit and net profit respectively. These are historical management targets. No analyst consensus is included. The Markets panel links to Vietnam’s National Statistics Office releases, TradingView and ETF providers. All are external sources.
+Each of the three archive companies’ 2025 meeting announcement is linked in Estimates. For FPT the comparison is pre-tax profit growth in percentage points. For VNM and HPG the comparisons are in VND billion, using pre-tax profit and net profit respectively. These are historical management targets. No analyst consensus is included. The Markets panel links to Vietnam’s National Statistics Office releases, TradingView and ETF providers. All are external sources.
 
-Metadata requires `schemaVersion: 1`, `unit: "VND billion"`, `accountingBasis: "VAS"`, `scope: "consolidated"`, and `period: "annual"`. Data must be annual, not year-to-date quarters, parent-only statements, or forecasts. Version 1 requires all nine core fields; missing figures must be researched before adding a record, never filled with zero as a placeholder.
+## Legacy annual imports
+
+Version 1 metadata requires `schemaVersion: 1`, `unit: "VND billion"`, `accountingBasis: "VAS"`, `scope: "consolidated"`, and `period: "annual"`. Data must be annual, not year-to-date quarters, parent-only statements, or forecasts. Version 1 requires all nine core fields; missing figures must be researched before adding a record, never filled with zero as a placeholder.
 
 ## Updating responsibly
 
 Read the actual income, balance-sheet and cash-flow pages, including their units and comparative-column labels. Use the same accounting basis and consolidation scope across all fields. If a newer report restates a prior year, review all affected rows and document the change in the commit and this file. Recalculate averages with consecutive years. Check balance-sheet equality, source URLs, and output tables before publishing.
 
-Financial ratios are descriptive and industry-dependent. This dataset is too small and too old to support a claim about the current Vietnamese equity market. It contains no prices, market capitalization, P/E, future earnings or buy/sell signals.
+Financial ratios are descriptive and industry-dependent. The VN30 is a subset of the Vietnamese market. The observations are a dated snapshot. It contains no prices, market capitalization, P/E, future earnings or buy/sell signals.
