@@ -1,4 +1,4 @@
-import { BALANCES, INCOME, CASH, SNAPSHOT, interimRows, interimCSV, analyze, annualRows, growth, ratio, scenario, toCSV, validateDataset } from './finance.js';
+import { discountedCashFlow, sensitivity, valuationCSV, BALANCES, INCOME, CASH, SNAPSHOT, interimRows, interimCSV, analyze, annualRows, growth, ratio, scenario, toCSV, validateDataset } from './finance.js';
 
 // The build script supplies packagedData and the reviewed issuer profiles.
 const root = document.querySelector('#app');
@@ -35,7 +35,7 @@ const statements = {
   Ratios:'revenueGrowth profitGrowth grossMargin operatingMargin netMargin roe roa currentRatio liabilitiesToEquity cashConversion',
   'Segments & KPIs':'', 'Custom Metrics':''
 };
-const companyViews = {overview:'Overview',financials:'Financials',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
+const companyViews = {overview:'Overview',financials:'Financials',dcf:'DCF valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',market:'Markets',sources:'Data',methodology:'Guide'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -68,6 +68,7 @@ const scopeLabel = c => c.interim.scope==='issuer'?'Issuer-level':'Consolidated'
 const archiveViews = ['estimates','ownership'];
 function available(k,c=company) {
   if(archiveViews.includes(k)||k==='segments') return isBuiltIn() && !!profiles[c.ticker];
+  if(k==='dcf')return c.interim?.kind==='corporate';
   if(k==='modeling') return !!c.financials.length;
   if(k==='dividends') return interim()?!!c.interim?.lines.dividends:c.financials.some(r=>r.dividends!=null);
   return true;
@@ -122,6 +123,7 @@ function landing() {
     ['Events calendar','Review dated annual shareholder meetings.','calendar'],
     ['Watchlist','Bookmark the companies you follow.','watchlist'],
     ['Guidance vs. results','Compare management targets with reported outcomes.','estimates'],
+    ['DCF valuation','Forecast cash flows and test changes to the discount rate.','dcf/VNM'],
     ['Financial modeling','Test how growth and margins affect future earnings.','modeling'],
     ['Vietnam funds','Explore fund holdings and profiles from ETF providers.','market'],
     ['Stock screener','Filter companies by industry and financial metrics.','screener'],
@@ -130,7 +132,7 @@ function landing() {
   const menu=(label,items)=>`<details><summary>${label}</summary><div>${join(items,([k,t])=>`<a href="#${k}">${t}</a>`)}</div></details>`;
   return `<div class="home"><div class="progress" aria-hidden="true"></div>
     <button id="motion" aria-label="Pause animations"></button><header class="floating"><nav>${brand}
-    ${menu('Products',[['financials','Terminal'],['screener','Stock screener'],['compare','Compare companies']])}
+    ${menu('Products',[['financials','Terminal'],['dcf/VNM','DCF valuation'],['screener','Stock screener'],['compare','Compare companies']])}
     <a href="#coverage">Coverage</a>${menu('Resources',[['sources','Data & sources'],['methodology','How it works'],['catalogue','All features']])}</nav>
     <nav><a href="${repo}">GitHub</a><a class="white" href="#financials">${icon('arrow')} Open Terminal</a></nav></header>
     <section class="hero"><canvas aria-hidden="true"></canvas><div class="hero-copy"><h1><span><em><span>Fin Sight Terminal,</span> The</em></span> <span><em>Vietnamese Company</em></span> <span><em>Research Terminal</em></span></h1>
@@ -374,6 +376,7 @@ function content() {
       `<p>Saved only in this browser. Use this space to record questions and observations.</p>
       <textarea id="notes" aria-label="Research notes" placeholder="Which line in the report helps explain the change in profit?">${escapeHTML(read(noteKey()))}</textarea>
       <div class="tools"><button class="green" data-save>Save notes</button><button data-text>Download notes</button></div>${documents()}`;
+    case 'dcf':return valuationPanel();
     case 'modeling':return projection();
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+'<p>Cash paid is shown as an outflow. Figures are totals for the reporting entity.</p>';
       return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
@@ -428,6 +431,7 @@ function render() {
   root.innerHTML=view==='home'?landing():shell();
   document.title=(view==='home'?'Vietnam Equity Research':(companyViews[view]||side[view])+' · '+company.ticker)+' | Fin Sight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
+  if(view==='dcf')updateDCF();
   if(view==='modeling') project();
   if(view==='financials') filterRows();
   for(const active of document.querySelectorAll('.tabs .active, .rail .active')){
@@ -440,6 +444,7 @@ function navigate() {
   const next=data.companies.find(c=>c.ticker===ticker);
   if(next&&next!==company) {company=next;quarter=false;}
   if(!row()&&(Object.hasOwn(companyViews,key)||key==='custom'||key==='segments'||(key==='charts'&&!comparison)))year=defaultPeriod(company);
+  if(key==='dcf'&&available(key))year=SNAPSHOT;
   if(!available(key)){
     if(!ticker&&['segments','modeling',...archiveViews].includes(key)&&isBuiltIn()){company=data.companies[0];year=defaultPeriod(company);}
     else key='financials';
@@ -468,6 +473,7 @@ function download(name,text,mime) {
   a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 function changeData(next) {
+  dcfDrafts.clear();
   data=next; company=data.companies[0];year=defaultPeriod(company);sector='All sectors';quarter=false;
   threshold='';statement='Income Statement';firstYear=0;lastYear=9999;filter='';render();
 }
@@ -491,7 +497,19 @@ document.addEventListener('click',e=>{
   if('chart'in d) {
     metric=d.chart;comparison=false;dialog.close();location.hash=route('charts');return;
   }
+  if('dcfReset'in d){dcfDrafts.delete(company.ticker);return render();}
+  if(d.cell){
+    const [i,j]=d.cell.split(',').map(Number);
+    const grid=sensitivity(dcfDrafts.get(company.ticker));
+    document.querySelector('[data-dcf="wacc"]').value=grid.rows[i].wacc;
+    document.querySelector('[data-dcf="terminal"]').value=grid.growths[j];
+    return updateDCF();
+  }
   if('export'in d) {
+    if(view==='dcf'){
+      if(document.querySelector('#dcf-result [role=alert]'))return notify('Check the valuation inputs before exporting.');
+      return download(company.ticker+'-DCF.csv',valuationCSV(company,dcfDrafts.get(company.ticker)),'text/csv;charset=utf-8');
+    }
     if(['screener','watchlist','industry','compare','dashboard'].includes(view)){
       const list=[...document.querySelectorAll('.panel tbody [data-watch]')].map(el=>data.companies.find(c=>c.ticker===el.dataset.watch));
       if(!list.length)return notify('There are no companies in this selection.');
@@ -523,6 +541,7 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('input',({target:el})=>{
+  if(el.dataset.dcf)return updateDCF();
   if(el.id==='query')results(el.value);
   if(el.id==='filter'){filter=el.value;filterRows();}
   if(el.id==='docs'){
@@ -544,6 +563,7 @@ document.addEventListener('change',async({target:el})=>{
       if(file.size>5000000)throw new Error('Maximum file size is 5 MB.');
       return changeData(validateDataset(JSON.parse(await file.text())));
     } catch(err){el.value='';notify(err.message);return;}
+    case 'dcf-company':location.hash='#dcf/'+value;return;
     case 'year':year=value===SNAPSHOT?value:Number(value);quarter=false;filter='';break;
     case 'from':firstYear=Number(value);lastYear=Math.max(firstYear,lastYear);break;
     case 'to':lastYear=Number(value);firstYear=Math.min(firstYear,lastYear);break;
@@ -650,6 +670,71 @@ function chartPanel(){
     <p class="hint">${interim()?'September 2026 · Only reported or calculable figures appear. Returns are unannualized.':'Annual history · Available years only.'}</p>
     ${interim()&&list.some(c=>c.ticker==='FPT')&&isBuiltIn()?'<p class="hint">FPT changed its consolidation scope in 2026.</p>':''}
     ${chart(list,metric)}${companyLink(company)}<p>${isBuiltIn()?external(marketUrl(company),'Stock price & chart on TradingView'):''}</p>`;
+}
+
+
+const dcfDrafts=new Map();
+function dcfStart(){
+  return {sales:Math.round(company.interim.lines.revenue.value*4/3),growthRate:6,margin:8,wacc:11,terminal:3,claims:null,shares:null};
+}
+function valuationPanel(){
+  const values=dcfDrafts.get(company.ticker)??dcfStart();
+  const field=(key,label)=>`<label>${label}<input type="number" step="any" data-dcf="${key}" value="${values[key]??''}" placeholder="Optional"></label>`;
+  const tickers=data.companies.filter(c=>available('dcf',c)).map(c=>c.ticker).sort();
+  return `<div class="dcf">
+    ${heading('Discounted cash flow',select('dcf-company',tickers,company.ticker,'Valuation company')+'<button data-dcf-reset>Reset example</button>')}
+    <p>30 Sep 2026 · VND billion · Illustrative assumptions for non-financial companies</p>
+    <div class="dcf-layout"><article class="dcf-inputs">
+      <h3>Assumptions</h3>
+      ${field('sales','Year 1 sales · VND bn')}
+      <p class="hint">Starting estimate = ${external(pageURL(company,'revenue'),num(company.interim.lines.revenue.value)+' reported for 9M')} × 4/3. Adjust for seasonality or business changes.</p>
+      ${field('growthRate','Sales growth · years 2–5 (%)')}
+      ${field('margin','Free cash flow margin (%)')}
+      ${field('wacc','Cost of capital · WACC (%)')}
+      ${field('terminal','Terminal growth (%)')}
+      <details id="bridge" ${values.claims!=null||values.shares!=null?'open':''}><summary>Equity & per-share value</summary>
+      <p class="hint">Enter debt, minority interests and other senior claims less excess cash and non-operating assets. Use a negative amount for net surplus assets.</p>
+      ${field('claims','Net claims · VND bn') }
+      ${field('shares','Diluted shares · millions')}</details>
+    </article>
+    <div id="dcf-result" aria-live="polite"></div></div>
+    <details class="dcf-guide"><summary>How the valuation works</summary>
+      <p>Every forecast covers 12 months ending in September. Only the starting nine-month sales figure comes from the filing. All rates are editable examples shared across companies. The model ignores seasonal changes unless you adjust the sales estimate.</p>
+      <p>Free cash flow to the firm (FCFF) is cash available to lenders and owners after operating taxes and reinvestment. Here you estimate it as a constant percentage of sales. Each year’s cash flow is discounted at the weighted average cost of capital (WACC) using year-end timing.</p>
+      <p>Terminal value = year 5 FCFF × (1 + terminal growth) ÷ (WACC − terminal growth). Discount that value back five years and add the present value of the five cash flows. Small changes in the spread can have a large effect.</p>
+      <p>Subtract net claims from enterprise value to get common equity. Divide by diluted shares and multiply by 1,000 to convert VND billions per million shares to VND per share. Check the filing for inputs. Total liabilities include operating obligations and should not be used as debt.</p>
+      ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html','NYU Stern · Firm valuation')}
+    </details></div>`;
+}
+function updateDCF(){
+  const inputs=Object.fromEntries([...document.querySelectorAll('[data-dcf]')].map(el=>
+    [el.dataset.dcf,el.validity.badInput?NaN:el.value===''?null:el.valueAsNumber]));
+  const out=document.querySelector('#dcf-result');
+  let model;
+  try { model=discountedCashFlow(inputs); }
+  catch(error){out.innerHTML=`<p role="alert" class="scope-note">${escapeHTML(error.message)}</p>`;return;}
+  dcfDrafts.set(company.ticker,inputs);
+  const {forecast,enterprise,explicitPV,terminalPV,equity,perShare}=model;
+  const weight=100*terminalPV/enterprise;
+  const {growths,rows}=sensitivity(inputs);
+  const rate=n=>Number(n.toFixed(5))+'%';
+  const peak=Math.max(...forecast.map(r=>r.fcff));
+  out.innerHTML=`<article class="dcf-total"><small>${company.ticker} &nbsp; / &nbsp; Enterprise value · VND bn</small>
+    <strong>${num(enterprise)}</strong>
+    <div class="dcf-split"><i style="width:${100-weight}%"></i></div>
+    <div class="dcf-legend"><span>Years 1–5 · ${num(explicitPV)}</span><span>Terminal · ${num(terminalPV)} (${num(weight,1)}%)</span></div>
+    ${equity!=null?`<p>Equity · ${num(equity)} bn &nbsp; ${perShare!=null?'Value per share · '+num(perShare)+' VND':equity<0?'Net claims exceed enterprise value.':''}</p>`:''}
+    </article>
+    <h3>Cash flow forecast</h3>
+    <div class="scroll"><table><thead><tr><th>Year end</th><th>Sales</th><th>FCFF</th><th>PV factor</th><th>PV of FCFF</th></tr></thead>
+    <tbody>${join(forecast,r=>`<tr><td>Sep ${2026+r.year}</td><td>${num(r.revenue)}</td>
+    <td class="dcf-bar" style="--bar:${r.fcff/peak*100}%">${num(r.fcff)}</td>
+    <td>${num(r.factor,4)}</td><td>${num(r.pv)}</td></tr>`)}</tbody></table></div>
+    <h3>Enterprise value sensitivity</h3>
+    <div class="scroll"><table class="heat"><thead><tr><th>WACC ↓ &nbsp; Growth →</th>${join(growths,g=>`<th>${rate(g)}</th>`)}</tr></thead>
+    <tbody>${join(rows,({wacc,values},i)=>`<tr><td>${rate(wacc)}</td>${join(values,(v,j)=>`<td class="${i===2&&j===2?'center':''}">
+      ${v==null?'—':`<button data-cell="${i},${j}" title="WACC ${rate(wacc)} · terminal growth ${rate(growths[j])}" style="background:rgba(${v>=enterprise?'51,190,144':'247,132,81'},${Math.min(.48,.09+Math.abs(v/enterprise-1))})">${num(v)}</button>`}</td>`)}</tr>`)}</tbody></table></div>
+    <p class="hint">Select a cell to try its rates. The outlined cell uses your inputs. A dash marks an invalid combination. Export CSV saves this model and grid.</p>`;
 }
 
 navigate();

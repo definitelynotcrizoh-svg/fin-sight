@@ -26,6 +26,17 @@ The [September 2026 snapshot](docs/VN30.md) covers 30 companies in the July HOSE
 
 The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. There is no automatic refresh or live price feed. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
 
+## Five-year discounted cash flow model
+
+[Open the Vinamilk example](https://definitelynotcrizoh-svg.github.io/fin-sight/?v=5#dcf/VNM). Select any of the 15 non-financial issuers in the September snapshot. Banks and securities firms require different valuation assumptions.
+
+1. Start at 30 September 2026. The first 12 months of sales default to nine-month reported sales multiplied by 4/3, rounded to VND billion. Replace this rough estimate if sales are seasonal or the business has changed.
+2. Set sales growth for years 2–5, the free cash flow to the firm (FCFF) margin, the weighted average cost of capital (WACC) and terminal growth. The example rates of 6%, 8%, 11% and 3% are hypothetical across all companies. They are neither historical measurements nor management forecasts.
+3. Each September cash flow equals projected sales times the assumed positive FCFF margin. Discount each at WACC, starting one year ahead. Add the discounted terminal value, calculated at year 5 as year 6 FCFF divided by WACC less perpetual growth. See [NYU Stern’s valuation notes](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html).
+4. Try a cell in the sensitivity grid. Rows vary WACC by one percentage point per step. Columns vary terminal growth by half a point. A blank result means the inputs violate the model assumptions.
+5. To estimate equity value, enter net claims in VND billion. Include debt, minority interests and other senior claims less excess cash and non-operating assets. Supply diluted shares in millions for an amount per share in VND. A negative equity residual suppresses the per-share result.
+6. Export CSV from the DCF tab to save the inputs, source, five forecasts, valuation and matrix. The app keeps each company’s last valid inputs until reload, dataset change or reset.
+
 ## Opening page
 
 Scroll to move the garden and the terminal preview. The pause button saves your animation preference on this device. The page also honors the operating system’s reduced-motion setting. The terminal itself stays static. Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
@@ -73,6 +84,7 @@ src/finance.js         Financial calculations and dataset validation
 data/financials.json   Sourced historical company data
 bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
+test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
 test/interim.test.js   VN30 membership, period handling, sources and exports
 docs/VN30.md           September 2026 source register
 scripts/serve.mjs      Small local development server

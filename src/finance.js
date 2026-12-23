@@ -228,3 +228,69 @@ export function interimCSV(companies) {
   }
   return rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
+
+// Five year-end cash flows followed by a growing perpetuity.
+// Rates are entered in percentage points. All monetary values use VND billion.
+export function discountedCashFlow({sales,growthRate,margin,wacc,terminal,claims,shares}) {
+  const rates=[growthRate,margin,wacc,terminal];
+  if(!Number.isFinite(sales)||sales<=0||sales>1e9)throw Error('Enter positive first-year sales up to 1 billion VND bn.');
+  if(!rates.every(Number.isFinite))throw Error('Fill in all four rates.');
+  if(growthRate<=-100||growthRate>100||margin<=0||margin>100)
+    throw Error('Growth must exceed −100% and be at most 100%. The model requires a positive cash flow margin up to 100%.');
+  if(wacc<=0||wacc>100||terminal<=-100||terminal>=wacc)
+    throw Error('Use a positive WACC up to 100% and a terminal growth rate above −100% and below WACC.');
+  if(claims!=null&&(!Number.isFinite(claims)||Math.abs(claims)>1e9))
+    throw Error('Enter net claims in VND billion.');
+  if(shares!=null&&(claims==null||!Number.isFinite(shares)||shares<0.001||shares>1e9))
+    throw Error('For per-share value, enter net claims and diluted shares in millions (at least 0.001).');
+  const forecast=Array.from({length:5},(_,i)=>{
+    const revenue=sales*(1+growthRate/100)**i;
+    const fcff=revenue*margin/100;
+    const factor=(1+wacc/100)**(-i-1);
+    return {year:i+1,revenue,fcff,factor,pv:fcff*factor};
+  });
+  const last=forecast.at(-1);
+  const terminalValue=last.fcff*(1+terminal/100)*100/(wacc-terminal);
+  const terminalPV=terminalValue*last.factor;
+  const explicitPV=forecast.reduce((sum,y)=>sum+y.pv,0);
+  const enterprise=explicitPV+terminalPV;
+  const equity=claims==null?null:enterprise-claims;
+  const perShare=shares==null||equity<0?null:equity*1000/shares;
+  if(!Number.isFinite(enterprise)||enterprise>Number.MAX_SAFE_INTEGER)
+    throw Error('Check the scale of sales and the spread between WACC and growth.');
+  return {forecast,terminalValue,terminalPV,explicitPV,enterprise,equity,perShare};
+}
+
+export function sensitivity(inputs) {
+  const offsets=[-2,-1,0,1,2];
+  const growths=offsets.map(n=>inputs.terminal+n*0.5);
+  const rows=offsets.map(n=>{
+    const wacc=inputs.wacc+n;
+    const values=growths.map(terminal=>{
+      try { return discountedCashFlow({...inputs,wacc,terminal}).enterprise; }
+      catch { return null; }
+    });
+    return {wacc,values};
+  });
+  return {growths,rows};
+}
+
+export function valuationCSV(company,inputs) {
+  const m=discountedCashFlow(inputs), grid=sensitivity(inputs);
+  const line=company.interim.lines.revenue;
+  const rows=[
+    [company.ticker,'Illustrative DCF at 30 Sep 2026','VND billion unless specified'],
+    ['Reported 9M 2026 net revenue',line.value,company.interim.url+'#page='+line.page],
+    ['Year 1 revenue',inputs.sales],['Growth years 2-5 (%)',inputs.growthRate],
+    ['FCFF margin (%)',inputs.margin],['WACC (%)',inputs.wacc],['Terminal growth (%)',inputs.terminal],
+    ['Year ending','Revenue','FCFF','Discount factor','Present value'],
+    ...m.forecast.map(r=>['Sep '+(2026+r.year),r.revenue,r.fcff,r.factor,r.pv]),
+    ['PV of 5 years',m.explicitPV],['Terminal value at year 5',m.terminalValue],
+    ['PV of terminal value',m.terminalPV],['Enterprise value',m.enterprise],
+    ['Net claims',inputs.claims],['Equity value',m.equity],['Diluted shares (millions)',inputs.shares],
+    ['Value per share (VND)',m.perShare],[],
+    ['Enterprise value sensitivity'],['WACC (%) / terminal growth (%)',...grid.growths],
+    ...grid.rows.map(r=>[r.wacc,...r.values])
+  ];
+  return rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
