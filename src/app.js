@@ -49,7 +49,7 @@ const icons = {
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
 };
 const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
-const brand = '<a href="#home" class="brand"><img alt="" src="./favicon.svg">Fin Sight</a>';
+const brand = '<a href="#home" class="brand"><img alt="" src="./favicon.svg?v=6">FinSight</a>';
 const labels = Object.keys(titles);
 let data = packagedData, company = data.companies[0], year = SNAPSHOT, quarter = false;
 let view, statement = 'Income Statement', metric = 'netProfit', unit = 'B', reverse = false, decimals = 0;
@@ -109,55 +109,6 @@ function companyLink(c,tab='financials') {
 function delta(v) {
   return v==null?'—':`<span class="delta ${v<0?'red':''}">${v>0?'+':''}${pct(v)}</span>`;
 }
-function landing() {
-  const features=[
-    ['Financials & ratios','Compare financial statements and trace figures to filings.','financials'],
-    ['Segments & KPIs','Explore 2024 revenue at FPT, VNM and HPG.','segments'],
-    ['Company news','Explore selected announcements from investor relations teams.','news'],
-    ['Stock charts','Compare reported fundamentals and open HOSE quotes on TradingView.','charts'],
-    ['Filings','Look up company reports and audited financial statements.','filings'],
-    ['Custom metrics','Build a ratio from two reported figures.','custom'],
-    ['Ownership','Explore disclosed shareholder groups and major holders.','ownership'],
-    ['Investor relations','Find company publications and meeting coverage.','ir'],
-    ['Research notes','Keep your own notes for each company in this browser.','research'],
-    ['Events calendar','Review dated annual shareholder meetings.','calendar'],
-    ['Watchlist','Bookmark the companies you follow.','watchlist'],
-    ['Guidance vs. results','Compare management targets with reported outcomes.','estimates'],
-    ['DCF valuation','Forecast cash flows and test changes to the discount rate.','dcf/VNM'],
-    ['Financial modeling','Test how growth and margins affect future earnings.','modeling'],
-    ['Vietnam funds','Explore fund holdings and profiles from ETF providers.','market'],
-    ['Stock screener','Filter companies by industry and financial metrics.','screener'],
-    ['Macro data','Check inflation and GDP growth from Vietnam’s statistics office.','market']
-  ];
-  const menu=(label,items)=>`<details><summary>${label}</summary><div>${join(items,([k,t])=>`<a href="#${k}">${t}</a>`)}</div></details>`;
-  return `<div class="home"><div class="progress" aria-hidden="true"></div>
-    <button id="motion" aria-label="Pause animations"></button><header class="floating"><nav>${brand}
-    ${menu('Products',[['financials','Terminal'],['dcf/VNM','DCF valuation'],['screener','Stock screener'],['compare','Compare companies']])}
-    <a href="#coverage">Coverage</a>${menu('Resources',[['sources','Data & sources'],['methodology','How it works'],['catalogue','All features']])}</nav>
-    <nav><a href="${repo}">GitHub</a><a class="white" href="#financials">${icon('arrow')} Open Terminal</a></nav></header>
-    <section class="hero"><canvas aria-hidden="true"></canvas><div class="hero-copy"><h1><span><em><span>Fin Sight Terminal,</span> The</em></span> <span><em>Vietnamese Company</em></span> <span><em>Research Terminal</em></span></h1>
-    <p>${isBuiltIn()?'Explore all 30 VN30 companies. Compare September 2026 financials, check ratios and trace figures to the filings.':'Compare financial statements, ratios and company reports.'}</p>
-    <div class="actions"><a class="white" href="#financials">${icon('arrow')} Get Started Free</a><a href="#tour">Tour The Platform</a></div></div>
-    <a class="scroll-cue" href="#coverage" aria-label="Scroll to company coverage"><i></i></a></section>
-    <section class="intro" id="coverage"><small>${isBuiltIn()?'VN30 · SEPTEMBER 2026':'VIETNAM EQUITIES'}</small>
-    <div class="companies">${join(data.companies.slice(0,3),c=>companyLink(c))}</div>
-    <div class="actions"><a class="white" href="#compare">Compare all ${data.companies.length} companies ↗</a></div></section>
-    <section class="intro" id="tour"><small>✦ &nbsp; PRODUCT</small><h2>Company research in one place</h2>
-    <p>Start with ${escapeHTML(company.name)}. Select a figure in the terminal to see its calculation or open the original filing. Use the search bar to switch companies.</p>
-    <a class="preview" href="#financials" aria-label="Open the financial statements"><div><b>Fin Sight &nbsp; / &nbsp; ${escapeHTML(company.name)}</b>
-    <p>Overview &nbsp; &nbsp; Financials &nbsp; &nbsp; Investor Relations &nbsp; &nbsp; Research &nbsp; &nbsp; Estimates</p>
-    <strong>${company.interim?SNAPSHOT:'Annual'} &nbsp; · &nbsp; ${unitLabel()}</strong>${simpleTable(company,'revenue grossProfit operatingProfit netProfit assets equity operatingCashFlow')}</div>
-    <aside>${company.interim?scopeLabel(company).toUpperCase():'CONSOLIDATED'}<br>INCOME STATEMENT<hr>${simpleTable(company,'sales deductions revenue cost grossProfit selling pretax netProfit')}</aside></a></section>
-    <section class="intro"><small>✦ &nbsp; RESEARCH TOOLS</small><h2>From your first ratio to a financial model</h2>
-    <div class="tiles">${join([['overview','Explore a business','Start with earnings and cash generation.'],['compare','Compare companies','Read growth and profitability side by side.'],['modeling','Build a scenario','Set assumptions and project three years.']],([k,t,d])=>`<a href="#${k}"><b>${t} ↗</b>${d}</a>`)}</div></section>
-    <section class="intro" id="catalogue"><small>✦ &nbsp; DATA CATALOGUE</small><h2>Explore the terminal</h2><div class="tiles catalogue">
-    ${join(features,([t,d,k])=>`<a href="#${k}"><b>${t} ↗</b>${d}</a>`)}</div></section>
-    <section class="intro"><small>✦ &nbsp; SOURCE DOCUMENTS</small><h2>Check the original figures</h2>
-    <p>Each company’s statements link to the reports used for this project. Browse the sources or download the data to check the calculations yourself.</p>
-    <div class="actions"><a class="white" href="#sources">Data & sources</a><a href="#financials">Open Terminal</a></div></section>
-    <footer>${brand}<a href="${repo}">GitHub ↗</a> Educational project · Historical data · No investment advice</footer></div>`;
-}
-
 function source(r,key) {
   const url=r.sources[0].url;
   if(!profile()) return url;
@@ -191,7 +142,7 @@ function shell() {
   const isQuarter=interim()&&quarter&&view==='financials'&&statement==='Income Statement';
   const r=isQuarter?interimRows(company,true)[0]:row();
   const sideKey=analysis?'financials':view;
-  return `<div class="terminal"><nav class="rail" aria-label="Workspace"><a href="#home" aria-label="Fin Sight home"><img width="35" src="./favicon.svg" alt=""><small>v3.0</small></a>
+  return `<div class="terminal"><nav class="rail" aria-label="Workspace"><a href="#home" aria-label="FinSight home"><img width="35" src="./favicon.svg?v=6" alt=""><small>v3.0</small></a>
     ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${t}</a>`)}</nav>
     <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?'Search VN30 or tools':'Search companies or tools'} <kbd>/</kbd></button>
     <a title="How it works" aria-label="How it works" href="#methodology">${icon('methodology')}</a>
@@ -204,7 +155,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${interim()?'Q3 2026':'FY'+r.year} filings &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="Company research">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${t}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>Fin Sight &nbsp;·&nbsp; ${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
     </main></div>`;
 }
 function units() {
@@ -429,7 +380,7 @@ function render() {
   if(dialog.open) dialog.close();
   stopMotion();
   root.innerHTML=view==='home'?landing():shell();
-  document.title=(view==='home'?'Vietnam Equity Research':(companyViews[view]||side[view])+' · '+company.ticker)+' | Fin Sight';
+  document.title=(view==='home'?'Financial intelligence & portfolio clarity':(companyViews[view]||side[view])+' · '+company.ticker)+' | FinSight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   if(view==='dcf')updateDCF();
   if(view==='modeling') project();
@@ -455,7 +406,7 @@ function navigate() {
   if(view!=='financials')quarter=false;
   firstYear=0;lastYear=9999;filter='';
   render();
-  if(['tour','coverage','catalogue'].includes(key)) document.getElementById(key).scrollIntoView();
+  if(view==='home'&&homeAnchors.includes('#'+key)) document.getElementById(key).scrollIntoView();
   else window.scrollTo(0,0);
 }
 function filterRows() {
@@ -481,12 +432,12 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
   document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
-  if(el.id==='motion')return;
-  if(view==='home'&&el.tagName==='A'&&['#home','#tour','#coverage','#catalogue'].includes(el.getAttribute('href'))&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
+
+  if(view==='home'&&el.tagName==='A'&&homeAnchors.includes(el.getAttribute('href'))&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
     e.preventDefault();
     if(el.hash!==location.hash)history.pushState(null,'',el.hash);
     const dest=el.hash==='#home'?root:document.getElementById(el.hash.slice(1));
-    dest.scrollIntoView({behavior:root.firstElementChild.classList.contains('moving')?'smooth':'instant'});
+    dest.scrollIntoView({behavior:!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
     return;
   }
   if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}

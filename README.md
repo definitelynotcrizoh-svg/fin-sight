@@ -1,8 +1,8 @@
-# Fin Sight
+# FinSight
 
 [Launch the terminal](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) · [Explore the homepage](https://definitelynotcrizoh-svg.github.io/fin-sight/)
 
-Fin Sight is an independent student project. The visual design draws on the [Fiscal Terminal product page](https://fiscal.ai/products/terminal/). The code, generated garden artwork and research dataset were assembled separately. There is no Fiscal integration or affiliation.
+FinSight is an independent financial intelligence project founded by Chris Lam. The homepage features an interactive portfolio demonstration. The terminal lets you research Vietnamese listed companies.
 
 [Compare all 30 VN30 companies](https://definitelynotcrizoh-svg.github.io/fin-sight/#compare) using September 2026 filings. Switch between nine-month and Q3 earnings, read the balance sheet and cash flows, and follow links to the corresponding PDF pages.
 
@@ -39,7 +39,13 @@ The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM
 
 ## Opening page
 
-Scroll to move the garden and the terminal preview. The pause button saves your animation preference on this device. The page also honors the operating system’s reduced-motion setting. The terminal itself stays static. Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
+The homepage uses an SVG wealth horizon, a portfolio breakdown, a cost comparison, scenario curves and a compounding simulator. The methodology slides horizontally on desktop and stacks on small screens. The operating system’s reduced-motion setting disables pinning and scroll animation.
+
+All portfolio amounts, rates and the example clarity score are illustrative. The horizon starts with $100,000 at 9% annual growth. The simulator compares 6% gross growth less 0.40 or 1.25 percentage points in annual costs. Neither uses personal holdings or live market data.
+
+The [access form](https://definitelynotcrizoh-svg.github.io/fin-sight/#briefing) prepares an editable Instagram message in the browser. Visitors must copy it and send it to @finsight_ai_fsa themselves. The site stores no signups and sends no automatic messages.
+
+ Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
 
 ## Run locally
 
@@ -75,15 +81,16 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 ```text
 index.html             Page shell and local bundle loader
-garden.jpg             Generated homepage artwork
+garden.jpg             Legacy artwork, unused by the homepage
 src/research.js        Filing page map and supplemental issuer research
-src/motion.js          Scroll effects, ambient lighting and reduced-motion handling
+src/motion.js          Editorial sections, charts, simulator and scroll behavior
 styles.css             Responsive visual design
 src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 data/financials.json   Sourced historical company data
 bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
+test/home.test.js      Portfolio illustrations and scroll behavior
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
 test/interim.test.js   VN30 membership, period handling, sources and exports
 docs/VN30.md           September 2026 source register
