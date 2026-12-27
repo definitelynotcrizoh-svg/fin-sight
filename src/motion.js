@@ -16,50 +16,35 @@ export function savingsProjection(capital,years){
   return {retained,baseline,savings:retained-baseline};
 }
 const horizonY=t=>400-308*(1.09**(t*10)-1)/(1.09**10-1);
-// The market illustration uses three families of contour lines. One path per
-// row keeps the thousands of tiny lights inexpensive to scroll and animate.
+// Sparse, continuous strokes avoid the interference patterns produced by
+// densely packed dotted lines on small screens.
 function terrain(){
-  const {sin,cos,exp}=Math;
   const ridge=(x,z,layer)=>{
-    const hill=(center,width)=>exp(-(((x-center)/width)**2));
-    if(layer===0)return 274+z*104-129*hill(285-z*85,99+z*22)-137*hill(642+100*z,121)+16*sin(x/37+z*8);
-    if(layer===1)return 316+86*z-120*hill(168+115*z,95)-219*hill(514+114*z,119-30*z)
-      +40*sin(x/55-3*z+.75)+20*z*cos(x/39+z*2);
-    return 338+66*z-55*hill(278+98*z,112)-95*hill(760-z*56,100)+23*cos(x/75-z*4);
+    const hill=(center,width)=>Math.exp(-(((x-center)/width)**2));
+    if(layer===0)return 294+z*64-126*hill(288-z*58,137)-140*hill(665-z*45,149);
+    return 332+z*37-150*hill(182+95*z,108)-235*hill(532+106*z,126);
   };
-  const trace=(z,layer)=>plotPath(840,168,t=>ridge(t*840,z,layer));
+  const trace=(z,layer)=>plotPath(800,160,t=>ridge(t*800,z,layer));
   const rows=(layer,n)=>sequence(n,i=>{
-    const z=i/(n-1);
-    const dots=i%5!==0;
-    return `<path d="${trace(z,layer)}" stroke="${layer===0?'#55a6ac':'url(#silk)'}"
-      stroke-width="${dots?1.55:.85}" opacity="${(.10+.56*(1-z)**2).toFixed(2)}"
-      ${dots?'stroke-dasharray=".2 4.4" stroke-linecap="round"':''}/>`;
-  });
-  let seed=102;
-  const random=()=>((seed=seed*16807%2147483647)/2147483647);
-  const dust=sequence(610,i=>{
-    const x=random()*810,y=ridge(x,random(),1)+(random()-.64)*229;
-    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%15===0?1.85:.85}" fill="${i%8?'#aaffed':'#ffda7c'}" opacity="${(.14+random()*.72).toFixed(2)}"/>`;
+    const z=(i+1)/n;
+    return `<path d="${trace(z,layer)}" stroke="${layer===0?'#88cace':'url(#silk)'}"
+      stroke-width="1.05" opacity="${((layer===0?.22:.61)*(1-.85*z)).toFixed(2)}"/>`;
   });
   const crest=trace(0,1);
   return `<g class="noise">
     <g mask="url(#edges)">
-      <g class="trail-back" fill="none">${rows(0,34)}
+      <g class="trail-back" fill="none">${rows(0,8)}
         <path d="${trace(.32,0)}" stroke="#e9c479" opacity=".72" stroke-width="1.15"/>
       </g>
       <g fill="none">
         <path d="${crest}V458H0Z" fill="url(#slope)"/>
-        ${rows(1,79)}
+        ${rows(1,19)}
         <path d="${crest}" stroke="#19ffb9" stroke-width="12" opacity=".19" filter="url(#mist)"/>
         <path d="${crest}" stroke="url(#silk)" stroke-width="2.2"/>
-        <path d="${trace(.11,1)}" stroke="#cefff4" stroke-width=".9" opacity=".68"/>
+
       </g>
-      <g class="trail-front" fill="none">${rows(2,35)}
-        <path d="${trace(.1,2)}" stroke="#ccefff" stroke-width=".9" opacity=".42"/>
-      </g>
-      <g class="specks">${dust}</g>
     </g>
-    ${join([['HPG',187,57],['VNM',370,79],['FPT',498,35]],([ticker,x,h],i)=>{
+    <g class="ticker-pins">${join([['HPG',182,53],['VNM',353,57],['FPT',532,44]],([ticker,x,h],i)=>{
       const y=ridge(x,0,1);
       return `<g transform="translate(${point(x,y)})">
         <path d="M0 -${h}V${421-y}" stroke="#9af6d9" stroke-opacity=".52" stroke-dasharray="2 4"/>
@@ -68,7 +53,7 @@ function terrain(){
         <circle r="38" fill="url(#halo)"/><circle class="beacon" style="animation-delay:-${i}s" r="12" stroke="#81ffdb" fill="none" opacity=".68"/>
         <circle r="5.2" fill="#f6fffd"/>
       </g>`;
-    })}
+    })}</g>
   </g>`;
 }
 function horizonArt(){
@@ -95,8 +80,8 @@ function horizonArt(){
       <path d="${path}" stroke="#10b981" stroke-width="12" opacity=".13" fill="none"/>
       <path d="${path}" stroke="#4afac0" stroke-width="3" fill="none"/>
       ${join([1,5,10],yr=>`<path d="M${yr*70} 436V${horizonY(yr/10)}" stroke="#d4af37" opacity=".5" stroke-dasharray="3 6"/><circle cx="${yr*70}" cy="${horizonY(yr/10)}" r="5" fill="#d4af37"/>`)}
-      <g class="locator"><circle r="32" fill="url(#halo)"/><circle r="6" fill="#fff"/></g>
     </g>
+    <g class="locator"><circle r="32" fill="url(#halo)"/><circle r="6" fill="#fff"/></g>
     <path d="M28 438H728" stroke="#92c9bc" stroke-opacity=".25"/>
     ${sequence(51,i=>`<path d="M${28+i*14} 438v${i%5?4:9}" stroke="#85a59a" opacity=".5"/>`)}
     ${sequence(6,i=>`<text x="${28+i*140}" y="473" fill="#88999e" font-size="14" text-anchor="middle">${i===0?'NOW':i*2+'Y'}</text>`)}
@@ -401,6 +386,17 @@ export function heroProgress(y,reduced,pinned,top,length,chartY){
   return pinned?bounded((y-top)/length):bounded(y/Math.max(125,chartY-90));
 }
 
+// Pause at the three milestones. The same timeline works in reverse.
+export function horizonFrame(p){
+  const ease=(start,end)=>{
+    const t=bounded((p-start)/(end-start));
+    return t*t*(3-2*t);
+  };
+  const year=1+4*ease(.38,.51)+5*ease(.56,.70);
+  return {year,noise:1-ease(.24,.39),pins:1-ease(.19,.30),
+    readout:ease(.30,.38),clarity:ease(.71,.85)};
+}
+
 // Each visit owns its listeners, observers and animation frame.
 function startMotion(home){
   const get=s=>home.querySelector(s), all=s=>[...home.querySelectorAll(s)];
@@ -421,20 +417,21 @@ function startMotion(home){
   on(nav,'click',()=>menuOpen(!menu.classList.contains('open')));
   on(home,'click',e=>{if(!nav.contains(e.target))menuOpen(false);});
   on(home,'keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){menuOpen(false);nav.focus();}});
-  let lastYearShown,chartY;
+  let lastYearShown,chartY,scale,tipWidth,tipHeight;
   function applyYear(yr){
     if(lastYearShown===yr)return;
     lastYearShown=yr;
     const t=yr/10, val=dollars(100000*1.09**yr);
-    range.value=yr;
-    range.setAttribute('aria-valuetext','Year '+yr+', '+val);
-    tip.querySelector('small').textContent='Year '+yr;
+    const label='Year '+Number(yr.toFixed(1));
+    range.value=Math.round(yr);
+    range.setAttribute('aria-valuetext',label+', '+val);
+    tip.querySelector('small').textContent=label;
     tip.querySelector('b').textContent=val;
     const x=28+t*700,y=horizonY(t);
-    locator.style.transform=`translate(${x-28}px,${y}px)`;
-    const scale=visual.clientWidth/760;
-    const dx=yr>=8?x*scale-tip.offsetWidth-16:Math.max(1,x*scale-tip.offsetWidth/2);
-    const dy=y*scale-(yr>=8?Math.min(tip.offsetHeight*.85,y*scale-24):tip.offsetHeight+15);
+    locator.style.transform=`translate(${x}px,${y}px)`;
+    // Move the tooltip left gradually so it never flips across the point.
+    const dx=Math.max(0,x*scale-tipWidth/2-bounded((t-.60)/.40)*(tipWidth/2+14));
+    const dy=Math.max(6,y*scale-tipHeight-14);
     tip.style.transform=`translate3d(${dx}px,${dy}px,0)`;
   }
   function paint(){
@@ -446,18 +443,18 @@ function startMotion(home){
     const progress=bounded(y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
     get('.progress').style.transform='scaleX('+progress+')';
     const p=heroProgress(y,reduce.matches,pinned,topY,stageLength,chartY);
-    const resolve=manual!==null?1:bounded((p-.35)/.35);
-    const lock=manual===null||manual===10?bounded((p-.69)/.17):0;
-    const index=p<.35?0:p<.7?1:2;
+    const state=horizonFrame(manual===null?p:1);
+    const yr=manual??state.year;
+    const lock=yr===10?state.clarity:0;
+    const index=p<.30?0:p<.7?1:2;
     phases.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    visual.style.setProperty('--noise',1-resolve);
+    visual.style.setProperty('--noise',state.noise);
+    visual.style.setProperty('--pins',state.pins);
     visual.style.setProperty('--clarity',lock);
-    visual.style.setProperty('--squeeze',1-resolve*.72);
-    visual.style.setProperty('--cut',(1-bounded(resolve*1.43))*100+'%');
-    visual.style.setProperty('--readout',manual!==null?1:bounded(resolve*12));
-    visual.style.setProperty('--lift',(1-lock)*22+'px');
-    visual.style.setProperty('--drift',(-22*p)+'px');
-    applyYear(manual??(resolve<.33?1:resolve<.72?5:10));
+    visual.style.setProperty('--cut',manual===null?(1-yr/10)*700+'px':'0px');
+    visual.style.setProperty('--readout',state.readout);
+    visual.style.setProperty('--lift',(1-lock)*16+'px');
+    applyYear(yr);
     const q=pinned?bounded((y-processY)/processLength):0;
     if(!pinned)track.style.removeProperty('transform');
     else track.style.transform=`translate3d(${-q*distance}px,0,0)`;
@@ -475,6 +472,9 @@ function startMotion(home){
     processLength=Math.max(1,process.offsetHeight-process.firstElementChild.offsetHeight);
     distance=chapterCards[3].offsetLeft+chapterCards[3].offsetWidth-track.offsetWidth;
     chartY=visual.getBoundingClientRect().top+scrollY;
+    scale=visual.clientWidth/760;
+    tipWidth=tip.offsetWidth;
+    tipHeight=tip.offsetHeight;
     lastYearShown=null;
     manual=null;
     schedule();
@@ -489,7 +489,7 @@ function startMotion(home){
   on(range,'input',()=>{manual=range.valueAsNumber;schedule();});
   on(range,'blur',()=>{manual=null;schedule();});
   on(range,'pointermove',e=>{
-    if(reduce.matches||e.pointerType!=='mouse'||e.buttons||(manual===null&&pinned&&scrollY<topY+stageLength*.35))return;
+    if(reduce.matches||e.pointerType!=='mouse'||e.buttons||(manual===null&&heroProgress(scrollY,false,pinned,topY,stageLength,chartY)<.70))return;
     const rect=range.getBoundingClientRect();
     manual=Math.round(10*bounded((e.clientX-rect.left)/rect.width));
     schedule();

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reports,reportPose,heroProgress,savingsProjection,scenarioY,allocationBreakdown} from '../src/motion.js';
+import {reports,reportPose,heroProgress,horizonFrame,savingsProjection,scenarioY,allocationBreakdown} from '../src/motion.js';
 
 test('the simulator compounds the two net returns separately',()=>{
   const one=savingsProjection(100000,1);
@@ -67,4 +67,16 @@ test('the allocation legend and ring cover the same portfolio without fractional
   assert.deepEqual(segments.map(s=>s.share),[52,28,12,8]);
   assert.equal(segments.reduce((sum,s)=>sum+s.share,0),100);
   for(const s of segments)assert.equal(s.share*total/100,s.value);
+});
+
+test('the horizon advances continuously and holds each milestone',()=>{
+  assert.deepEqual([.38,.535,.70].map(p=>horizonFrame(p).year),[1,5,10]);
+  let last=1;
+  for(let i=0;i<=1000;i++){
+    const {year,pins,readout,clarity}=horizonFrame(i/1000);
+    assert.ok(year>=last&&year-last<.06);
+    assert.ok(!pins||!readout);
+    if(clarity)assert.equal(year,10);
+    last=year;
+  }
 });
