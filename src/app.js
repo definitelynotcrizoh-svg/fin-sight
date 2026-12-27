@@ -391,11 +391,15 @@ function render() {
   }
 }
 function navigate() {
-  let [key,ticker]=location.hash.slice(1).split('/');
+  let [key,ticker,reportSlug]=location.hash.slice(1).split('/');
   const next=data.companies.find(c=>c.ticker===ticker);
   if(next&&next!==company) {company=next;quarter=false;}
   if(!row()&&(Object.hasOwn(companyViews,key)||key==='custom'||key==='segments'||(key==='charts'&&!comparison)))year=defaultPeriod(company);
   if(key==='dcf'&&available(key))year=SNAPSHOT;
+  if(key==='financials'&&next?.interim){
+    const report=reports.find(r=>r.slug===reportSlug);
+    if(report){statement=report.title;year=SNAPSHOT;quarter=false;}
+  }
   if(!available(key)){
     if(!ticker&&['segments','modeling',...archiveViews].includes(key)&&isBuiltIn()){company=data.companies[0];year=defaultPeriod(company);}
     else key='financials';
@@ -406,7 +410,7 @@ function navigate() {
   if(view!=='financials')quarter=false;
   firstYear=0;lastYear=9999;filter='';
   render();
-  if(view==='home'&&homeAnchors.includes('#'+key)) document.getElementById(key).scrollIntoView();
+  if(view==='home'&&homeAnchors.includes('#'+key)) (document.getElementById(key)||root).scrollIntoView();
   else window.scrollTo(0,0);
 }
 function filterRows() {
@@ -433,6 +437,14 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
 
+  // Launch immediately on ordinary taps. Leave new tabs and modified clicks native.
+  if(view==='home'&&el.hasAttribute('data-launch')&&e.button===0&&
+      !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&location.protocol!=='file:'){
+    e.preventDefault();
+    history.pushState(null,'',el.hash);
+    navigate();
+    return;
+  }
   if(view==='home'&&el.tagName==='A'&&homeAnchors.includes(el.getAttribute('href'))&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
     e.preventDefault();
     if(el.hash!==location.hash)history.pushState(null,'',el.hash);
@@ -479,7 +491,10 @@ document.addEventListener('click',e=>{
     watch=watch.includes(d.watch)?watch.filter(t=>t!==d.watch):[...watch,d.watch];
     save('watch',watch.filter(Boolean).join(','));
     if(view!=='watchlist'){el.outerHTML=bookmark(data.companies.find(c=>c.ticker===d.watch)); return;}
-  } else if(d.tab) {statement=d.tab;filter='';quarter=false;}
+  } else if(d.tab) {
+    statement=d.tab;filter='';quarter=false;
+    if(location.hash.startsWith(route('financials')+'/'))history.replaceState(null,'',route('financials'));
+  }
   else if(d.period){year=d.period==='interim'?SNAPSHOT:(latest(company)?.year??years().at(-1));firstYear=0;lastYear=9999;quarter=false;filter='';}
   else if(d.flow)quarter=d.flow==='quarter';
   else if(d.unit)unit=d.unit;

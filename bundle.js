@@ -337,8 +337,8 @@ const resources = [
   ['VanEck Vietnam ETF', 'Fund holdings', 'https://www.vaneck.com/us/en/investments/vietnam-etf-vnm/holdings/']
 ];
 
-// FinSight editorial page. All examples are hypothetical and independent of issuer data.
-const homeAnchors=['#home','#signal','#process','#letter','#access','#briefing'];
+// FinSight editorial page. The statement preview uses filings. Portfolio projections are illustrative.
+const homeAnchors=['#home','#statements','#signal','#process','#letter','#access','#briefing'];
 const bounded=x=>Math.min(1,Math.max(0,x));
 const dollars=value=>'$'+Math.round(value).toLocaleString('en-US');
 const sequence=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
@@ -511,6 +511,119 @@ function simulator(){
     </div>
   </section>`;
 }
+// Statement showcase. The same identifiers are used in the terminal deep links.
+const reports=[
+  {slug:'income',title:'Income Statement',label:'Income',metric:'netProfit',keys:['revenue','cost','grossProfit','operatingProfit','pretax','netProfit']},
+  {slug:'balance',title:'Balance Sheet',label:'Balance',metric:'assets',keys:['cash','inventory','currentAssets','liabilities','equity','assets']},
+  {slug:'cash-flow',title:'Cash Flow Statement',label:'Cash flow',metric:'operatingCashFlow',keys:['operatingCashFlow','investing','financing','cashChange','capex','dividends']}
+];
+
+// The pauses give each of the three faces time to settle before the next turn.
+function reportPose(progress){
+  const ease=x=>{const u=bounded(x);return u*u*(3-2*u);};
+  const p=bounded(progress);
+  const turn=ease((p-.14)/.26)+ease((p-.60)/.26);
+  const tilt=Math.sin(turn*Math.PI);
+  const yaw=15*(1-2*p)-120*turn;
+  return {index:Math.max(0,Math.round(-yaw/120)),yaw,pitch:5+tilt*9,
+    roll:-2+tilt*6,scale:1-.12*Math.abs(tilt)};
+}
+
+function reportFace(report,i,lines){
+  const {title,metric,keys,slug}=report;
+  const balance=slug==='balance';
+  const {value,prior}=lines[metric];
+  const max=Math.max(...keys.flatMap(k=>[Math.abs(lines[k].value),Math.abs(lines[k].prior)]));
+  const change=growth(value,prior);
+  return `<div class="folio" style="--bearing:${i*120}deg" aria-hidden="${i!==0}">
+    <div class="folio-top"><span><img src="./favicon.svg?v=6" alt=""> FinSight</span><span>HOSE &nbsp;/&nbsp; VNM</span><span>0${i+1} — 03</span></div>
+    <div class="folio-title">${title}</div>
+    <div class="folio-stat"><span>${titles[metric]}</span><b>${num(value)}</b><span>${change>0?'↑ ':'↓ '}${pct(Math.abs(change))}</span></div>
+    <div class="folio-row folio-head"><span>VND billion</span><span></span><span>${balance?'31 Dec 25':'9M 2025'}</span><span>${balance?'30 Sep 26':'9M 2026'}</span></div>
+    ${join(keys,key=>{
+      const line=lines[key];
+      const label=key==='capex'?'Asset purchases':key==='cashChange'?'Net flow before FX':titles[key];
+      return `<div class="folio-row ${key===metric?'highlight':''}"><span>${label}</span>
+        <span class="folio-bars" aria-hidden="true"><i style="width:${100*Math.abs(line.prior)/max}%"></i><i style="width:${100*Math.abs(line.value)/max}%" class="${line.value<0?'outflow':''}"></i></span>
+        <span>${num(line.prior)}</span><span>${num(line.value)}</span></div>`;
+    })}
+    <div class="folio-foot"><span>Vinamilk · Consolidated VAS</span><span>SEP 2026</span></div>
+  </div>`;
+}
+function statementReel(){
+  const issuer=packagedData.companies.find(c=>c.ticker==='VNM');
+  if(!isBuiltIn()||!issuer?.interim)return '';
+  return `<section id="statements" class="showcase" aria-label="Vinamilk statement preview">
+    <div class="reel-pin frame">
+      <div class="reel-heading">
+        <div class="kicker">Inside the terminal</div>
+        <h2>One company.<br><em>Three statements.</em></h2>
+        <p>Follow Vinamilk’s earnings, assets and cash flows through its September 2026 filing.</p>
+      </div>
+      <div class="reel-scene">
+        <div class="orbit" aria-hidden="true">
+          <svg viewBox="0 0 600 600" fill="none">
+            <circle cx="300" cy="300" r="280" stroke="#72dcbd" stroke-opacity=".27"/>
+            <circle cx="300" cy="300" r="255" stroke="#afd2c8" stroke-dasharray="1 6" stroke-opacity=".28"/>
+            ${sequence(120,i=>`<path d="M300 -290v${i%10?5:13}" transform="translate(0 300) rotate(${i*3} 300 0)" stroke="#8ad6c0" opacity="${i%10 ? .3 : .8}"/>`)}
+            <path d="M20 300A280 280 0 0 1 300 20" stroke="#56ebbc" stroke-width="1.6"/>
+            <circle cx="300" cy="20" r="4" fill="#f9d86c"/><circle cx="20" cy="300" r="3" fill="#72ffcc"/>
+          </svg>
+        </div>
+        <div class="reel-camera"><div class="reel-axis"><div class="reel-wheel">
+          ${join(reports,(report,i)=>reportFace(report,i,issuer.interim.lines))}
+        </div></div></div>
+      </div>
+      <div class="reel-controls">
+        <div class="reel-tabs" role="group" aria-label="Choose a statement">
+          ${join(reports,(r,i)=>`<button data-face="${i}" aria-label="${r.title}" aria-pressed="${i===0}"><span>0${i+1}</span> ${r.label}</button>`)}
+        </div>
+        <a class="reel-open" data-launch href="#financials/VNM/income">View in terminal ${forward}</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function reelController(section,on,glide){
+  if(!section)return null;
+  const pin=section.querySelector('.reel-pin'), link=section.querySelector('.reel-open');
+  const buttons=[...section.querySelectorAll('[data-face]')],faces=[...section.querySelectorAll('.folio')];
+  let start=0,travel=0,active=-1,previous;
+  function show(progress){
+    if(previous===progress)return;
+    previous=progress;
+    const {index,yaw,pitch,roll,scale}=reportPose(progress);
+    for(const [name,value] of Object.entries({yaw,pitch,roll})){
+      section.style.setProperty('--'+name,value+'deg');
+    }
+    section.style.setProperty('--zoom',scale);
+    if(index===active)return;
+    active=index;
+    buttons.forEach((button,i)=>{
+      button.setAttribute('aria-pressed',String(i===index));
+      faces[i].setAttribute('aria-hidden',String(i!==index));
+    });
+    link.href='#financials/VNM/'+reports[index].slug;
+  }
+  buttons.forEach((button,i)=>on(button,'click',()=>{
+    if(travel)glide(start+travel*[.06,.50,.94][i]);
+    else show(i/2);
+  }));
+  return {
+    measure(reduced){
+      section.classList.toggle('rotating',!reduced&&innerHeight>=580);
+      start=section.getBoundingClientRect().top+scrollY;
+      travel=section.classList.contains('rotating')?Math.max(0,section.offsetHeight-pin.offsetHeight):0;
+      // Align the control group as a whole when a browser centers a focused link.
+      // Centering the bottom link alone can scroll the pinned scene to the next face.
+      link.style.scrollMarginTop=travel?Math.max(0,2*link.offsetTop+link.offsetHeight-pin.offsetHeight)+'px':'';
+      if(!travel)show(Math.max(0,active)/2);
+    },
+    paint(y){if(travel)show(bounded((y-start)/travel));}
+  };
+}
+
+
 function landing(){
   return `<div class="home" id="home">
     <div class="progress" aria-hidden="true"></div>
@@ -525,7 +638,7 @@ function landing(){
           <h1>See the <em>signal</em><br>beneath the noise.</h1>
           <p>Bring your assets, costs and long-term scenarios into one clear view of your wealth.</p>
           <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
-          <a href="#financials">Open terminal ${forward}</a></div>
+          <a class="terminal-button" data-launch href="#financials">Open terminal ${forward}</a></div>
         </div>
         <div class="visual">
           <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>USD / Simulation</span></div>
@@ -536,12 +649,12 @@ function landing(){
         </div>
       </div>
       <div class="stage-foot">
-        <a href="#signal">${lineIcon('M12 3v18m-7-7 7 7 7-7',16)} Scroll to explore</a>
+        <a href="${isBuiltIn()?'#statements':'#signal'}">${lineIcon('M12 3v18m-7-7 7 7 7-7',16)} Scroll to explore</a>
         <div class="phases">${join(['Noise','Signal','Clarity'],(label,i)=>`<button data-phase="${i}"><span>0${i+1}</span>${label}</button>`)}</div>
       </div>
     </div></section>
-    ${deck()}${chapters()}${letter()}${simulator()}
-    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a href="#financials">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
+    ${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
+    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#financials">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
   </div>`;
 }
 
@@ -560,6 +673,7 @@ function startMotion(home){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const compact=matchMedia('(max-width:767px), (max-height:560px)');
   const stage=get('.stage'), process=get('.process'), track=get('.track'), visual=get('.visual');
+  const reel=reelController(get('#statements'),on,glide);
   const range=get('#horizon-year'), tip=get('.milestone'), locator=get('.locator');
   const phases=all('[data-phase]'), steps=all('[data-step]'), chapterCards=all('.chapter');
   const nav=get('.menu-button'), menu=get('#anchor-menu');
@@ -590,6 +704,7 @@ function startMotion(home){
   function paint(){
     frame=0;
     const y=scrollY;
+    reel?.paint(y);
     if(previousY!==y&&!range.matches(':focus-visible'))manual=null;
     previousY=y;
     const progress=bounded(y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
@@ -617,6 +732,7 @@ function startMotion(home){
   function measure(){
     pinned=!reduce.matches&&!compact.matches;
     home.classList.toggle('moving',pinned);
+    reel?.measure(reduce.matches);
     topY=stage.getBoundingClientRect().top+scrollY;
     processY=process.getBoundingClientRect().top+scrollY;
     stageLength=Math.max(1,stage.offsetHeight-stage.firstElementChild.offsetHeight);
@@ -1109,11 +1225,15 @@ function render() {
   }
 }
 function navigate() {
-  let [key,ticker]=location.hash.slice(1).split('/');
+  let [key,ticker,reportSlug]=location.hash.slice(1).split('/');
   const next=data.companies.find(c=>c.ticker===ticker);
   if(next&&next!==company) {company=next;quarter=false;}
   if(!row()&&(Object.hasOwn(companyViews,key)||key==='custom'||key==='segments'||(key==='charts'&&!comparison)))year=defaultPeriod(company);
   if(key==='dcf'&&available(key))year=SNAPSHOT;
+  if(key==='financials'&&next?.interim){
+    const report=reports.find(r=>r.slug===reportSlug);
+    if(report){statement=report.title;year=SNAPSHOT;quarter=false;}
+  }
   if(!available(key)){
     if(!ticker&&['segments','modeling',...archiveViews].includes(key)&&isBuiltIn()){company=data.companies[0];year=defaultPeriod(company);}
     else key='financials';
@@ -1124,7 +1244,7 @@ function navigate() {
   if(view!=='financials')quarter=false;
   firstYear=0;lastYear=9999;filter='';
   render();
-  if(view==='home'&&homeAnchors.includes('#'+key)) document.getElementById(key).scrollIntoView();
+  if(view==='home'&&homeAnchors.includes('#'+key)) (document.getElementById(key)||root).scrollIntoView();
   else window.scrollTo(0,0);
 }
 function filterRows() {
@@ -1151,6 +1271,14 @@ document.addEventListener('click',e=>{
   document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
 
+  // Launch immediately on ordinary taps. Leave new tabs and modified clicks native.
+  if(view==='home'&&el.hasAttribute('data-launch')&&e.button===0&&
+      !e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&location.protocol!=='file:'){
+    e.preventDefault();
+    history.pushState(null,'',el.hash);
+    navigate();
+    return;
+  }
   if(view==='home'&&el.tagName==='A'&&homeAnchors.includes(el.getAttribute('href'))&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey) {
     e.preventDefault();
     if(el.hash!==location.hash)history.pushState(null,'',el.hash);
@@ -1197,7 +1325,10 @@ document.addEventListener('click',e=>{
     watch=watch.includes(d.watch)?watch.filter(t=>t!==d.watch):[...watch,d.watch];
     save('watch',watch.filter(Boolean).join(','));
     if(view!=='watchlist'){el.outerHTML=bookmark(data.companies.find(c=>c.ticker===d.watch)); return;}
-  } else if(d.tab) {statement=d.tab;filter='';quarter=false;}
+  } else if(d.tab) {
+    statement=d.tab;filter='';quarter=false;
+    if(location.hash.startsWith(route('financials')+'/'))history.replaceState(null,'',route('financials'));
+  }
   else if(d.period){year=d.period==='interim'?SNAPSHOT:(latest(company)?.year??years().at(-1));firstYear=0;lastYear=9999;quarter=false;filter='';}
   else if(d.flow)quarter=d.flow==='quarter';
   else if(d.unit)unit=d.unit;

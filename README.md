@@ -39,13 +39,15 @@ The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM
 
 ## Opening page
 
+[Explore Vinamilk’s three statements](https://definitelynotcrizoh-svg.github.io/fin-sight/#statements) by scrolling or selecting a statement button. The 3D preview draws selected figures from the terminal’s bundled September 2026 filing. It is hidden when a custom dataset is active. Select **View in terminal** to open the corresponding statement with page-level source links. The bars compare absolute amounts within each statement. Gold bars indicate current-period outflows.
+
 The homepage uses an SVG wealth horizon, a portfolio breakdown, a cost comparison, scenario curves and a compounding simulator. The methodology slides horizontally on desktop and stacks on small screens. The operating system’s reduced-motion setting disables pinning and scroll animation.
 
 All portfolio amounts, rates and the example clarity score are illustrative. The horizon starts with $100,000 at 9% annual growth. The simulator compares 6% gross growth less 0.40 or 1.25 percentage points in annual costs. Neither uses personal holdings or live market data.
 
 The [access form](https://definitelynotcrizoh-svg.github.io/fin-sight/#briefing) prepares an editable Instagram message in the browser. Visitors must copy it and send it to @finsight_ai_fsa themselves. The site stores no signups and sends no automatic messages.
 
- Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
+Use [the direct financials link](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) to skip the introduction.
 
 ## Run locally
 
