@@ -194,7 +194,7 @@ function grid(rows,keys) {
   ${join(keys,k=>{
     const values=rows.map(r=>r[k]);
     const scale=Math.max(...values.map(v=>Math.abs(v||0)),1e-9);
-    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} <span>›</span></button></td>
+    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button></td>
     ${join(rows,r=>`<td>${Number.isFinite(r[k])?`<button class="plain" data-audit="${k}" data-y="${r.year}" title="View source or calculation">${fmt(k,r[k])}</button>`:'—'}</td>`)}
     <td><div class="spark">${join([...rows].sort((a,b)=>a.year-b.year),r=>`<i title="${r.year} · ${fmt(k,r[k])}" style="height:${r[k]==null?0:Math.max(2,Math.abs(r[k])/scale*100)}%;background:${r[k]<0?'#fc8981':'#72ceab'}"></i>`)}</div></td></tr>`;
   })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
@@ -249,7 +249,7 @@ function comparePanel() {
   <button class="green">Apply</button><button type="button" data-clear>Reset</button></form>`:''}
   ${interim()?`<p class="hint">January–September 2026 · Growth vs. 9M 2025 · Assets and equity at 30 September · Returns are unannualized.${isBuiltIn()?' LPB and TCX report at issuer level. FPT changed its consolidation scope.':''}</p>`:''}
   <p>${industry?'Only companies in this sector are shown.':saved?'Use the bookmark beside a company name to manage your list.':'Compare companies across sectors with care. Select a column to sort.'}</p>
-  <div class="scroll"><table><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
+  <div class="scroll"><table class="peers"><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
   ${join(data.companies.filter(c=>(!industry||company.sector===c.sector)&&(!saved||watch.includes(c.ticker))&&(!screen||sector==='All sectors'||sector===c.sector))
     .map(c=>({c,r:reportFor(c)})).filter(({r})=>r&&(!screen||threshold===''||(r[testKey]!=null&&r[testKey]>=Number(threshold)/(percentKey(testKey)?100:1))))
     .sort((a,b)=>a.r[sortKey]==null?1:b.r[sortKey]==null?-1:(ascending?1:-1)*(a.r[sortKey]-b.r[sortKey])),
@@ -571,24 +571,27 @@ function interimGrid(keys,q3=false) {
   const rows=interimRows(company,q3);
   const fields=keys.filter(k=>rows.some(r=>Number.isFinite(r[k])));
   if(!fields.length)return '<p>No figures are available in this statement.</p>';
+  // On money-only statements, compare both periods on one magnitude scale.
+  const money=fields.every(k=>!multiple(k)&&!percentKey(k));
+  const max=money?Math.max(...fields.flatMap(k=>rows.map(r=>Math.abs(r[k]||0)))):0;
   const dates=periods(fields[0],q3);
   const mixed=fields.some(k=>periods(k,q3)[0]!==dates[0]);
   const [now,then]=mixed?['Current','Comparative']:dates;
-  return `<div class="scroll"><table class="sheet interim"><thead><tr><th>${unitLabel()}</th>
+  return `<div class="scroll"><table class="sheet interim">${max?'<colgroup><col class="metric-col"><col span="2"><col class="change-col"><col class="source-col"></colgroup>':''}<thead><tr><th>${unitLabel()}</th>
     <th>${now}</th><th>${then}</th><th>Change</th><th>Source</th></tr></thead><tbody>
     ${join(fields,k=>{
       const line=company.interim.lines[k];
       const [current,prior]=rows.map(r=>r[k]);
       const diff=Number.isFinite(prior)&&Number.isFinite(current)?current-prior:null;
       const change=diff===null?'—':(diff>0?'+':'')+(percentKey(k)?num(diff*100,2)+' pp':fmt(k,diff));
-      const label=q3?titles[k]:`<button class="plain" data-chart="${k}">${titles[k]} <span>›</span></button>`;
+      const label=q3?titles[k]:`<button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button>`;
       const note=line?.derived?'Assets less equity':formulas[k];
       return `<tr data-metric="${k}" class="${line?'':'calculated'}"><td>${label}
         ${mixed?`<small>${periods(k).join(' / ')}</small>`:''}${note?`<small>${note}</small>`:''}</td>
-        ${join(rows,r=>`<td>${line?`<a class="amount" href="${escapeHTML(pageURL(company,k))}" target="_blank" rel="noopener noreferrer">${fmt(k,r[k])}</a>`:fmt(k,r[k])}</td>`)}
-        <td>${change}</td><td>${line?external(pageURL(company,k),'p. '+line.page):'<a class="external" href="#methodology">Formula</a>'}</td></tr>`;
+        ${join(rows,r=>`<td>${max&&Number.isFinite(r[k])?`<i aria-hidden="true" class="amount-line" style="--size:${Math.abs(r[k])/max*100}%"></i>`:''}${line?`<a class="amount" href="${escapeHTML(pageURL(company,k))}" target="_blank" rel="noopener noreferrer">${fmt(k,r[k])}</a>`:fmt(k,r[k])}</td>`)}
+        <td class="${diff>0?'rise':diff<0?'fall':''}">${change}</td><td>${line?external(pageURL(company,k),'p. '+line.page):'<a class="external" href="#methodology">Formula</a>'}</td></tr>`;
     })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
-    <p class="hint">Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable. ${q3?'':'Select a metric to chart it. '}PDF links open the source pages.</p>`;
+    <p class="hint">${max?"Bars show absolute amounts on a shared scale. ":""}Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable. ${q3?'':'Select a metric to chart it. '}PDF links open the source pages.</p>`;
 }
 function interimPanel() {
   const report=company.interim;

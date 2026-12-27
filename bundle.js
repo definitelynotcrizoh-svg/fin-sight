@@ -355,50 +355,80 @@ function savingsProjection(capital,years){
   return {retained,baseline,savings:retained-baseline};
 }
 const horizonY=t=>400-308*(1.09**(t*10)-1)/(1.09**10-1);
-function horizonArt(){
-  // Generate ribbon contours once. Only the containing layers move during the scroll.
+// The market illustration uses three families of contour lines. One path per
+// row keeps the thousands of tiny lights inexpensive to scroll and animate.
+function terrain(){
   const {sin,cos,exp}=Math;
-  const wave=(t,u,band)=>{
-    const bell=(m,w)=>exp(-(((t-m)/w)**2));
-    const slope=335-90*t;
-    if(band===1)return slope+68*sin(t*10+1.4+u*1.55)+32*cos(t*18-2+u*2.4)-66*bell(.86,.135)+u*38;
-    if(band===2)return slope+55*sin(t*14+3+u*.9)+54*cos(t*11-u*.9)+u*23;
-    return slope-94*bell(.285+u*.065,.10)+77*bell(.47+u*.05,.119)
-      -146*bell(.72+u*.048,.098)+55*bell(.915+u*.06,.09)+u*(42+24*sin(t*16))+12*sin(t*20+u*2);
+  const ridge=(x,z,layer)=>{
+    const hill=(center,width)=>exp(-(((x-center)/width)**2));
+    if(layer===0)return 274+z*104-129*hill(285-z*85,99+z*22)-137*hill(642+100*z,121)+16*sin(x/37+z*8);
+    if(layer===1)return 316+86*z-120*hill(168+115*z,95)-219*hill(514+114*z,119-30*z)
+      +40*sin(x/55-3*z+.75)+20*z*cos(x/39+z*2);
+    return 338+66*z-55*hill(278+98*z,112)-95*hill(760-z*56,100)+23*cos(x/75-z*4);
   };
-  const contours=(band,n,color)=>sequence(n,i=>{
-    const u=i/(n-1)*2-1;
-    return `<path fill="none" stroke="${color}" opacity="${.12+.42*(1-Math.abs(u))}" stroke-width="${i%6===0?1.15:.62}" d="${plotPath(800,185,t=>wave(t,u,band))}"/>`;
+  const trace=(z,layer)=>plotPath(840,168,t=>ridge(t*840,z,layer));
+  const rows=(layer,n)=>sequence(n,i=>{
+    const z=i/(n-1);
+    const dots=i%5!==0;
+    return `<path d="${trace(z,layer)}" stroke="${layer===0?'#55a6ac':'url(#silk)'}"
+      stroke-width="${dots?1.55:.85}" opacity="${(.10+.56*(1-z)**2).toFixed(2)}"
+      ${dots?'stroke-dasharray=".2 4.4" stroke-linecap="round"':''}/>`;
   });
-  let seed=87;
-  const rand=()=>((seed=seed*16807%2147483647)/2147483647);
-  const dots=sequence(420,i=>{
-    const t=rand(), y=wave(t,rand()*2-1,i%3)+(rand()-.5)*145;
-    return `<circle cx="${(800*t).toFixed(1)}" cy="${y.toFixed(1)}" r="${i%13===0?1.8:.8}" fill="${i%7?'#62efc4':'#f4cb67'}" opacity="${(.14+rand()*.68).toFixed(2)}"/>`;
+  let seed=102;
+  const random=()=>((seed=seed*16807%2147483647)/2147483647);
+  const dust=sequence(610,i=>{
+    const x=random()*810,y=ridge(x,random(),1)+(random()-.64)*229;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%15===0?1.85:.85}" fill="${i%8?'#aaffed':'#ffda7c'}" opacity="${(.14+random()*.72).toFixed(2)}"/>`;
   });
+  const crest=trace(0,1);
+  return `<g class="noise">
+    <g mask="url(#edges)">
+      <g class="trail-back" fill="none">${rows(0,34)}
+        <path d="${trace(.32,0)}" stroke="#e9c479" opacity=".72" stroke-width="1.15"/>
+      </g>
+      <g fill="none">
+        <path d="${crest}V458H0Z" fill="url(#slope)"/>
+        ${rows(1,79)}
+        <path d="${crest}" stroke="#19ffb9" stroke-width="12" opacity=".19" filter="url(#mist)"/>
+        <path d="${crest}" stroke="url(#silk)" stroke-width="2.2"/>
+        <path d="${trace(.11,1)}" stroke="#cefff4" stroke-width=".9" opacity=".68"/>
+      </g>
+      <g class="trail-front" fill="none">${rows(2,35)}
+        <path d="${trace(.1,2)}" stroke="#ccefff" stroke-width=".9" opacity=".42"/>
+      </g>
+      <g class="specks">${dust}</g>
+    </g>
+    ${join([['HPG',187,57],['VNM',370,79],['FPT',498,35]],([ticker,x,h],i)=>{
+      const y=ridge(x,0,1);
+      return `<g transform="translate(${point(x,y)})">
+        <path d="M0 -${h}V${421-y}" stroke="#9af6d9" stroke-opacity=".52" stroke-dasharray="2 4"/>
+        <rect x="-31" y="-${h+26}" width="62" height="28" rx="6" fill="#0c2323" fill-opacity=".86" stroke="#96e7d5" stroke-opacity=".38"/>
+        <text y="-${h+7}" text-anchor="middle" font-size="16" letter-spacing="1.6" fill="#e1fff8">${ticker}</text>
+        <circle r="38" fill="url(#halo)"/><circle class="beacon" style="animation-delay:-${i}s" r="12" stroke="#81ffdb" fill="none" opacity=".68"/>
+        <circle r="5.2" fill="#f6fffd"/>
+      </g>`;
+    })}
+  </g>`;
+}
+function horizonArt(){
   const path=plotPath(700,100,horizonY);
-  const labels=[['FPT',140,132],['USD',290,220],['VNM',375,115],['VND',505,383],['HPG',216,399],['GOLD',655,177]];
   return `<svg class="horizon" viewBox="0 0 760 500" aria-hidden="true">
     <defs>
+      <filter id="mist" x="-10%" y="-25%" width="120%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
+      <linearGradient id="silk">
+        <stop stop-color="#188897"/><stop offset=".22" stop-color="#b4fff1"/><stop offset=".41" stop-color="#18cea8"/>
+        <stop offset=".58" stop-color="#4dffbd"/><stop offset=".655" stop-color="#e7ffe8"/><stop offset=".79" stop-color="#0ad7a5"/><stop offset="1" stop-color="#63c9eb"/>
+      </linearGradient>
+      <linearGradient id="slope" x2="0" y2="1"><stop stop-color="#03d895" stop-opacity=".42"/><stop offset=".67" stop-color="#082b26" stop-opacity=".88"/><stop offset="1" stop-color="#08141b" stop-opacity="0"/></linearGradient>
       <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".19" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-      <mask id="edges"><rect width="800" height="500" fill="url(#fade)"/></mask>
+      <mask id="edges"><rect width="800" height="431" fill="url(#fade)"/></mask>
       <linearGradient id="field" x2="0" y2="1"><stop stop-color="#10b981" stop-opacity=".35"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
       <radialGradient id="halo"><stop stop-color="#9cffe1"/><stop offset=".16" stop-color="#1efbb1" stop-opacity=".6"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
       <pattern id="mesh" width="70" height="60" patternUnits="userSpaceOnUse"><path d="M0 60V0H70" stroke="#678d86" stroke-opacity=".22" fill="none"/><path d="M0 3V0H3" stroke="#A3CBC3" stroke-opacity=".45" fill="none"/></pattern>
     </defs>
     <g mask="url(#edges)"><rect y="60" width="800" height="362" fill="url(#mesh)"/>
-    <g class="noise">
-      <g class="trail-back">${contours(2,19,'#237967')}${contours(1,24,'#47b79f')}</g>
-      <g class="trail-front">${contours(0,44,'#29f4b6')}
-      <path d="${plotPath(800,185,t=>wave(t,0,0))}" fill="none" stroke="#abffe9" stroke-width="2"/>
-      <path d="${plotPath(800,185,t=>wave(t,.2,1)+13*sin(t*33))}" fill="none" stroke="#d4af37" opacity=".74" stroke-width="1.2"/>
-      ${sequence(3,i=>{
-        const t=[.285,.468,.72][i],x=t*800,y=wave(t,0,0);
-        return `<g transform="translate(${point(x,y)})"><circle r="32" fill="url(#halo)"/><circle r="5" fill="#e5fff6"/><circle r="10" fill="none" stroke="#54ffce" opacity=".55"/></g>`;
-      })}</g>
-      <g class="specks">${dots}</g>
-      ${join(labels,([name,x,y])=>`<text x="${x}" y="${y}" fill="#9dd0c1" font-size="14" opacity=".69">${name}</text>`)}
-    </g></g>
+    </g>
+    ${terrain()}
     <g class="resolved" transform="translate(28 0)">
       <path d="${path}V435H0Z" fill="url(#field)"/>
       <path d="${path}" stroke="#10b981" stroke-width="12" opacity=".13" fill="none"/>
@@ -417,6 +447,38 @@ function scenarioY(i,t){
   const loss=i===2 ? .3*bounded((t-.44)*16.667):0;
   return 82-76*(price*(1-loss)-.8)/1.85;
 }
+// The ring, bar and legend share the same illustrative holdings.
+const positions=[
+  ['Equities','VND',130000,'#40e7b4'],['Bonds','USD',70000,'#72a3dc'],
+  ['Cash','EUR',30000,'#c4d9d7'],['Gold','USD',20000,'#e8c568']
+];
+function allocationBreakdown(){
+  const total=positions.reduce((sum,p)=>sum+p[2],0);
+  const segments=positions.map(([name,ccy,value,tone])=>({name,ccy,value,tone,share:100*value/total}));
+  return {total,segments};
+}
+function portfolioRing(){
+  const {total,segments}=allocationBreakdown();
+  let offset=0;
+  return `<div class="holdings">
+    <svg aria-hidden="true" viewBox="-140 -140 280 280">
+      <circle r="117" stroke="#63958d" stroke-opacity=".32" fill="none"/>
+      ${sequence(100,i=>`<path d="M0 -127v${i%5?4:8}" transform="rotate(${3.6*i})" stroke="#bfe4e3" opacity="${i%5?.24:.65}"/>`)}
+      ${join(segments,({tone,share})=>{
+        const start=offset;
+        offset+=share;
+        return `<g class="arc" transform="rotate(${-90+3.6*start})" fill="none" stroke="${tone}" stroke-dasharray="${share-.65} 100">
+          <circle pathLength="100" r="93" stroke-width="32" opacity=".23"/>
+          <circle pathLength="100" r="97" stroke-width="24"/>
+          <circle pathLength="100" r="81" stroke-width="2"/>
+        </g>`;
+      })}
+    </svg>
+    <div><small class="micro">Total assets</small><b>${dollars(total)}</b><small class="micro">USD equivalent</small></div>
+    </div>
+    <div class="alloc-bar">${join(segments,({share,tone})=>`<i style="flex:${share};--tone:${tone}"></i>`)}</div>
+    ${join(segments,({name,ccy,value,tone,share},i)=>`<button class="asset" data-asset="${i}" aria-pressed="false" style="--tone:${tone}"><span>${name}</span><span>${ccy}</span><span>${dollars(value)}</span><span>${share}%</span></button>`)}`;
+}
 function deck(){
   return `<section id="signal" class="ledger-block frame">
     <div class="kicker">The Signal</div>
@@ -424,9 +486,7 @@ function deck(){
     <div class="bento">
       <article class="allocation"><div class="micro">01 / Holdings</div>
         <h3>Unified Balance Sheet</h3><p>See assets in different currencies side by side, converted to one reporting currency.</p>
-        <div class="split-row"><b>$250,000</b><span class="micro">USD equivalent</span></div>
-        <div class="alloc-bar">${join([52,28,12,8],n=>`<i style="flex:${n}"></i>`)}</div>
-        ${join([['Equities','VND','130,000',52],['Bonds','USD','70,000',28],['Cash','EUR','30,000',12],['Gold','USD','20,000',8]],([name,ccy,value,n])=>`<div class="asset"><span>${name}</span><span>${ccy}</span><span>$${value}</span><span>${n}%</span></div>`)}
+        ${portfolioRing()}
       </article>
       <article class="drag"><div class="micro">02 / Costs</div><h3>Fee & Tax Drag X-Ray</h3>
         <p>Compare a decade of 6% annual growth with and without fees and taxes.</p>
@@ -465,6 +525,14 @@ function chapters(){
       <svg class="thread" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H1000" stroke="#10B981" stroke-width="2"/></svg>
       ${join(items,([title,lead,copy,d,href,link],i)=>`<article class="chapter">
         <span class="micro">0${i+1} / ${title}</span>${lineIcon(d,38)}
+        <svg class="engraving" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="currentColor" stroke-width=".75">
+          ${sequence(31,n=>[
+            `<rect x="-70" y="${-100+3.7*n}" width="140" height="80" rx="10" transform="rotate(-32) skewX(20)"/>`,
+            `<ellipse rx="${28+n*2.2}" ry="94" transform="rotate(${n*4})"/>`,
+            `<rect x="-75" y="-75" width="150" height="150" rx="16" transform="rotate(${n*3}) scale(${1-n*.026})"/>`,
+            `<path d="M-100 60Q0 ${80-n*5} 100 -78" transform="rotate(${n*2-28})"/>`
+          ][i])}
+        </svg>
         <h3>${lead}</h3><p>${copy}</p><a href="${href}">${link} ${forward}</a></article>`)}
     </div>
     <div class="steps">${join(items,([title],i)=>`<button data-step="${i}">0${i+1} &nbsp; ${title}</button>`)}</div>
@@ -491,6 +559,12 @@ function simulator(){
         <label>Time horizon <output for="years"></output><input id="years" type="range" min="1" max="40" value="20" aria-label="Time horizon"></label>
       </div>
       <div><small>Projected net clarity savings</small><b id="saving" aria-live="polite"></b>
+        <svg class="projection-lines" viewBox="0 0 400 92" aria-hidden="true" preserveAspectRatio="none">
+          <path d="M0 15H400M0 45H400M0 75H400" stroke="#ffffff18"/>
+          <path class="band" fill="#27df9f22"/>
+          <path class="lower" stroke="#44e6b4" stroke-width="2.2" fill="none"/>
+          <path class="higher" stroke="#edc974" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+        </svg>
         <div class="split-row">Lower costs <span id="lower"></span></div>
         <div class="split-row">Baseline <span id="higher"></span></div>
       </div>
@@ -597,6 +671,7 @@ function reelController(section,on,glide){
       section.style.setProperty('--'+name,value+'deg');
     }
     section.style.setProperty('--zoom',scale);
+    section.style.setProperty('--shine',(progress-.5)*90+'%');
     if(index===active)return;
     active=index;
     buttons.forEach((button,i)=>{
@@ -636,12 +711,12 @@ function landing(){
       <div class="scene">
         <div class="lead"><div class="kicker">Financial intelligence</div>
           <h1>See the <em>signal</em><br>beneath the noise.</h1>
-          <p>Bring your assets, costs and long-term scenarios into one clear view of your wealth.</p>
+          <p>Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.</p>
           <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
-          <a class="terminal-button" data-launch href="#financials">Open terminal ${forward}</a></div>
+          <a class="terminal-button" data-launch href="#financials">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
         </div>
         <div class="visual">
-          <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>USD / Simulation</span></div>
+          <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>Simulation · USD</span></div>
           ${horizonArt()}
           <div class="milestone" aria-hidden="true"><small></small><b></b></div>
           <div class="score"><small>${lineIcon('M3 12h4l3-9 4 18 3-9h4',18)} Clarity Score</small><b>98.4</b><small>Illustrative</small></div>
@@ -771,6 +846,28 @@ function startMotion(home){
     }
   },{threshold:.08});
   for(const el of [...all('.bento article'),get('.signature')])reveal.observe(el);
+  const assets=all('[data-asset]'),arcs=all('.arc'),holding=get('.holdings div');
+  const {total,segments}=allocationBreakdown();
+  let selected=-1;
+  function highlight(i){
+    arcs.forEach((arc,j)=>arc.classList.toggle('muted',i!==-1&&i!==j));
+    const segment=segments[i];
+    holding.firstElementChild.textContent=segment?.name??'Total assets';
+    holding.querySelector('b').textContent=dollars(segment?.value??total);
+    holding.lastElementChild.textContent=segment?segment.share+'% of total':'USD equivalent';
+  }
+  assets.forEach((button,i)=>{
+    on(button,'pointerenter',e=>{if(e.pointerType==='mouse')highlight(i);});
+    on(button,'pointerleave',()=>highlight(selected));
+    on(button,'click',()=>{
+      selected=selected===i?-1:i;
+      assets.forEach((b,j)=>b.setAttribute('aria-pressed',String(selected===j)));
+      highlight(selected);
+    });
+  });
+  function fillTrack(input){
+    input.style.setProperty('--fill',100*(input.valueAsNumber-input.min)/(input.max-input.min)+'%');
+  }
   const cost=get('#drag-rate');
   const toggle=get('.gross-toggle');
   let compare=false;
@@ -780,6 +877,7 @@ function startMotion(home){
     get('.cost-bar i').style.transform='scaleX('+(compare?1:net/gross)+')';
     get('#cost-label').textContent=compare?'before costs':'retained · '+dollars(gross-net)+' lost to costs';
     get('#cost-rate').textContent=pct(drag);
+    fillTrack(cost);
     cost.setAttribute('aria-valuetext',pct(drag));
   }
   function compareGross(active){
@@ -806,12 +904,19 @@ function startMotion(home){
   modes.forEach((b,i)=>on(b,'click',()=>mode(i)));mode(0);
   const capital=get('#capital'), years=get('#years');
   function simulate(){
+    fillTrack(capital);fillTrack(years);
     const c=capital.valueAsNumber,t=years.valueAsNumber;
     const {retained,baseline,savings}=savingsProjection(c,t);
     get('[for=capital]').textContent=dollars(c);
     get('[for=years]').textContent=t+(t===1?' year':' years');
     capital.setAttribute('aria-valuetext',dollars(c));years.setAttribute('aria-valuetext',get('[for=years]').textContent);
     get('#saving').textContent=dollars(savings);
+    const y=value=>85-77*(value-c)/(retained-c);
+    const lower=plotPath(400,t,u=>y(savingsProjection(c,t*u).retained));
+    const higher=plotPath(400,t,u=>y(savingsProjection(c,t*u).baseline));
+    get('.projection-lines .lower').setAttribute('d',lower);
+    get('.projection-lines .higher').setAttribute('d',higher);
+    get('.projection-lines .band').setAttribute('d',lower+'L'+higher.slice(1).split('L').reverse().join('L')+'Z');
     get('#lower').textContent=dollars(retained);get('#higher').textContent=dollars(baseline);
   }
   on(capital,'input',simulate);on(years,'input',simulate);simulate();
@@ -1028,7 +1133,7 @@ function grid(rows,keys) {
   ${join(keys,k=>{
     const values=rows.map(r=>r[k]);
     const scale=Math.max(...values.map(v=>Math.abs(v||0)),1e-9);
-    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} <span>›</span></button></td>
+    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button></td>
     ${join(rows,r=>`<td>${Number.isFinite(r[k])?`<button class="plain" data-audit="${k}" data-y="${r.year}" title="View source or calculation">${fmt(k,r[k])}</button>`:'—'}</td>`)}
     <td><div class="spark">${join([...rows].sort((a,b)=>a.year-b.year),r=>`<i title="${r.year} · ${fmt(k,r[k])}" style="height:${r[k]==null?0:Math.max(2,Math.abs(r[k])/scale*100)}%;background:${r[k]<0?'#fc8981':'#72ceab'}"></i>`)}</div></td></tr>`;
   })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
@@ -1083,7 +1188,7 @@ function comparePanel() {
   <button class="green">Apply</button><button type="button" data-clear>Reset</button></form>`:''}
   ${interim()?`<p class="hint">January–September 2026 · Growth vs. 9M 2025 · Assets and equity at 30 September · Returns are unannualized.${isBuiltIn()?' LPB and TCX report at issuer level. FPT changed its consolidation scope.':''}</p>`:''}
   <p>${industry?'Only companies in this sector are shown.':saved?'Use the bookmark beside a company name to manage your list.':'Compare companies across sectors with care. Select a column to sort.'}</p>
-  <div class="scroll"><table><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
+  <div class="scroll"><table class="peers"><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
   ${join(data.companies.filter(c=>(!industry||company.sector===c.sector)&&(!saved||watch.includes(c.ticker))&&(!screen||sector==='All sectors'||sector===c.sector))
     .map(c=>({c,r:reportFor(c)})).filter(({r})=>r&&(!screen||threshold===''||(r[testKey]!=null&&r[testKey]>=Number(threshold)/(percentKey(testKey)?100:1))))
     .sort((a,b)=>a.r[sortKey]==null?1:b.r[sortKey]==null?-1:(ascending?1:-1)*(a.r[sortKey]-b.r[sortKey])),
@@ -1405,24 +1510,27 @@ function interimGrid(keys,q3=false) {
   const rows=interimRows(company,q3);
   const fields=keys.filter(k=>rows.some(r=>Number.isFinite(r[k])));
   if(!fields.length)return '<p>No figures are available in this statement.</p>';
+  // On money-only statements, compare both periods on one magnitude scale.
+  const money=fields.every(k=>!multiple(k)&&!percentKey(k));
+  const max=money?Math.max(...fields.flatMap(k=>rows.map(r=>Math.abs(r[k]||0)))):0;
   const dates=periods(fields[0],q3);
   const mixed=fields.some(k=>periods(k,q3)[0]!==dates[0]);
   const [now,then]=mixed?['Current','Comparative']:dates;
-  return `<div class="scroll"><table class="sheet interim"><thead><tr><th>${unitLabel()}</th>
+  return `<div class="scroll"><table class="sheet interim">${max?'<colgroup><col class="metric-col"><col span="2"><col class="change-col"><col class="source-col"></colgroup>':''}<thead><tr><th>${unitLabel()}</th>
     <th>${now}</th><th>${then}</th><th>Change</th><th>Source</th></tr></thead><tbody>
     ${join(fields,k=>{
       const line=company.interim.lines[k];
       const [current,prior]=rows.map(r=>r[k]);
       const diff=Number.isFinite(prior)&&Number.isFinite(current)?current-prior:null;
       const change=diff===null?'—':(diff>0?'+':'')+(percentKey(k)?num(diff*100,2)+' pp':fmt(k,diff));
-      const label=q3?titles[k]:`<button class="plain" data-chart="${k}">${titles[k]} <span>›</span></button>`;
+      const label=q3?titles[k]:`<button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button>`;
       const note=line?.derived?'Assets less equity':formulas[k];
       return `<tr data-metric="${k}" class="${line?'':'calculated'}"><td>${label}
         ${mixed?`<small>${periods(k).join(' / ')}</small>`:''}${note?`<small>${note}</small>`:''}</td>
-        ${join(rows,r=>`<td>${line?`<a class="amount" href="${escapeHTML(pageURL(company,k))}" target="_blank" rel="noopener noreferrer">${fmt(k,r[k])}</a>`:fmt(k,r[k])}</td>`)}
-        <td>${change}</td><td>${line?external(pageURL(company,k),'p. '+line.page):'<a class="external" href="#methodology">Formula</a>'}</td></tr>`;
+        ${join(rows,r=>`<td>${max&&Number.isFinite(r[k])?`<i aria-hidden="true" class="amount-line" style="--size:${Math.abs(r[k])/max*100}%"></i>`:''}${line?`<a class="amount" href="${escapeHTML(pageURL(company,k))}" target="_blank" rel="noopener noreferrer">${fmt(k,r[k])}</a>`:fmt(k,r[k])}</td>`)}
+        <td class="${diff>0?'rise':diff<0?'fall':''}">${change}</td><td>${line?external(pageURL(company,k),'p. '+line.page):'<a class="external" href="#methodology">Formula</a>'}</td></tr>`;
     })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
-    <p class="hint">Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable. ${q3?'':'Select a metric to chart it. '}PDF links open the source pages.</p>`;
+    <p class="hint">${max?"Bars show absolute amounts on a shared scale. ":""}Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable. ${q3?'':'Select a metric to chart it. '}PDF links open the source pages.</p>`;
 }
 function interimPanel() {
   const report=company.interim;

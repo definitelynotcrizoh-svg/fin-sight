@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reports,reportPose,heroProgress,savingsProjection,scenarioY} from '../src/motion.js';
+import {reports,reportPose,heroProgress,savingsProjection,scenarioY,allocationBreakdown} from '../src/motion.js';
 
 test('the simulator compounds the two net returns separately',()=>{
   const one=savingsProjection(100000,1);
@@ -59,4 +59,12 @@ test('all preview rows come from the Vinamilk filing with usable comparisons',()
       assert.ok(lines[k].page>0);
     }
   }
+});
+
+test('the allocation legend and ring cover the same portfolio without fractional noise',()=>{
+  const {total,segments}=allocationBreakdown();
+  assert.equal(total,250000);
+  assert.deepEqual(segments.map(s=>s.share),[52,28,12,8]);
+  assert.equal(segments.reduce((sum,s)=>sum+s.share,0),100);
+  for(const s of segments)assert.equal(s.share*total/100,s.value);
 });
