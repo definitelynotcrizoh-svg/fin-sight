@@ -628,9 +628,21 @@ dialog h2{margin:12px 0}
 .stage .pin:before,.stage .pin:after{
  content:"";position:absolute;inset:0 calc(-1 * var(--edge));pointer-events:none;z-index:-1
 }
-.stage .pin:before{background:
- radial-gradient(ellipse 47% 66% at 76% 42%,#0a574840,transparent),
- linear-gradient(120deg,transparent 38%,#347b720c 56%,transparent 70%)}
+/* City lights sit below the text and the interactive horizon. */
+.stage .pin:before{
+ background:
+  linear-gradient(0deg,#061426db,transparent 18%),
+  radial-gradient(ellipse 39% 45% at 74% 42%,#052534c9,transparent),
+  linear-gradient(90deg,#081d36ad,#072035a6 34%,#08223b44 62%,#06203d66),
+  url("./skyline.svg") center / 100% 100% no-repeat #154664
+}
+.stage .lead p,.stage .visual-head span,.stage .stage-foot a,.stage .phases button{color:#e1eff6}
+.stage .lead h1,.stage .lead p,.stage .visual-head{text-shadow:0 2px 20px #04172877}
+.stage .lead .kicker{color:#86f6cc}
+.stage .horizon>text{fill:#effcff;paint-order:stroke;stroke:#0e253e;stroke-width:3px}
+.stage .phases button[aria-pressed=true]{color:white}
+.stage .phases button[aria-pressed=false]{color:#b4c8da}
+.stage .lead .links .terminal-button:is(:hover,:focus-visible){background:#092c39;color:#beffe9}
 .stage .pin:after{
  background:linear-gradient(90deg,#9edbcc09 1px,transparent 1px),linear-gradient(#9edbcc09 1px,transparent 1px);
  background-size:72px 72px;mask-image:radial-gradient(ellipse at 75% 38%,black,transparent 72%)
@@ -668,7 +680,11 @@ dialog h2{margin:12px 0}
  .lead p{max-width:490px}
  .visual{margin-top:54px}
  .visual-head{top:-7%;left:4%;right:4%}
- .stage .pin:before{background:radial-gradient(ellipse 85% 36% at 70% 71%,#0a574855,transparent)}
+ .stage .pin:before{
+  background:
+   linear-gradient(0deg,#05152bcc,transparent 17%,#03182de0 35%,#0923424d 65%,#091e3988),
+   url("./skyline.svg") 98% center / auto 100% no-repeat #154664
+ }
 }
 @media(forced-colors:active){.lead em,.reel-heading em{color:inherit}}
 
