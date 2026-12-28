@@ -150,3 +150,7 @@ Good next milestones are adding 2022 statements, extending annual coverage to mo
 ## License
 
 The application code is released under the [MIT License](LICENSE). Company reports, names and third-party source materials remain the property of their respective owners; the code license does not relicense those materials. The repository contains selected factual financial figures and source links, not copies of the reports.
+
+### Motion design
+
+The opening zoom, staggered type and progressive reading effects take inspiration from [Mohammad Khakshoor’s scroll-driven-motion](https://github.com/mohammadkhakshoor/scroll-driven-motion). FinSight implements them with its own Canvas, CSS and JavaScript. Pause the orbit with the control beside the globe. The system reduced-motion setting skips the animation and shows the projection directly.

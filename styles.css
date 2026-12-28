@@ -274,8 +274,6 @@ dialog h2{margin:12px 0}
 .visual-head span:first-child{color:#c0cec9;display:flex;align-items:center;gap:10px}
 .visual-head i{width:6px;height:6px;background:#1cdba0;box-shadow:0 0 12px #10b981;border-radius:50%}
 .horizon{display:block;width:100%;overflow:visible}
-.horizon .noise{opacity:var(--noise)}
-.horizon .ticker-pins{opacity:var(--pins)}
 .horizon .resolved{transform-box:fill-box;clip-path:inset(-25% var(--cut) -10% -8%);opacity:var(--readout)}
 .horizon .locator{opacity:var(--readout)}
 .visual #horizon-year{position:absolute;left:3.7%;top:12%;width:92%;height:76%;opacity:0;cursor:crosshair;touch-action:pan-y;margin:0}
@@ -299,7 +297,6 @@ dialog h2{margin:12px 0}
 .home:not(.moving) :is(.steps,.phases){display:none}
 .home:not(.moving) .scene{padding:80px 0}
 @media(prefers-reduced-motion:no-preference){
- .trail-back{animation:float-wave 12s ease-in-out infinite alternate-reverse}
  .lead,.visual{animation:ledger-arrive .8s ease-out both}
  .visual{animation-delay:.12s}
  .bento article:not(.seen){opacity:0;transform:translateY(34px)}
@@ -311,7 +308,6 @@ dialog h2{margin:12px 0}
  .signature{transition:clip-path 1.5s .12s}
 }
 @keyframes ledger-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes float-wave{from{transform:translate3d(-6px,-3px,0)}to{transform:translate3d(6px,3px,0)}}
 
 
 
@@ -639,7 +635,7 @@ dialog h2{margin:12px 0}
 .stage .lead p,.stage .visual-head span,.stage .stage-foot a,.stage .phases button{color:#e1eff6}
 .stage .lead h1,.stage .lead p,.stage .visual-head{text-shadow:0 2px 20px #04172877}
 .stage .lead .kicker{color:#86f6cc}
-.stage .horizon>text{fill:#effcff;paint-order:stroke;stroke:#0e253e;stroke-width:3px}
+.stage .chart-grid>text{fill:#effcff;paint-order:stroke;stroke:#0e253e;stroke-width:3px}
 .stage .phases button[aria-pressed=true]{color:white}
 .stage .phases button[aria-pressed=false]{color:#b4c8da}
 .stage .lead .links .terminal-button:is(:hover,:focus-visible){background:#092c39;color:#beffe9}
@@ -661,15 +657,12 @@ dialog h2{margin:12px 0}
 .visual:before{background:radial-gradient(ellipse at 52% 54%,#052831bc,transparent 55%)}
 .visual-head{top:-2%;left:5%;right:8%}
 .visual-head span:first-child{color:#cfeee4}
-.horizon .beacon{transform-box:fill-box;transform-origin:center}
 .stage-foot{border-top-color:#e4fff11f}
 .stage-foot a,.phases button{color:#a6b2bc}
 .stage-foot a svg{border-color:#b2e9d246;color:#64e6b6}
 @media(prefers-reduced-motion:no-preference){
- .beacon{animation:sonar 3.8s ease-out infinite}
  .stage-foot a:hover svg{transform:translateY(3px)}
 }
-@keyframes sonar{0%{transform:scale(.5);opacity:1}75%,100%{transform:scale(2);opacity:0}}
 @media(min-width:768px) and (max-width:960px){
  .lead .links .terminal-button{gap:7px}
  .lead .links .primary{padding-inline:12px}
@@ -833,3 +826,32 @@ td:nth-child(3) .amount-line:after{background:#7391ac}
  .score b{font-size:17px}
  .score small{font-size:9px}
 }
+
+.market-globe{position:absolute;inset:0;width:100%;height:100%;opacity:var(--noise);pointer-events:none}
+.horizon .chart-grid{opacity:var(--readout)}
+.home .orbit-toggle{position:absolute;bottom:0;right:6%;width:36px;height:36px;background:#092331c9;border-radius:50%;border:1px solid #a5edda66;pointer-events:auto;justify-content:center;z-index:2}
+.orbit-toggle:before{content:"";width:5px;height:12px;border-inline:3px solid currentColor}
+.orbit-toggle.paused:before{width:0;height:0;border:7px solid transparent;border-left:11px solid currentColor;border-right:none;margin-left:3px}
+@media(prefers-reduced-motion:reduce){.market-globe,.orbit-toggle{display:none}}
+.orbit-toggle{scroll-margin-top:50svh}
+
+/* Each scene has its own clipping boundary, keeping the zoom off the links. */
+.stage .pin{clip-path:inset(0 calc(-1 * var(--edge)))}
+.stage .pin:before{transform-origin:68% 67%;transform:scale(var(--city-zoom,1))}
+.market-globe{transform-origin:center;mask-image:radial-gradient(ellipse 51% 50% at center,#000 96%,transparent)}
+.home .lead h1 span,.home .lead h1 em{display:inline-block}
+.home .lead h1 em{margin-right:-.075em}
+@media(prefers-reduced-motion:no-preference){
+ .lead h1>*:not(br){animation:meet .95s cubic-bezier(.17,.76,.18,1) both}
+ .lead h1 span:first-child{--source:-.55em}
+ .lead h1 em{animation-delay:.07s;--source:.65em}
+ .lead h1 span:nth-last-child(2){animation-delay:.14s;--source:-.35em}
+ .lead h1 span:last-child{animation-delay:.21s;--source:.55em}
+ .reel-scene.seen .folio[aria-hidden=false] .folio-bars{animation:build-row .56s calc(var(--row)*.055s) cubic-bezier(.19,.84,.33,1) both;transform-origin:left}
+ .home:not(.moving) .chapter.seen{animation:ledger-arrive .65s ease-out both}
+}
+@keyframes meet{
+ from{opacity:0;transform:translate3d(var(--source),.26em,0) rotateX(26deg) scale(1.08)}
+ to{opacity:1;transform:none}
+}
+@keyframes build-row{from{transform:scaleX(0)}to{transform:scaleX(1)}}

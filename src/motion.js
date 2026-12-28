@@ -16,65 +16,165 @@ export function savingsProjection(capital,years){
   return {retained,baseline,savings:retained-baseline};
 }
 const horizonY=t=>400-308*(1.09**(t*10)-1)/(1.09**10-1);
-// Sparse, continuous strokes avoid the interference patterns produced by
-// densely packed dotted lines on small screens.
-function terrain(){
-  const ridge=(x,z,layer)=>{
-    const hill=(center,width)=>Math.exp(-(((x-center)/width)**2));
-    if(layer===0)return 294+z*64-126*hill(288-z*58,137)-140*hill(665-z*45,149);
-    return 332+z*37-150*hill(182+95*z,108)-235*hill(532+106*z,126);
+// Orthographic projection. Each ring is split at the equator so lights
+// on the far side of the glass pass behind the globe and the wordmark.
+function marketGlobe(canvas,on){
+  const ctx=canvas.getContext('2d');
+  const {PI,sin,cos}=Math, tau=2*PI;
+  let progress=1,raf=0,time=0,last=0,hoverX=0,hoverY=0,x=0,y=0,paused=false;
+  const toggle=canvas.parentElement.querySelector('.orbit-toggle');
+  const layer=document.createElement('canvas');
+  layer.width=canvas.width;layer.height=canvas.height;
+  const glass=layer.getContext('2d');
+  const disc=(c,x,y,r,color)=>{
+    c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
   };
-  const trace=(z,layer)=>plotPath(800,160,t=>ridge(t*800,z,layer));
-  const rows=(layer,n)=>sequence(n,i=>{
-    const z=(i+1)/n;
-    return `<path d="${trace(z,layer)}" stroke="${layer===0?'#88cace':'url(#silk)'}"
-      stroke-width="1.05" opacity="${((layer===0?.22:.61)*(1-.85*z)).toFixed(2)}"/>`;
+  const glow=(c,x,y,r,colors)=>{
+    const g=c.createRadialGradient(x,y,0,x,y,r);
+    colors.forEach(([pos,hue])=>g.addColorStop(pos,hue));
+    disc(c,x,y,r,g);
+  };
+  glass.setTransform(2,0,0,2,760,500);
+  glow(glass,0,0,246,[[0,'#00363f'],[.65,'#16e3b659'],[1,'#14efba00']]);
+  const g=glass.createRadialGradient(-22,-30,0,0,0,166);
+  for(const [p,color] of [[0,'#07222dfc'],[.53,'#083b46f7'],[.83,'#0a6169ee'],[.94,'#19b999bd'],[.99,'#65ffd4cf'],[1,'#baffee']])g.addColorStop(p,color);
+  disc(glass,0,0,166,g);
+  glass.save();glass.beginPath();glass.arc(0,0,166,0,tau);glass.clip();
+  glow(glass,-107,-129,147,[[0,'#f4ffdfcc'],[.28,'#94ffe95a'],[1,'#36dfee00']]);
+  glow(glass,125,104,114,[[0,'#92e9ffbf'],[1,'#218ffc00']]);
+  glass.restore();
+  const mark=new Path2D('M-48 -21 L52 -56 V-32 L-48 3Z M-48 13 L28 -13 V10 L-48 36Z M-48 46 L-13 34 V51 L-48 63Z');
+  const stroke=(color,width=1)=>{ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();};
+  function draw(){
+    const q=bounded(progress/.37),turn=q*q*(3-2*q);
+    const tilt=-.35+.08*sin(time*.45)+y*.13+turn*.6;
+    const pitch=Math.max(.055,.43+.05*cos(time*.55)+x*.065-turn*.36);
+    const angle=time*.46+turn*2.6;
+    ctx.setTransform(2,0,0,2,760,500);
+    ctx.clearRect(-380,-250,760,500);
+    ctx.translate(10*x,6*y+5*sin(time*.84));
+    ctx.rotate(tilt);
+    const radius=278+turn*26;
+    const ringPoint=(a)=>[cos(a)*radius,sin(a)*radius*pitch];
+    function ring(front){
+      const start=front?0:PI;
+      ctx.beginPath();ctx.ellipse(0,0,radius,radius*pitch,0,start,start+PI);
+      stroke(front?'#9affe4c2':'#9affe479',1.45);
+      ctx.setLineDash([1,6]);
+      ctx.beginPath();ctx.ellipse(0,0,radius+11,(radius+11)*pitch,0,start,start+PI);
+      stroke('#bbefe585',1.6);ctx.setLineDash([]);
+      for(let i=0;i<3;i++){
+        const a=angle+.38+i*tau/3;
+        const color=['#4cffbc','#ffcf79','#84ddff'][i];
+        for(let n=1;n<=40;n++){
+          const b=a-n*.018;
+          if((sin(b)>0)!==front)continue;
+          const [u,v]=ringPoint(b);
+          ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(...ringPoint(b+.02));
+          ctx.globalAlpha=(1-n/41)**1.6;stroke(color,3.5);ctx.globalAlpha=1;
+        }
+        if((sin(a)>0)!==front)continue;
+        const [u,v]=ringPoint(a);
+        glow(ctx,u,v,32,[[0,color],[1,color+'00']]);disc(ctx,u,v,5,'#fffff1');
+      }
+    }
+    ring(false);
+    ctx.save();ctx.rotate(-tilt);ctx.scale(1+.17*turn,1+.17*turn);
+    ctx.rotate(turn*1.2);
+    ctx.drawImage(layer,-380,-250,760,500);
+    ctx.rotate(.27+turn*1.6+x*.18);
+    // Rotating longitude lines and rows of lights on the near hemisphere.
+    const spin=time*.27+turn*3;
+    for(let i=0;i<16;i++){
+      const a=(spin+PI*i/16)%PI;
+      ctx.beginPath();
+      for(let k=0;k<=48;k++){
+        const t=PI*k/48;
+        ctx.lineTo(164*sin(t)*cos(a),164*cos(t));
+      }
+      stroke('#98ffe452',.85);
+    }
+    for(let i=1;i<40;i++){
+      const t=PI*i/40, r=164*sin(t), h=164*cos(t);
+      if(i%4===0){ctx.beginPath();ctx.moveTo(-r,h);ctx.lineTo(r,h);stroke('#adffed44',.9);}
+      ctx.fillStyle=i%6===0?'#c0fff4ab':'#63ffe86b';
+      for(let j=0;j<40;j++){
+        const a=(spin+PI*j/40)%PI;
+        ctx.fillRect(r*cos(a),h,1.65,1.65);
+      }
+    }
+    ctx.restore();
+    ctx.save();ctx.rotate(-tilt);ctx.scale(1+.32*turn,1+.32*turn);
+    glow(ctx,0,0,133,[[0,'#011b29fa'],[.5,'#032a38dd'],[1,'#01273600']]);
+    ctx.transform(1,0,-.04+x*.06,1,0,-4);
+    const metal=ctx.createLinearGradient(-40,-45,38,45);
+    metal.addColorStop(0,'#ffffff');metal.addColorStop(.5,'#96ffe6');metal.addColorStop(1,'#00d9a7');
+    ctx.fillStyle=metal;ctx.shadowColor='#28fec7';ctx.shadowBlur=24;ctx.fill(mark);ctx.restore();
+    ring(true);
+    ctx.globalAlpha=1-motionRamp(progress,.055,.135);
+    for(let i=0;i<3;i++){
+      const a=angle+.38+i*tau/3;
+      const [u,v]=ringPoint(a);
+      ctx.save();ctx.translate(u,v);ctx.rotate(-tilt);
+      // Follow the outside of the orbit continuously through both ends.
+      const dx=cos(a)*cos(tilt)-sin(a)*pitch*sin(tilt);
+      const dy=cos(a)*sin(tilt)+sin(a)*pitch*cos(tilt);
+      const len=Math.hypot(dx,dy);
+      ctx.translate(dx/len*37,dy/len*29);
+      ctx.beginPath();ctx.roundRect(-35,-15,70,30,7);ctx.fillStyle='#042532ed';ctx.fill();
+      stroke(['#65edc7','#eac276','#83c9f3'][i]);
+      ctx.font='500 17px monospace';ctx.textAlign='center';ctx.fillStyle='#edffff';
+      ctx.fillText(['FPT','HPG','VNM'][i],0,6);ctx.restore();
+    }
+    ctx.globalAlpha=1;
+  }
+  function tick(now){
+    raf=0;
+    if(last&&!paused)time+=Math.min(50,now-last)/1000;
+    last=now;
+    x+=(hoverX-x)*.08;y+=(hoverY-y)*.08;
+    draw();
+    if(!paused)request();
+  }
+  function request(){
+    if(!raf&&progress<.39&&!document.hidden)raf=requestAnimationFrame(tick);
+  }
+  on(toggle,'click',()=>{
+    paused=!paused;
+    toggle.setAttribute('aria-label',paused?'Play globe animation':'Pause globe animation');
+    toggle.classList.toggle('paused',paused);
+    last=0;request();
   });
-  const crest=trace(0,1);
-  return `<g class="noise">
-    <g mask="url(#edges)">
-      <g class="trail-back" fill="none">${rows(0,8)}
-        <path d="${trace(.32,0)}" stroke="#e9c479" opacity=".72" stroke-width="1.15"/>
-      </g>
-      <g fill="none">
-        <path d="${crest}V458H0Z" fill="url(#slope)"/>
-        ${rows(1,19)}
-        <path d="${crest}" stroke="#19ffb9" stroke-width="12" opacity=".19" filter="url(#mist)"/>
-        <path d="${crest}" stroke="url(#silk)" stroke-width="2.2"/>
-
-      </g>
-    </g>
-    <g class="ticker-pins">${join([['HPG',182,53],['VNM',353,57],['FPT',532,44]],([ticker,x,h],i)=>{
-      const y=ridge(x,0,1);
-      return `<g transform="translate(${point(x,y)})">
-        <path d="M0 -${h}V${421-y}" stroke="#9af6d9" stroke-opacity=".52" stroke-dasharray="2 4"/>
-        <rect x="-31" y="-${h+26}" width="62" height="28" rx="6" fill="#0c2323" fill-opacity=".86" stroke="#96e7d5" stroke-opacity=".38"/>
-        <text y="-${h+7}" text-anchor="middle" font-size="16" letter-spacing="1.6" fill="#e1fff8">${ticker}</text>
-        <circle r="38" fill="url(#halo)"/><circle class="beacon" style="animation-delay:-${i}s" r="12" stroke="#81ffdb" fill="none" opacity=".68"/>
-        <circle r="5.2" fill="#f6fffd"/>
-      </g>`;
-    })}</g>
-  </g>`;
+  on(document,'visibilitychange',request);
+  on(canvas.parentElement,'pointermove',e=>{
+    if(progress>.24||paused||e.pointerType!=='mouse')return;
+    const r=canvas.getBoundingClientRect();
+    hoverX=2*(e.clientX-r.left)/r.width-1;hoverY=2*(e.clientY-r.top)/r.height-1;
+  });
+  on(canvas.parentElement,'pointerleave',()=>{hoverX=hoverY=0;});
+  return {
+    update(p){
+      progress=p;
+      toggle.hidden=p>=.28;
+      if(p>=.39){cancelAnimationFrame(raf);raf=last=0;}
+      else request();
+    },
+    stop(){cancelAnimationFrame(raf);}
+  };
 }
 function horizonArt(){
   const path=plotPath(700,100,horizonY);
   return `<svg class="horizon" viewBox="0 0 760 500" aria-hidden="true">
     <defs>
-      <filter id="mist" x="-10%" y="-25%" width="120%" height="150%"><feGaussianBlur stdDeviation="7"/></filter>
-      <linearGradient id="silk">
-        <stop stop-color="#188897"/><stop offset=".22" stop-color="#b4fff1"/><stop offset=".41" stop-color="#18cea8"/>
-        <stop offset=".58" stop-color="#4dffbd"/><stop offset=".655" stop-color="#e7ffe8"/><stop offset=".79" stop-color="#0ad7a5"/><stop offset="1" stop-color="#63c9eb"/>
-      </linearGradient>
-      <linearGradient id="slope" x2="0" y2="1"><stop stop-color="#03d895" stop-opacity=".42"/><stop offset=".67" stop-color="#082b26" stop-opacity=".88"/><stop offset="1" stop-color="#08141b" stop-opacity="0"/></linearGradient>
       <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".19" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
       <mask id="edges"><rect width="800" height="431" fill="url(#fade)"/></mask>
       <linearGradient id="field" x2="0" y2="1"><stop stop-color="#10b981" stop-opacity=".35"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
       <radialGradient id="halo"><stop stop-color="#9cffe1"/><stop offset=".16" stop-color="#1efbb1" stop-opacity=".6"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
       <pattern id="mesh" width="70" height="60" patternUnits="userSpaceOnUse"><path d="M0 60V0H70" stroke="#678d86" stroke-opacity=".22" fill="none"/><path d="M0 3V0H3" stroke="#A3CBC3" stroke-opacity=".45" fill="none"/></pattern>
     </defs>
-    <g mask="url(#edges)"><rect y="60" width="800" height="362" fill="url(#mesh)"/>
+    <g class="chart-grid" mask="url(#edges)"><rect y="60" width="800" height="362" fill="url(#mesh)"/>
     </g>
-    ${terrain()}
+
     <g class="resolved" transform="translate(28 0)">
       <path d="${path}V435H0Z" fill="url(#field)"/>
       <path d="${path}" stroke="#10b981" stroke-width="12" opacity=".13" fill="none"/>
@@ -82,10 +182,10 @@ function horizonArt(){
       ${join([1,5,10],yr=>`<path d="M${yr*70} 436V${horizonY(yr/10)}" stroke="#d4af37" opacity=".5" stroke-dasharray="3 6"/><circle cx="${yr*70}" cy="${horizonY(yr/10)}" r="5" fill="#d4af37"/>`)}
     </g>
     <g class="locator"><circle r="32" fill="url(#halo)"/><circle r="6" fill="#fff"/></g>
-    <path d="M28 438H728" stroke="#92c9bc" stroke-opacity=".25"/>
+    <g class="chart-grid"><path d="M28 438H728" stroke="#92c9bc" stroke-opacity=".25"/>
     ${sequence(51,i=>`<path d="M${28+i*14} 438v${i%5?4:9}" stroke="#85a59a" opacity=".5"/>`)}
     ${sequence(6,i=>`<text x="${28+i*140}" y="473" fill="#88999e" font-size="14" text-anchor="middle">${i===0?'NOW':i*2+'Y'}</text>`)}
-  </svg>`;
+  </g></svg>`;
 }
 
 export function scenarioY(i,t){
@@ -260,10 +360,10 @@ function reportFace(report,i,lines){
     <div class="folio-title">${title}</div>
     <div class="folio-stat"><span>${titles[metric]}</span><b>${num(value)}</b><span>${change>0?'↑ ':'↓ '}${pct(Math.abs(change))}</span></div>
     <div class="folio-row folio-head"><span>VND billion</span><span></span><span>${balance?'31 Dec 25':'9M 2025'}</span><span>${balance?'30 Sep 26':'9M 2026'}</span></div>
-    ${join(keys,key=>{
+    ${join(keys,(key,rowIndex)=>{
       const line=lines[key];
       const label=key==='capex'?'Asset purchases':key==='cashChange'?'Net flow before FX':titles[key];
-      return `<div class="folio-row ${key===metric?'highlight':''}"><span>${label}</span>
+      return `<div style="--row:${rowIndex}" class="folio-row ${key===metric?'highlight':''}"><span>${label}</span>
         <span class="folio-bars" aria-hidden="true"><i style="width:${100*Math.abs(line.prior)/max}%"></i><i style="width:${100*Math.abs(line.value)/max}%" class="${line.value<0?'outflow':''}"></i></span>
         <span>${num(line.prior)}</span><span>${num(line.value)}</span></div>`;
     })}
@@ -356,13 +456,15 @@ function landing(){
     <section class="stage"><div class="pin frame">
       <div class="scene">
         <div class="lead"><div class="kicker">Financial intelligence</div>
-          <h1>See the <em>signal</em><br>beneath the noise.</h1>
+          <h1><span>See the</span> <em>signal</em><br><span>beneath</span> <span>the noise.</span></h1>
           <p>Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.</p>
           <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
           <a class="terminal-button" data-launch href="#financials">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
         </div>
         <div class="visual">
           <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>Simulation · USD</span></div>
+          <canvas class="market-globe" width="1520" height="1000" aria-hidden="true"></canvas>
+          <button hidden class="orbit-toggle" aria-label="Pause globe animation"></button>
           ${horizonArt()}
           <div class="milestone" aria-hidden="true"><small></small><b></b></div>
           <div class="score"><small>${lineIcon('M3 12h4l3-9 4 18 3-9h4',18)} Clarity Score</small><b>98.4</b><small>Illustrative</small></div>
@@ -371,7 +473,7 @@ function landing(){
       </div>
       <div class="stage-foot">
         <a href="${isBuiltIn()?'#statements':'#signal'}">${lineIcon('M12 3v18m-7-7 7 7 7-7',16)} Scroll to explore</a>
-        <div class="phases">${join(['Noise','Signal','Clarity'],(label,i)=>`<button data-phase="${i}"><span>0${i+1}</span>${label}</button>`)}</div>
+        <div class="phases">${join(['Orbit','Signal','Clarity'],(label,i)=>`<button data-phase="${i}"><span>0${i+1}</span>${label}</button>`)}</div>
       </div>
     </div></section>
     ${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
@@ -398,6 +500,48 @@ export function horizonFrame(p){
 }
 
 // Each visit owns its listeners, observers and animation frame.
+export function motionRamp(value,start,end){
+  const t=bounded((value-start)/(end-start));
+  return t*t*(3-2*t);
+}
+
+// Measure once per layout change. Words keep their original line breaks.
+function readingMotion(home){
+  const paragraphs=[...home.querySelectorAll('.paper p')].map(p=>{
+    const words=p.textContent.split(' ');
+    p.replaceChildren();
+    const spans=words.map((word,i)=>{
+      const span=document.createElement('span');
+      span.textContent=word;
+      if(i)p.append(' ');
+      p.append(span);
+      return span;
+    });
+    return {p,spans};
+  });
+  return {
+    measure(){
+      for(const item of paragraphs){
+        const box=item.p.getBoundingClientRect();
+        item.start=scrollY+box.top-innerHeight*.87;
+        item.end=item.start+box.height+innerHeight*.19;
+        item.previous=null;
+      }
+    },
+    paint(y,reduced){
+      for(const item of paragraphs){
+        const progress=reduced?1:bounded((y-item.start)/(item.end-item.start));
+        if(progress===item.previous)continue;
+        item.previous=progress;
+        const head=progress*(item.spans.length+4);
+        item.spans.forEach((word,i)=>{
+          word.style.opacity=.68+.32*motionRamp(head-i,0,5);
+        });
+      }
+    }
+  };
+}
+
 function startMotion(home){
   const get=s=>home.querySelector(s), all=s=>[...home.querySelectorAll(s)];
   const controller=new AbortController();
@@ -407,6 +551,9 @@ function startMotion(home){
   const stage=get('.stage'), process=get('.process'), track=get('.track'), visual=get('.visual');
   const reel=reelController(get('#statements'),on,glide);
   const range=get('#horizon-year'), tip=get('.milestone'), locator=get('.locator');
+  const globe=marketGlobe(get('.market-globe'),on);
+  const reading=readingMotion(home);
+  const skyline=get('.stage .pin'),canvas=get('.market-globe');
   const phases=all('[data-phase]'), steps=all('[data-step]'), chapterCards=all('.chapter');
   const nav=get('.menu-button'), menu=get('#anchor-menu');
   let pinned=false, frame, topY,stageLength,processY,processLength,distance,manual=null,previousY;
@@ -443,19 +590,30 @@ function startMotion(home){
     const progress=bounded(y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
     get('.progress').style.transform='scaleX('+progress+')';
     const p=heroProgress(y,reduce.matches,pinned,topY,stageLength,chartY);
-    const state=horizonFrame(manual===null?p:1);
+    const clock=manual===null?p:1;
+    globe.update(clock);
+    const zoom=reduce.matches?0:motionRamp(p,0,.69);
+    skyline.style.setProperty('--city-zoom',1+zoom*(pinned?.19:.08));
+    canvas.style.transform='scale('+(1+motionRamp(clock,.12,.39)**2*1.85)+')';
+    reading.paint(y,reduce.matches);
+    const state=horizonFrame(clock);
     const yr=manual??state.year;
     const lock=yr===10?state.clarity:0;
     const index=p<.30?0:p<.7?1:2;
     phases.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     visual.style.setProperty('--noise',state.noise);
-    visual.style.setProperty('--pins',state.pins);
+
     visual.style.setProperty('--clarity',lock);
     visual.style.setProperty('--cut',manual===null?(1-yr/10)*700+'px':'0px');
     visual.style.setProperty('--readout',state.readout);
     visual.style.setProperty('--lift',(1-lock)*16+'px');
     applyYear(yr);
     const q=pinned?bounded((y-processY)/processLength):0;
+    chapterCards.forEach((card,i)=>{
+      const depth=pinned?Math.min(1,Math.abs(q*3-i)):0;
+      card.style.transform=`translateY(${depth*15}px) scale(${1-.045*depth})`;
+      card.style.opacity=1-depth*.25;
+    });
     if(!pinned)track.style.removeProperty('transform');
     else track.style.transform=`translate3d(${-q*distance}px,0,0)`;
     get('.thread').style.transform=`scaleX(${.1+.9*q})`;
@@ -471,6 +629,7 @@ function startMotion(home){
     stageLength=Math.max(1,stage.offsetHeight-stage.firstElementChild.offsetHeight);
     processLength=Math.max(1,process.offsetHeight-process.firstElementChild.offsetHeight);
     distance=chapterCards[3].offsetLeft+chapterCards[3].offsetWidth-track.offsetWidth;
+    reading.measure();
     chartY=visual.getBoundingClientRect().top+scrollY;
     scale=visual.clientWidth/760;
     tipWidth=tip.offsetWidth;
@@ -506,7 +665,7 @@ function startMotion(home){
       entry.target.classList.add('seen');reveal.unobserve(entry.target);
     }
   },{threshold:.08});
-  for(const el of [...all('.bento article'),get('.signature')])reveal.observe(el);
+  for(const el of [...all('.bento article, .reel-scene, .chapter'),get('.signature')])reveal.observe(el);
   const assets=all('[data-asset]'),arcs=all('.arc'),holding=get('.holdings div');
   const {total,segments}=allocationBreakdown();
   let selected=-1;
@@ -596,5 +755,5 @@ function startMotion(home){
     catch{msg.select();status.textContent='Copy the selected text, then paste and send it on Instagram.';}
   });
   measure();
-  return ()=>{controller.abort();reveal.disconnect();resize.disconnect();cancelAnimationFrame(frame);};
+  return ()=>{globe.stop();controller.abort();reveal.disconnect();resize.disconnect();cancelAnimationFrame(frame);};
 }

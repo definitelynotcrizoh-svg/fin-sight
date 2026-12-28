@@ -80,3 +80,11 @@ test('the horizon advances continuously and holds each milestone',()=>{
     last=year;
   }
 });
+
+test('scroll fades are bounded, smooth and reversible',async()=>{
+  const {motionRamp}=await import('../src/motion.js');
+  assert.deepEqual([-1,2,3,4,9].map(y=>motionRamp(y,2,4)),[0,0,.5,1,1]);
+  for(let i=0;i<=100;i++){
+    assert.ok(Math.abs(motionRamp(i,0,100)+motionRamp(100-i,0,100)-1)<1e-9);
+  }
+});
