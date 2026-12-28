@@ -28,7 +28,7 @@ The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM
 
 ## Price & quarters
 
-**Open terminal** launches [Live Market](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT). Select a ticker for its candlestick chart, use **Expand** for the full window, or open **Price & quarters** for filings summaries. Scroll sideways inside wide panels on phones. The sector heatmap covers industries. Choose **VN30 members** for the separate index table. The HOSE movers panel switches between gainers and losers. FireAnt supplies session status and updates. Reduced motion hides the moving tape.
+**Open terminal** launches [Live Market](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT). Select a ticker for its candlestick chart, use **Expand** for the full window, or open **Price & quarters** for filings summaries. Scroll sideways inside wide panels on phones. **Market breadth** shows broad sectors by traded value with **Sector detail** for the industry table. On small screens **Sector map** opens FireAnt directly. **VN30 members** shows the index table. **VN30 earnings** displays Q3 2026 net profit growth versus Q3 2025 for all 30 bundled issuers, with equal tile sizes and stronger color up to ±100%. These are historical earnings, separate from daily price moves. Select a tile to open the issuer’s income statement. **Gainers** and **Losers** share the watchlist panel. FireAnt supplies session status and updates. Reduced motion hides the moving tape.
 
 The default watchlist shows a sample of companies with the selected ticker first. **Use bookmarks** asks before sending bookmarked symbols to FireAnt for that view. Changing the chart ticker resets the list. Importing custom data disables the market widgets.
 

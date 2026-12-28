@@ -1413,31 +1413,73 @@ function feedURL(widget,options={}){
   return 'https://fireant.vn/embed?'+new URLSearchParams({widget,theme:'dark',locale:'en',...options});
 }
 
+function marketFrame(widget,title,options={},lazy=false){
+  return `<iframe title="${title} · FireAnt" src="${escapeHTML(feedURL(widget,options))}" ${lazy?'loading="lazy"':''} referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+}
+
+function earningsMap(){
+  const cells=[...data.companies].sort((a,b)=>a.ticker.localeCompare(b.ticker));
+  return `<div class="earn-grid">${join(cells,c=>{
+    const v=interimRows(c,true)[0].profitGrowth;
+    const label=Number.isFinite(v)?(v>0?'+':'')+(100*v).toFixed(1)+'%':'—';
+    const tone=!v?'flat':v>0?'gain':'loss';
+    const level=Math.min(1,Math.sqrt(Math.abs(v||0)));
+    return `<a class="${tone}" style="--strength:${Math.round(18+level*65)}%" href="#financials/${c.ticker}/income/q3" title="${escapeHTML(c.name)} · Q3 net profit YoY"><b>${c.ticker}</b>${label}</a>`;
+  })}</div>`;
+}
+
+function mapCaption(key){
+  return key==='earnings'?'Q3 2026 · Net profit vs Q3 2025 · Select a company for statements':'Sector change · Tile size shows traded value';
+}
+
+function deskPanel(key){
+  const symbol=company.ticker;
+  switch(key){
+    case 'watch': {
+      const symbols=[...new Set([symbol,'FPT','VCB','HPG','VNM','MWG','TCB','VIC','SSI','GAS','MBB'])].slice(0,10).join(',');
+      return marketFrame('watchlist','Watchlist',{symbols,showHeader:0});
+    }
+    case 'gainers':case 'losers':return marketFrame('top-movers','HOSE '+key,{top:key,showHeader:0});
+    case 'sectors':return marketFrame('sector-heatmap','Sector heatmap',{level:1,height:600,showHeader:0},true);
+    case 'table':return marketFrame('sector-table','Sector detail');
+    case 'members':return marketFrame('index-constituents','VN30 members');
+    case 'earnings':return earningsMap();
+  }
+}
+
 function marketBoard(){
   if(!isBuiltIn())return '';
   const symbol=company.ticker;
   const tickers=data.companies.map(c=>c.ticker).sort();
-  const frame=(id,title,options={},lazy=false)=>`<iframe title="${title} · FireAnt" src="${escapeHTML(feedURL(id,options))}" ${lazy?'loading="lazy"':''} referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
-  const card=(style,title,body,actions='')=>`<article class="desk-card ${style}"><div class="feed-head"><h3>${title}</h3>${actions}</div><div class="desk-scroll">${body}</div></article>`;
+  const initialMap=matchMedia('(max-width: 900px)').matches?'earnings':'sectors';
+  const switches=(choices,active)=>`<div class="desk-switch">${join(Object.entries(choices),([k,t])=>`<button data-panel="${k}" aria-pressed="${k===active}">${t}</button>`)}</div>`;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   return `<div class="desk">
-    <div class="desk-title"><div><small>HOSE &nbsp; / &nbsp; VIETNAM</small><h2>Live Market</h2></div>
-      <p>${external('https://fireant.vn/thi-truong','FireAnt')} · Quotes may be delayed</p>
-      <button data-feed-refresh>Refresh</button></div>
-    ${reduced?'':frame('ticker-tape','Market ticker')}
+    <div class="desk-title"><div><small>VIETNAM &nbsp; / &nbsp; HOSE</small><h2>Live Market</h2></div>
+      <div class="desk-credit">${external('https://fireant.vn/thi-truong','FireAnt')} · Quotes may be delayed</div>
+      <button data-feed-refresh>↻ &nbsp; Refresh</button></div>
+    ${reduced?'':marketFrame('ticker-tape','Market ticker')}
     <div class="desk-grid">
-      ${card('desk-chart',select('desk-company',tickers,symbol,'Chart ticker')+bookmark(company),
-        frame('technical-chart',symbol+' chart',{symbol}),
-        `<a class="external" href="${route('updates')}">Price & quarters →</a><button data-expand>Expand</button>`)}
-      ${card('desk-list','Watchlist',frame('watchlist','Watchlist',{symbols:[...new Set([symbol,'FPT','VCB','HPG','VNM','MWG','TCB','VIC','SSI','GAS','MBB'])].slice(0,10).join(',')}),
-        '<button data-saved>Use bookmarks</button>')}
-      ${card('desk-map','Sector heatmap',frame('sector-heatmap','Sector heatmap',{},true),
-        '<button data-map>VN30 members</button>')}
-      ${card('desk-movers','HOSE movers',frame('top-movers','HOSE movers',{},true),
-        select('desk-movers',['Gainers','Losers'],'Gainers','Rank by'))}
+      <article class="desk-chart">
+        <div class="desk-head">${select('desk-company',tickers,symbol,'Chart ticker')}${bookmark(company)}
+          <a href="${route('updates')}">Price & quarters →</a><button data-expand>Expand</button></div>
+        <div class="desk-scroll">${marketFrame('technical-chart',symbol+' chart',{symbol})}</div>
+      </article>
+      <article class="desk-list" data-view="watch">
+        <div class="desk-head">${switches({watch:'Watchlist',gainers:'Gainers',losers:'Losers'},'watch')}<button data-saved>Use bookmarks</button></div>
+        <div class="desk-scroll">${deskPanel('watch')}</div>
+      </article>
     </div>
-    ${frame('market-status','HOSE session',{},true)}
-    <p class="hint">FireAnt controls quote timing. If a panel is blank, ${external('https://fireant.vn/thi-truong','check FireAnt')} or <a href="${route('financials')}">open saved financial statements →</a></p>
+    <article class="desk-map" data-view="${initialMap}">
+      <div class="desk-head"><h3>Market breadth</h3>
+        ${switches({sectors:'Heatmap',table:'Sector detail',members:'VN30 members',earnings:'VN30 earnings'},initialMap)}
+        <a class="mobile-map" href="${escapeHTML(feedURL('sector-heatmap',{level:1,height:600}))}" target="_blank" rel="noopener noreferrer">Sector map ↗</a>
+        <button data-expand>Expand</button></div>
+      <div class="desk-key"><span>${mapCaption(initialMap)}</span><b>− Decline</b><b>+ Gain</b></div>
+      <div class="desk-scroll">${deskPanel(initialMap)}</div>
+    </article>
+    ${marketFrame('market-status','HOSE session',{},true)}
+    <p class="hint">Missing quotes? ${external('https://fireant.vn/thi-truong','Check FireAnt')} or <a href="${route('financials')}">open saved financial statements →</a></p>
   </div>`;
 }
 
@@ -1494,8 +1536,8 @@ function content() {
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+'<p>Cash paid is shown as an outflow. Figures are totals for the reporting entity.</p>';
       return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
       grid(annualRows(company).reverse(),['dividends','financing'])+chart([company],'dividends');
-    case 'market':return marketBoard()+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
-      (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),c.name+' on TradingView')}</article>`):'');
+    case 'market':return marketBoard()+'<details class="desk-more"><summary>Macro data, funds &amp; price history</summary>'+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
+      (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),c.name+' on TradingView')}</article>`):'')+'</details>';
     case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?packagedData.coverageNote:'Custom dataset loaded in this tab.'} Imports replace the current view until reload. Files stay on your device.</p>
       ${isBuiltIn()?`<p>${external(packagedData.membershipUrl,'HOSE · VN30 constituents')} · 28 consolidated reports and two issuer-level filings (LPB and TCX). Figures were transcribed from PDFs, including scans. Check the linked pages before relying on them.</p>`:''}
       ${yearControl(true)}
@@ -1541,6 +1583,9 @@ let stopMotion=()=>{};
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape')root.querySelector('.expanded [data-expand]')?.click();
 });
+matchMedia('(max-width: 900px)').addEventListener('change',event=>{
+  if(event.matches)root.querySelector('.desk-map[data-view=sectors] [data-panel=earnings]')?.click();
+});
 function render() {
   document.body.classList.remove('chart-open');
   if(dialog.open) dialog.close();
@@ -1557,14 +1602,14 @@ function render() {
   }
 }
 function navigate() {
-  let [key,ticker,reportSlug]=location.hash.slice(1).split('/');
+  let [key,ticker,reportSlug,period]=location.hash.slice(1).split('/');
   const next=data.companies.find(c=>c.ticker===ticker);
   if(next&&next!==company) {company=next;quarter=false;}
   if(!row()&&(Object.hasOwn(companyViews,key)||key==='custom'||key==='segments'||(key==='charts'&&!comparison)))year=defaultPeriod(company);
   if(key==='dcf'&&available(key))year=SNAPSHOT;
   if(key==='financials'&&next?.interim){
     const report=reports.find(r=>r.slug===reportSlug);
-    if(report){statement=report.title;year=SNAPSHOT;quarter=false;}
+    if(report){statement=report.title;year=SNAPSHOT;quarter=period==="q3"&&reportSlug==="income";}
   }
   if(!available(key)){
     if(!ticker&&['segments','modeling',...archiveViews].includes(key)&&isBuiltIn()){company=data.companies[0];year=defaultPeriod(company);}
@@ -1627,20 +1672,26 @@ document.addEventListener('click',e=>{
       document.body.classList.toggle('chart-open',wide);
       return;
     }
-    if('map'in d){
-      const card=el.closest('article'), frame=card.querySelector('iframe');
-      const members=el.textContent==='VN30 members';
-      el.textContent=members?'Sector map':'VN30 members';
-      frame.title=card.querySelector('h3').textContent=members?'VN30 members':'Sector heatmap';
-      frame.src=feedURL(members?'index-constituents':'sector-heatmap');
+    if('panel'in d){
+      const card=el.closest('article'), key=d.panel;
+      if(card.dataset.view===key)return;
+      card.dataset.view=key;
+      for(const tab of card.querySelectorAll('[data-panel]'))tab.setAttribute('aria-pressed',tab===el);
+      const area=card.querySelector('.desk-scroll');
+      area.innerHTML=deskPanel(key);
+      area.scrollTo(0,0);
+      const legend=card.querySelector('.desk-key span');
+      if(legend)legend.textContent=mapCaption(key);
+      const saved=card.querySelector('[data-saved]');
+      if(saved)saved.textContent='Use bookmarks';
       return;
     }
     if('saved'in d){
       const symbols=data.companies.map(c=>c.ticker).filter(t=>watch.includes(t));
       if(!symbols.length)return notify('Bookmark a ticker next to the chart first.');
       if(!confirm('Show bookmarked tickers on FireAnt? This sends '+symbols.join(', ')+' to FireAnt for quotes.'))return;
-      el.closest('article').querySelector('iframe').src=feedURL('watchlist',{symbols:symbols.join(',')});
-      el.closest('article').querySelector('h3').textContent='Bookmarks';
+      el.closest('article').querySelector('iframe').src=feedURL('watchlist',{symbols:symbols.join(','),showHeader:0});
+      el.textContent='Bookmarks ✓';
       return;
     }
   }
@@ -1725,9 +1776,6 @@ document.addEventListener('change',async({target:el})=>{
       return changeData(validateDataset(JSON.parse(await file.text())));
     } catch(err){el.value='';notify(err.message);return;}
     case 'desk-company':location.hash='#market/'+value;return;
-    case 'desk-movers':
-      el.closest('article').querySelector('iframe').src=feedURL('top-movers',value==='Losers'?{top:'losers'}:{});
-      return;
     case 'feed-company':location.hash='#updates/'+value;return;
     case 'dcf-company':location.hash='#dcf/'+value;return;
     case 'year':year=value===SNAPSHOT?value:Number(value);quarter=false;filter='';break;
