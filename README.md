@@ -24,7 +24,13 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 
 The [September 2026 snapshot](docs/VN30.md) covers 30 companies in the July HOSE review. It contains selected statement lines and their 2025 comparatives. LPB and TCX use issuer-level reports. The other 28 use consolidated statements. FPT's treatment of FPT Telecom changed during 2026, limiting comparability.
 
-The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. There is no automatic refresh or live price feed. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
+The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. The archive is a fixed snapshot. For current provider data, use **Price & quarters**. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
+
+## Price & quarters
+
+Open [FPT’s market view](https://definitelynotcrizoh-svg.github.io/fin-sight/#updates/FPT) or select **Price & quarters** in the terminal. Choose a ticker to load the latest price panel and rolling quarterly income statement and balance sheet summaries. **Refresh** reloads the three panels. The displayed reporting dates depend on FireAnt’s coverage. Prices may be delayed. See [FireAnt’s units guide](https://help.fireant.vn/fireant-web/cong-cu/bang-gia/doc-bang-gia/).
+
+The [FireAnt Widget Builder](https://fireant.vn/widgets/builder) supplies the iframe format. The panels load from FireAnt when opened, require an internet connection and send the selected bundled ticker to FireAnt. No API key is stored. Custom imports cannot open these panels. If blocked, use the provider links below them. The embeds do not write to the bundled dataset, feed the DCF or screener, or become part of CSV exports.
 
 ## Five-year discounted cash flow model
 

@@ -35,7 +35,7 @@ const statements = {
   Ratios:'revenueGrowth profitGrowth grossMargin operatingMargin netMargin roe roa currentRatio liabilitiesToEquity cashConversion',
   'Segments & KPIs':'', 'Custom Metrics':''
 };
-const companyViews = {overview:'Overview',financials:'Financials',dcf:'DCF valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
+const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',market:'Markets',sources:'Data',methodology:'Guide'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
@@ -67,6 +67,7 @@ const defaultPeriod = c => c.interim ? SNAPSHOT : latest(c).year;
 const scopeLabel = c => c.interim.scope==='issuer'?'Issuer-level':'Consolidated';
 const archiveViews = ['estimates','ownership'];
 function available(k,c=company) {
+  if(k==='updates')return isBuiltIn();
   if(archiveViews.includes(k)||k==='segments') return isBuiltIn() && !!profiles[c.ticker];
   if(k==='dcf')return c.interim?.kind==='corporate';
   if(k==='modeling') return !!c.financials.length;
@@ -147,15 +148,15 @@ function shell() {
     <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?'Search VN30 or tools':'Search companies or tools'} <kbd>/</kbd></button>
     <a title="How it works" aria-label="How it works" href="#methodology">${icon('methodology')}</a>
     <a title="Watchlist" aria-label="My watchlist" href="#watchlist">${icon('watchlist')}</a>
-    <button class="green" data-export>${icon('download')} Export CSV</button></header>
+    ${view==='updates'?'':`<button class="green" data-export>${icon('download')} Export CSV</button>`}</header>
     ${!isBuiltIn()?'<p class="notice">Custom data · This tab only <button data-reset>Restore bundled data</button></p>':''}
     ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(company.name)}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
     ${bookmark(company)}<a href="${route('research')}" title="Research notes" aria-label="Research notes">${icon('notes')}</a></div>
-    <div class="headline"><strong>${fmt('netProfit',r.netProfit)}</strong> ${delta(r.profitGrowth)} <small>${isQuarter?'Q3 2026':interim()?SNAPSHOT:'FY'+r.year} net profit · ${unitLabel()} · YoY</small></div>
+    ${view==='updates'?'<div class="headline"><small>FireAnt · Provider updates</small></div>':`<div class="headline"><strong>${fmt('netProfit',r.netProfit)}</strong> ${delta(r.profitGrowth)} <small>${isQuarter?'Q3 2026':interim()?SNAPSHOT:'FY'+r.year} net profit · ${unitLabel()} · YoY</small></div>`}
     <a class="report" href="${route('filings')}">${icon('financials')} ${interim()?'Q3 2026':'FY'+r.year} filings &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="Company research">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${t}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'?'FireAnt · Units as displayed':`${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()}`} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
     </main></div>`;
 }
 function units() {
@@ -309,9 +310,42 @@ function project() {
     </tbody></table></div>`;
 }
 const noteKey=()=>'notes:'+(isBuiltIn()?'reviewed:':'imported:')+company.ticker;
+// Public, provider-hosted widgets. Only bundled tickers may leave this page.
+function marketUpdates(){
+  if(!isBuiltIn())return '<p>Market updates require the bundled VN30 list.</p>';
+  const ticker=company.ticker;
+  const page='https://fireant.vn/ma-chung-khoan/'+ticker;
+  const issuers=[...packagedData.companies].sort((a,b)=>a.ticker.localeCompare(b.ticker));
+  const widget=(id,title,balance=false)=>{
+    const params=new URLSearchParams({widget:id,theme:'dark',locale:'en',symbol:ticker});
+    if(balance)params.set('report','BS');
+    const src='https://fireant.vn/embed?'+params;
+    return `<article class="feed-card"><div class="feed-head"><h3>${title}</h3>${external(src,'Expand')}</div>
+      <div class="feed-frame"><iframe src="${escapeHTML(src)}" title="${ticker} · ${title} from FireAnt" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>`;
+  };
+  return `<div class="feed">
+    ${heading('Price & quarters',select('feed-company',issuers.map(c=>c.ticker),ticker,'Company ticker')+'<button data-feed-refresh>Refresh</button>')}
+    <p class="feed-info">Provided by FireAnt · Quotes may be delayed. The headline price is in thousands of đồng per share. Quarterly panels show the latest periods available from FireAnt.</p>
+    <div class="feed-grid">
+      ${widget('symbol-overview','Price · ₫1,000/share')}
+      ${widget('financial-summary','Quarterly income')}
+      ${widget('financial-summary','Quarterly balance sheet',true)}
+    </div>
+    <details class="feed-guide"><summary>How to read prices and quarterly results</summary>
+      <p>A displayed share price of 50.00 means ₫50,000. In the financial tables, M means million, B billion and T trillion VND. On small screens, swipe the table sideways for the latest quarter.</p>
+      <p>DT thuần means net revenue, LN gộp means gross profit and LNST means profit after tax. Tài sản means assets, Tổng nợ means liabilities and Nguồn VCSH means equity. Banks use different line items.</p>
+      <p>Q3 is July through September. FinSight’s 9M view combines the first three quarters. Balance sheet figures are measured at the end of the period.</p>
+      ${external('https://help.fireant.vn/fireant-web/cong-cu/bang-gia/doc-bang-gia/','FireAnt price guide')}
+    </details>
+    <p class="hint">FireAnt supplies these panels directly. Its updates do not change FinSight’s saved figures, exports or DCF inputs. <a href="${route('filings')}">Check original filings ↗</a></p>
+    <p class="hint">Missing data? ${external(page,'Open '+ticker+' on FireAnt')} · ${external(marketUrl(company),'Check price history on TradingView')}</p>
+  </div>`;
+}
+
 function content() {
   if(!isBuiltIn() && ['news','calendar','ownership','estimates'].includes(view)) return heading('Imported dataset')+'<p>Supplemental research is only available with the bundled companies.</p>'+documents();
   switch(view) {
+    case 'updates':return marketUpdates();
     case 'financials':return statementsPanel();
     case 'overview':return overview();
     case 'charts':return chartPanel();
@@ -332,7 +366,7 @@ function content() {
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+'<p>Cash paid is shown as an outflow. Figures are totals for the reporting entity.</p>';
       return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
       grid(annualRows(company).reverse(),['dividends','financing'])+chart([company],'dividends');
-    case 'market':return heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
+    case 'market':return (isBuiltIn()?`<div class="tools"><a class="green" href="${route('updates')}">Price & quarters · ${company.ticker} →</a></div>`:'')+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
       (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),c.name+' on TradingView')}</article>`):'');
     case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?packagedData.coverageNote:'Custom dataset loaded in this tab.'} Imports replace the current view until reload. Files stay on your device.</p>
       ${isBuiltIn()?`<p>${external(packagedData.membershipUrl,'HOSE · VN30 constituents')} · 28 consolidated reports and two issuer-level filings (LPB and TCX). Figures were transcribed from PDFs, including scans. Check the linked pages before relying on them.</p>`:''}
@@ -454,6 +488,11 @@ document.addEventListener('click',e=>{
   }
   if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}
   const d=el.dataset;
+  if('feedRefresh'in d){
+    for(const frame of root.querySelectorAll('.feed iframe'))frame.src=frame.src;
+    notify('Requesting the latest panels from FireAnt…');
+    return;
+  }
   if('close'in d)return dialog.close();
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
@@ -529,6 +568,7 @@ document.addEventListener('change',async({target:el})=>{
       if(file.size>5000000)throw new Error('Maximum file size is 5 MB.');
       return changeData(validateDataset(JSON.parse(await file.text())));
     } catch(err){el.value='';notify(err.message);return;}
+    case 'feed-company':location.hash='#updates/'+value;return;
     case 'dcf-company':location.hash='#dcf/'+value;return;
     case 'year':year=value===SNAPSHOT?value:Number(value);quarter=false;filter='';break;
     case 'from':firstYear=Number(value);lastYear=Math.max(firstYear,lastYear);break;

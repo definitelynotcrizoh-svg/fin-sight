@@ -855,3 +855,26 @@ td:nth-child(3) .amount-line:after{background:#7391ac}
  to{opacity:1;transform:none}
 }
 @keyframes build-row{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Provider panels are independent from the historical statement tables. */
+.feed .wrap{margin-bottom:8px}
+.feed-info{margin:0 0 20px;font-size:13px}
+.feed-grid{display:grid;grid-template-columns:minmax(310px,36%) minmax(0,1fr);gap:14px}
+.feed-card{background:#0c1219;min-width:0;margin:0;padding:0;overflow:hidden}
+.feed-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.feed-head h3{font-size:16px;margin:0}
+.feed-head a{font-size:12px}
+.feed-frame{overflow:auto}
+.feed iframe{display:block;width:100%;border:0;height:268px;min-width:490px}
+.feed-card:first-child{grid-row:span 2}
+.feed-card:first-child iframe{min-width:270px;height:500px}
+.feed-card:last-child iframe{height:238px}
+.feed .hint{font-size:13px}
+@media(max-width:990px){
+ .feed-grid{grid-template-columns:minmax(0,1fr)}
+ .feed-card:first-child{grid-row:auto}
+}
+.feed-guide{margin-top:14px;border:1px solid var(--line);border-radius:8px;padding:13px 15px}
+.feed-guide summary{color:var(--mint);font-weight:550}
+.feed-head h3{font-variant-numeric:tabular-nums}
+@media(max-width:440px){.feed-card:first-child iframe{height:570px}}
