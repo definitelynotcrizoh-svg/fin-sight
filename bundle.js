@@ -798,7 +798,7 @@ function landing(){
           <h1><span>See the</span> <em>signal</em><br><span>beneath</span> <span>the noise.</span></h1>
           <p>Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.</p>
           <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
-          <a class="terminal-button" data-launch href="#financials">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
+          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
         </div>
         <div class="visual">
           <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>Simulation · USD</span></div>
@@ -816,7 +816,7 @@ function landing(){
       </div>
     </div></section>
     ${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
-    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#financials">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
+    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#market/FPT">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
   </div>`;
 }
 
@@ -1134,7 +1134,7 @@ const statements = {
   'Segments & KPIs':'', 'Custom Metrics':''
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
-const side = {dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',market:'Markets',sources:'Data',methodology:'Guide'};
+const side = {market:'Markets',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
@@ -1246,7 +1246,7 @@ function shell() {
     <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?'Search VN30 or tools':'Search companies or tools'} <kbd>/</kbd></button>
     <a title="How it works" aria-label="How it works" href="#methodology">${icon('methodology')}</a>
     <a title="Watchlist" aria-label="My watchlist" href="#watchlist">${icon('watchlist')}</a>
-    ${view==='updates'?'':`<button class="green" data-export>${icon('download')} Export CSV</button>`}</header>
+    ${view==='updates'||view==='market'?'':`<button class="green" data-export>${icon('download')} Export CSV</button>`}</header>
     ${!isBuiltIn()?'<p class="notice">Custom data · This tab only <button data-reset>Restore bundled data</button></p>':''}
     ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(company.name)}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
     ${bookmark(company)}<a href="${route('research')}" title="Research notes" aria-label="Research notes">${icon('notes')}</a></div>
@@ -1254,7 +1254,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${interim()?'Q3 2026':'FY'+r.year} filings &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="Company research">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${t}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'?'FireAnt · Units as displayed':`${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()}`} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?'FireAnt · Units as displayed':`${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()}`} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
     </main></div>`;
 }
 function units() {
@@ -1409,15 +1409,45 @@ function project() {
 }
 const noteKey=()=>'notes:'+(isBuiltIn()?'reviewed:':'imported:')+company.ticker;
 // Public, provider-hosted widgets. Only bundled tickers may leave this page.
+function feedURL(widget,options={}){
+  return 'https://fireant.vn/embed?'+new URLSearchParams({widget,theme:'dark',locale:'en',...options});
+}
+
+function marketBoard(){
+  if(!isBuiltIn())return '';
+  const symbol=company.ticker;
+  const tickers=data.companies.map(c=>c.ticker).sort();
+  const frame=(id,title,options={},lazy=false)=>`<iframe title="${title} · FireAnt" src="${escapeHTML(feedURL(id,options))}" ${lazy?'loading="lazy"':''} referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
+  const card=(style,title,body,actions='')=>`<article class="desk-card ${style}"><div class="feed-head"><h3>${title}</h3>${actions}</div><div class="desk-scroll">${body}</div></article>`;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return `<div class="desk">
+    <div class="desk-title"><div><small>HOSE &nbsp; / &nbsp; VIETNAM</small><h2>Live Market</h2></div>
+      <p>${external('https://fireant.vn/thi-truong','FireAnt')} · Quotes may be delayed</p>
+      <button data-feed-refresh>Refresh</button></div>
+    ${reduced?'':frame('ticker-tape','Market ticker')}
+    <div class="desk-grid">
+      ${card('desk-chart',select('desk-company',tickers,symbol,'Chart ticker')+bookmark(company),
+        frame('technical-chart',symbol+' chart',{symbol}),
+        `<a class="external" href="${route('updates')}">Price & quarters →</a><button data-expand>Expand</button>`)}
+      ${card('desk-list','Watchlist',frame('watchlist','Watchlist',{symbols:[...new Set([symbol,'FPT','VCB','HPG','VNM','MWG','TCB','VIC','SSI','GAS','MBB'])].slice(0,10).join(',')}),
+        '<button data-saved>Use bookmarks</button>')}
+      ${card('desk-map','Sector heatmap',frame('sector-heatmap','Sector heatmap',{},true),
+        '<button data-map>VN30 members</button>')}
+      ${card('desk-movers','HOSE movers',frame('top-movers','HOSE movers',{},true),
+        select('desk-movers',['Gainers','Losers'],'Gainers','Rank by'))}
+    </div>
+    ${frame('market-status','HOSE session',{},true)}
+    <p class="hint">FireAnt controls quote timing. If a panel is blank, ${external('https://fireant.vn/thi-truong','check FireAnt')} or <a href="${route('financials')}">open saved financial statements →</a></p>
+  </div>`;
+}
+
 function marketUpdates(){
   if(!isBuiltIn())return '<p>Market updates require the bundled VN30 list.</p>';
   const ticker=company.ticker;
   const page='https://fireant.vn/ma-chung-khoan/'+ticker;
   const issuers=[...packagedData.companies].sort((a,b)=>a.ticker.localeCompare(b.ticker));
   const widget=(id,title,balance=false)=>{
-    const params=new URLSearchParams({widget:id,theme:'dark',locale:'en',symbol:ticker});
-    if(balance)params.set('report','BS');
-    const src='https://fireant.vn/embed?'+params;
+    const src=feedURL(id,{symbol:ticker,...(balance?{report:'BS'}:{})});
     return `<article class="feed-card"><div class="feed-head"><h3>${title}</h3>${external(src,'Expand')}</div>
       <div class="feed-frame"><iframe src="${escapeHTML(src)}" title="${ticker} · ${title} from FireAnt" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>`;
   };
@@ -1464,7 +1494,7 @@ function content() {
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+'<p>Cash paid is shown as an outflow. Figures are totals for the reporting entity.</p>';
       return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
       grid(annualRows(company).reverse(),['dividends','financing'])+chart([company],'dividends');
-    case 'market':return (isBuiltIn()?`<div class="tools"><a class="green" href="${route('updates')}">Price & quarters · ${company.ticker} →</a></div>`:'')+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
+    case 'market':return marketBoard()+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
       (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),c.name+' on TradingView')}</article>`):'');
     case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?packagedData.coverageNote:'Custom dataset loaded in this tab.'} Imports replace the current view until reload. Files stay on your device.</p>
       ${isBuiltIn()?`<p>${external(packagedData.membershipUrl,'HOSE · VN30 constituents')} · 28 consolidated reports and two issuer-level filings (LPB and TCX). Figures were transcribed from PDFs, including scans. Check the linked pages before relying on them.</p>`:''}
@@ -1508,7 +1538,11 @@ function search() {
   results(); document.querySelector('#query').focus();
 }
 let stopMotion=()=>{};
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape')root.querySelector('.expanded [data-expand]')?.click();
+});
 function render() {
+  document.body.classList.remove('chart-open');
   if(dialog.open) dialog.close();
   stopMotion();
   root.innerHTML=view==='home'?landing():shell();
@@ -1586,8 +1620,32 @@ document.addEventListener('click',e=>{
   }
   if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}
   const d=el.dataset;
+  if(view==='market'&&isBuiltIn()){
+    if('expand'in d){
+      const wide=el.closest('article').classList.toggle('expanded');
+      el.textContent=wide?'Close':'Expand';
+      document.body.classList.toggle('chart-open',wide);
+      return;
+    }
+    if('map'in d){
+      const card=el.closest('article'), frame=card.querySelector('iframe');
+      const members=el.textContent==='VN30 members';
+      el.textContent=members?'Sector map':'VN30 members';
+      frame.title=card.querySelector('h3').textContent=members?'VN30 members':'Sector heatmap';
+      frame.src=feedURL(members?'index-constituents':'sector-heatmap');
+      return;
+    }
+    if('saved'in d){
+      const symbols=data.companies.map(c=>c.ticker).filter(t=>watch.includes(t));
+      if(!symbols.length)return notify('Bookmark a ticker next to the chart first.');
+      if(!confirm('Show bookmarked tickers on FireAnt? This sends '+symbols.join(', ')+' to FireAnt for quotes.'))return;
+      el.closest('article').querySelector('iframe').src=feedURL('watchlist',{symbols:symbols.join(',')});
+      el.closest('article').querySelector('h3').textContent='Bookmarks';
+      return;
+    }
+  }
   if('feedRefresh'in d){
-    for(const frame of root.querySelectorAll('.feed iframe'))frame.src=frame.src;
+    for(const frame of root.querySelectorAll('.feed iframe,.desk iframe'))frame.src=frame.src;
     notify('Requesting the latest panels from FireAnt…');
     return;
   }
@@ -1666,6 +1724,10 @@ document.addEventListener('change',async({target:el})=>{
       if(file.size>5000000)throw new Error('Maximum file size is 5 MB.');
       return changeData(validateDataset(JSON.parse(await file.text())));
     } catch(err){el.value='';notify(err.message);return;}
+    case 'desk-company':location.hash='#market/'+value;return;
+    case 'desk-movers':
+      el.closest('article').querySelector('iframe').src=feedURL('top-movers',value==='Losers'?{top:'losers'}:{});
+      return;
     case 'feed-company':location.hash='#updates/'+value;return;
     case 'dcf-company':location.hash='#dcf/'+value;return;
     case 'year':year=value===SNAPSHOT?value:Number(value);quarter=false;filter='';break;

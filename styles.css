@@ -878,3 +878,36 @@ td:nth-child(3) .amount-line:after{background:#7391ac}
 .feed-guide summary{color:var(--mint);font-weight:550}
 .feed-head h3{font-variant-numeric:tabular-nums}
 @media(max-width:440px){.feed-card:first-child iframe{height:570px}}
+
+/* Vietnam market workspace */
+.desk-title,.desk-chart h3{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desk-title{margin:2px 0 16px}
+.desk-title small{font:11px var(--digits);letter-spacing:.12em;color:var(--mint)}
+.desk-title h2{font-size:28px;margin:0;letter-spacing:-1px}
+.desk-title p{margin:0 0 0 auto;font-size:13px}
+.desk iframe{display:block;width:100%;border:0;height:505px;background:#10151b}
+.desk>iframe{height:330px;border-radius:8px}
+.desk>iframe[title="Market ticker · FireAnt"]{height:46px}
+.desk-grid{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(475px,1fr);gap:14px;margin:14px 0}
+.desk-card{min-width:0;padding:0;margin:0;overflow:hidden;background:#10151b}
+.desk .feed-head{gap:8px;min-height:60px;padding:10px 13px;flex-wrap:wrap}
+.desk .feed-head h3{margin-right:auto}
+.desk button,.desk select{font-size:12px;padding:7px 10px}
+.desk-chart select{font:500 14px var(--digits);color:var(--mint)}
+.desk-chart h3{gap:0}
+.desk-chart.expanded{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;border-radius:0}
+.desk-scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#405361 transparent}
+.desk-scroll iframe{min-width:465px}
+.desk-map iframe{min-width:760px}
+.desk-chart.expanded .desk-scroll{flex:1}
+.desk-chart.expanded iframe{height:100%}
+.chart-open{overflow:hidden}
+@media(max-width:1110px){.desk-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .desk-title p{order:3;width:100%}
+ .desk-title button{margin-left:auto}
+ .desk .feed-head{padding:8px;gap:5px}
+ .desk .feed-head a{font-size:11px}
+ .desk button,.desk select{padding:7px}
+ .desk-chart iframe{height:345px}
+}

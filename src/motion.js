@@ -459,7 +459,7 @@ function landing(){
           <h1><span>See the</span> <em>signal</em><br><span>beneath</span> <span>the noise.</span></h1>
           <p>Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.</p>
           <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
-          <a class="terminal-button" data-launch href="#financials">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
+          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
         </div>
         <div class="visual">
           <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>Simulation · USD</span></div>
@@ -477,7 +477,7 @@ function landing(){
       </div>
     </div></section>
     ${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
-    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#financials">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
+    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#market/FPT">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
   </div>`;
 }
 

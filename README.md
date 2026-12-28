@@ -1,6 +1,6 @@
 # FinSight
 
-[Launch the terminal](https://definitelynotcrizoh-svg.github.io/fin-sight/#financials) · [Explore the homepage](https://definitelynotcrizoh-svg.github.io/fin-sight/)
+[Launch the terminal](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT) · [Explore the homepage](https://definitelynotcrizoh-svg.github.io/fin-sight/)
 
 FinSight is an independent financial intelligence project founded by Chris Lam. The homepage features an interactive portfolio demonstration. The terminal lets you research Vietnamese listed companies.
 
@@ -27,6 +27,10 @@ The [September 2026 snapshot](docs/VN30.md) covers 30 companies in the July HOSE
 The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. The archive is a fixed snapshot. For current provider data, use **Price & quarters**. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
 
 ## Price & quarters
+
+**Open terminal** launches [Live Market](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT). Select a ticker for its candlestick chart, use **Expand** for the full window, or open **Price & quarters** for filings summaries. Scroll sideways inside wide panels on phones. The sector heatmap covers industries. Choose **VN30 members** for the separate index table. The HOSE movers panel switches between gainers and losers. FireAnt supplies session status and updates. Reduced motion hides the moving tape.
+
+The default watchlist shows a sample of companies with the selected ticker first. **Use bookmarks** asks before sending bookmarked symbols to FireAnt for that view. Changing the chart ticker resets the list. Importing custom data disables the market widgets.
 
 Open [FPT’s market view](https://definitelynotcrizoh-svg.github.io/fin-sight/#updates/FPT) or select **Price & quarters** in the terminal. Choose a ticker to load the latest price panel and rolling quarterly income statement and balance sheet summaries. **Refresh** reloads the three panels. The displayed reporting dates depend on FireAnt’s coverage. Prices may be delayed. See [FireAnt’s units guide](https://help.fireant.vn/fireant-web/cong-cu/bang-gia/doc-bang-gia/).
 
