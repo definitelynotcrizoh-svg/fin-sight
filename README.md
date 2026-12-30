@@ -77,6 +77,14 @@ All 15 companies go through one set of rules. Most banks come out above their pr
 
 [All 30 companies](https://definitelynotcrizoh-svg.github.io/fin-sight/#values) in one table: estimated value per share, share price and the gap between them. It opens in alphabetical order and shows the backtest results below the table, because a value above the price is not a reason to buy. The values come from the same functions as each company's own tab and always use the starting assumptions. **Export CSV** saves the rows on screen. The code is in `src/board.js`.
 
+## Visitor counts
+
+Counting is **off** until a [GoatCounter](https://www.goatcounter.com/) site code is entered as `statsCode` in `src/stats.js`. Then run `node scripts/build.mjs`. Only the public address counts, so if the site moves to its own domain, change `statsHost` too.
+
+It counts the pages opened and, once per visit, whether a tour was finished or skipped, a slider moved, a CSV exported or a sign-up message prepared. Typed numbers, notes, searches, names and imported files are never sent. It uses no cookies or third-party script and respects the browser's Global Privacy Control and Do Not Track settings. When counting is on, the Guide shows a privacy note with a button to opt out, which also keeps your own visits out of the numbers.
+
+Share links as `?utm_source=ig&utm_campaign=ep5` before the `#` to see which post brought people in.
+
 ## Opening page
 
 The opening scene shows a pill of stone blocks with gold light behind the seams. The labels on it are real Q3 2026 net profit growth figures. Scrolling breaks the stone, and the blocks land as the DCF model in three steps. One block stands for VND 2,000 billion. Scroll, or select **Forecast**, **Discount** or **Value**.
@@ -148,6 +156,7 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
 src/banks.js           Model and starting rules for banks and brokers
+src/stats.js           Visitor counts, off until a site code is added
 src/plain.js           One plain sentence that explains each value
 src/tour.js            Terminal and slider tours: their stops, text and placement
 src/board.js           Rows and export for the Valuations page
@@ -160,6 +169,7 @@ bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
+test/stats.test.js     What a visitor count may contain
 test/plain.test.js     Sentences for all 30 companies and unusual inputs
 test/tour.test.js      Tour stops, languages and page targets
 test/board.test.js     Valuations page rows, order and export

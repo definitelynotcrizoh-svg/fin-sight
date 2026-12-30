@@ -1,5 +1,6 @@
 import { cashGap, startingPoint } from './valuation.js';
 import { endTour, modelStops, refreshTour, startTour, tourOpen, tourSteps } from './tour.js';
+import { countAction, countPage, refuseStats, statsCode, statsPath, statsRefused } from './stats.js';
 import { plainBank, plainDCF } from './plain.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
@@ -144,6 +145,7 @@ function bookmark(c) {
   const saved=watch.includes(c.ticker);
   return `<button class="plain ${saved?'saved':''}" data-watch="${c.ticker}" aria-pressed="${saved}" title="${saved?say('Remove from watchlist','Bỏ theo dõi'):say('Add to watchlist','Thêm vào theo dõi')}" aria-label="${say('Bookmark','Theo dõi')} ${c.ticker}">${icon('watchlist')}</button>`;
 }
+const privacyLink=()=>statsCode?` <a href="#methodology">${say('Privacy','Quyền riêng tư')}</a>`:'';
 function shell() {
   const analysis=Object.hasOwn(companyViews,view);
   const isQuarter=interim()&&quarter&&view==='financials'&&statement==='Income Statement';
@@ -163,7 +165,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${say(`${interim()?'Q3 2026':'FY'+r.year} filings`,`Tài liệu ${when(interim()?'Q3 2026':'FY'+r.year).toLowerCase()}`)} &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="${say('Company research','Phân tích doanh nghiệp')}">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${tell(t)}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a> ${say('Educational use only','Chỉ dùng để học tập')}</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a>${privacyLink()} ${say('Educational use only','Chỉ dùng để học tập')}</footer>
     </main></div>`;
 }
 // Each language names itself, so it can be found from either side.
@@ -487,7 +489,7 @@ function content() {
       <p>Với 9T 2026, kết quả kinh doanh và dòng tiền tính từ tháng 1 đến tháng 9. Quý 3 tính từ tháng 7 đến tháng 9. Cả hai được so với cùng kỳ 2025. Bảng cân đối so 30/9/2026 với 31/12/2025. ROE và ROA chín tháng dùng số bình quân của hai mốc đó và chưa quy đổi theo năm. Ngân hàng dùng thu nhập lãi thuần, công ty chứng khoán dùng doanh thu hoạt động, các doanh nghiệp khác dùng doanh thu thuần. Nên so sánh những doanh nghiệp giống nhau.</p>
       <p>ROE và ROA cả năm dùng số dư cuối hai năm liên tiếp. Thiếu số gốc hoặc mẫu số không dương sẽ hiện dấu gạch ngang. Đơn vị hiển thị chỉ thay đổi cách viết số. Số đầu vào làm tròn đến tỷ đồng.</p>`)}
       ${join(Object.entries(formulas),([k,f])=>`<article><b>${tell(titles[k])}</b> &nbsp; ${tell(f)}</article>`)}
-      <p>${say('Use the figures for historical analysis. Compare sectors with care.','Dùng số liệu để phân tích quá khứ. Cẩn thận khi so sánh khác ngành.')} ${external(repo,say('Project source','Mã nguồn dự án'))}</p>`;
+      <p>${say('Use the figures for historical analysis. Compare sectors with care.','Dùng số liệu để phân tích quá khứ. Cẩn thận khi so sánh khác ngành.')} ${external(repo,say('Project source','Mã nguồn dự án'))}</p>${privacyNote()}`;
   }
 }
 function modal(html) {
@@ -560,9 +562,20 @@ function openTour(name){
       toured[name]=finished?'done':'skipped';
       try{localStorage.setItem('fs:tour-'+name,toured[name]);}catch{/* It then shows again next time. */}
     }
+    act(`tour-${name}-${finished?'done':'skipped'}`);
     touredAt=location.hash;
     root.querySelector('.rail .active')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
   }});
+}
+// Imported files are private, so nothing is counted while one is open.
+const act=name=>{if(isBuiltIn())countAction(name);};
+function privacyNote(){
+  if(!statsCode)return '';
+  const off=statsRefused();
+  return `<article id="privacy"><h3>${say('Privacy and visitor counts','Quyền riêng tư và lượt truy cập')}</h3>
+    <p>${say('FinSight counts which pages are opened and whether the tours, sliders, CSV export and sign-up message are used. The count includes your country, browser, device type, screen width, language and the site you came from. It uses no cookies. Your IP address is held in memory for up to 8 hours so that you are not counted twice, and it is not stored.','FinSight đếm những trang được mở và việc sử dụng hướng dẫn, thanh trượt, xuất CSV và tin nhắn đăng ký. Số liệu gồm quốc gia, trình duyệt, loại thiết bị, độ rộng màn hình, ngôn ngữ và trang web dẫn bạn đến đây. Không dùng cookie. Địa chỉ IP chỉ nằm trong bộ nhớ tối đa 8 giờ để tránh đếm trùng và không được lưu lại.')}</p>
+    <p>${say('Numbers you type, notes, searches, names and imported files are never sent. The counts are kept by','Số bạn nhập, ghi chú, nội dung tìm kiếm, tên và tệp nhập vào không bao giờ được gửi đi. Số liệu do')} ${external('https://www.goatcounter.com/help/privacy','GoatCounter')} ${say('on servers in Finland and Germany. Live market panels load directly from FireAnt, which has its own rules.','lưu trên máy chủ ở Phần Lan và Đức. Các bảng thị trường trực tiếp tải từ FireAnt và theo quy định riêng của họ.')}</p>
+    <button data-count="${off?'on':'off'}">${off?say('Count this browser again','Đếm lại trình duyệt này'):say('Do not count this browser','Không đếm trình duyệt này')}</button></article>`;
 }
 function tourVisit(){
   if(view==='home'||(tourOpen()&&touring==='model'&&!onModel()))return endTour();
@@ -594,6 +607,7 @@ function navigate() {
   render();
   if(view==='home'&&homeAnchors.includes('#'+key)) (document.getElementById(key)||root).scrollIntoView();
   else window.scrollTo(0,0);
+  if(isBuiltIn())countPage(statsPath(view,Object.hasOwn(companyViews,view)?company.ticker:''));
 }
 function filterRows() {
   let count=0;
@@ -675,6 +689,10 @@ document.addEventListener('click',e=>{
   if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
   if(d.tour)return openTour(d.tour);
+  if(d.count){
+    if(refuseStats(d.count==='off')){render();root.querySelector('[data-count]')?.focus({preventScroll:true});}
+    return notify(statsRefused()?say('This browser is no longer counted.','Trình duyệt này không còn được đếm.'):d.count==='off'?say('Your browser did not save this choice.','Trình duyệt không lưu được lựa chọn này.'):say('This browser is counted again.','Trình duyệt này được đếm lại.'));
+  }
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
   if('chart'in d) {
@@ -694,6 +712,7 @@ document.addEventListener('click',e=>{
     render();return root.querySelector(`[data-board-sort="${boardKey}"]`)?.focus({preventScroll:true});
   }
   if('export'in d) {
+    act('csv');
     if(view==='values'&&isBuiltIn())return download('valuations.csv',boardCSV(boardRows(),packagedValuation.priceDate),'text/csv;charset=utf-8');
     if(['dcf','value'].includes(view)){
       if(document.querySelector('#dcf-result [role=alert]'))return notify(say('Check the valuation inputs before exporting.','Kiểm tra lại số liệu định giá trước khi xuất.'));
@@ -734,6 +753,7 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('input',({target:el})=>{
+  if(el.dataset.dcfRange||el.dataset.dcf)act(view==='value'?'slider-bank':'slider-dcf');
   if(el.dataset.dcfRange){document.querySelector(`[data-dcf="${el.dataset.dcfRange}"]`).value=el.value;return updateValuation();}
   if(el.dataset.dcf)return updateValuation();
   if(el.id==='query')results(el.value);
@@ -746,6 +766,7 @@ document.addEventListener('input',({target:el})=>{
   if(['rate','margin'].includes(el.id))project();
 });
 document.addEventListener('submit',e=>{
+  if(e.target.id==='request')act('signup-message');
   if(e.target.id!=='criteria')return;
   e.preventDefault();threshold=document.querySelector('#threshold').value;render();
 });

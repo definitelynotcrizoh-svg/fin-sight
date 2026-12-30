@@ -353,7 +353,7 @@ function landing(){
     <footer class="finale"><div class="dust"><canvas aria-hidden="true"></canvas></div><div class="frame">
       <nav aria-label="${say('Explore FinSight','Khám phá FinSight')}"><a data-launch data-dust="candles" href="#market/FPT">${say('Terminal','Ứng dụng')}</a><a data-launch data-dust="towers" href="#dcf/VNM">${say('DCF model','Mô hình DCF')}</a><a data-dust="code" href="${repo}">GitHub</a><a data-dust="up" href="#home">${say('Back to top','Về đầu trang')}</a></nav>
       <a href="#home" class="brand">${logoImage}</a>
-      <small>${say(`© 2026 FinSight. Founded by Chris Lam.`,`© 2026 FinSight. Sáng lập bởi Chris Lam.`)}</small></div></footer>
+      <small>${say(`© 2026 FinSight. Founded by Chris Lam.`,`© 2026 FinSight. Sáng lập bởi Chris Lam.`)}${privacyLink()}</small></div></footer>
   </div>`;
 }
 
