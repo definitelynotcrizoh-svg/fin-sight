@@ -1220,7 +1220,7 @@ function updateBank(){
   get('#dcf-error').innerHTML='';live.hidden=false;
   dcfDrafts.set(company.ticker,inputs);
   const {book,cost,laterRoe,shares,price}=inputs, {forecast,explicitPV,laterPV,value,perShare}=model, extra=explicitPV+laterPV;
-  get('#dcf-plain').textContent=plainBank(tell(company.name),inputs,model);
+  get('#dcf-plain').textContent=plainBank(company.ticker,inputs,model);
   const total=get('#dcf-value');
   countTotal(total,Number(total.textContent.replace(/[.,]/g,'')||0),value);
   const owned=shares==null?say('Not set','Chưa nhập'):value<0?say('Below zero','Dưới 0'):num(perShare);
