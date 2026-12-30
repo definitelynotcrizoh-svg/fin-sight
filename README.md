@@ -44,7 +44,7 @@ The [FireAnt Widget Builder](https://fireant.vn/widgets/builder) supplies the if
 
 ## Five-year discounted cash flow model
 
-[Open the Vinamilk example](https://definitelynotcrizoh-svg.github.io/fin-sight/?v=5#dcf/VNM). Select any of the 15 non-financial issuers in the September snapshot. Banks and securities firms require different valuation assumptions.
+[Open the Vinamilk example](https://definitelynotcrizoh-svg.github.io/fin-sight/?v=5#dcf/VNM). Select any of the 15 non-financial issuers in the September snapshot. Banks and securities firms have [their own model](#bank-valuation).
 
 Drag a slider or type in its box. The total stays in view, and **Where the value comes from** shows how each year and the terminal value add up. Select a bar for its calculation.
 
@@ -62,6 +62,12 @@ The tab opens with starting values worked out from each company's own filings. E
 The rules were also run on filings from 2023 to 2026 and compared with later prices. The typical value was 43% away from the price that day, and a value above the price did not reliably lead to a better return. Each company's own results are at the bottom of its DCF tab. See [the backtest](docs/BACKTEST.md).
 
 A note marks companies whose past sales, profit or cash flow swing too much for these rules to be reliable. Treat those as a place to start. The results are calculations for study, not advice to buy or sell. The rules are in `src/valuation.js`, the figures in `data/valuation.json` and the sources in the [data notes](docs/DATA.md).
+
+## Bank valuation
+
+Select a bank, SSI or TCX and open **Valuation**. The model starts from shareholders' equity and adds the profit it earns above the return shareholders require. It works like the DCF tab: sliders, a value chart, a sensitivity grid, page links and CSV export. **What the share price assumes** shows the later return on equity that would match the price.
+
+All 15 companies go through one set of rules. They have not been tested on past filings, and most banks come out above their price. See [the bank model](docs/BANKS.md) for the rules, results and limits.
 
 ## Opening page
 
@@ -132,8 +138,10 @@ vendor/                Animation libraries and their licences
 src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
+src/banks.js           Model and starting rules for banks and brokers
 data/financials.json   Sourced historical company data
 data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
+data/banks.json        Equity, profit, shares and prices for banks and brokers
 bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations

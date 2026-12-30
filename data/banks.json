@@ -1,0 +1,795 @@
+{
+ "asOf": "2026-09-30",
+ "unit": "VND billion",
+ "sharesUnit": "million",
+ "priceDate": "2026-12-29",
+ "companies": {
+  "ACB": {
+   "equity": {
+    "value": 104013,
+    "page": 4
+   },
+   "minority": {
+    "value": 0,
+    "page": 4
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 16790
+    },
+    {
+     "period": "FY 2025",
+     "value": 15625
+    },
+    {
+     "period": "9M 2026",
+     "value": 13312,
+     "page": 6
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 70956
+    },
+    {
+     "date": "Dec 2024",
+     "value": 83462
+    },
+    {
+     "date": "Dec 2025",
+     "value": 94520
+    },
+    {
+     "date": "Sep 2026",
+     "value": 104013
+    }
+   ],
+   "shares": 5804.422,
+   "filedShares": 5804.422,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 19000
+  },
+  "BID": {
+   "equity": {
+    "value": 203020,
+    "page": 5
+   },
+   "minority": {
+    "value": 5857,
+    "page": 5
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 25140
+    },
+    {
+     "period": "FY 2025",
+     "value": 29904
+    },
+    {
+     "period": "9M 2026",
+     "value": 23278,
+     "page": 7
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 117951
+    },
+    {
+     "date": "Dec 2024",
+     "value": 139677
+    },
+    {
+     "date": "Dec 2025",
+     "value": 167990
+    },
+    {
+     "date": "Sep 2026",
+     "value": 197163
+    }
+   ],
+   "shares": 9175.44,
+   "filedShares": 7778.23,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 23050,
+   "notes": {
+    "shares": "Includes the 18% bonus shares of December 2026."
+   }
+  },
+  "CTG": {
+   "equity": {
+    "value": 207466,
+    "page": 5
+   },
+   "minority": {
+    "value": 1294,
+    "page": 5
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 25348
+    },
+    {
+     "period": "FY 2025",
+     "value": 34604
+    },
+    {
+     "period": "9M 2026",
+     "value": 31492,
+     "page": 8
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 125011
+    },
+    {
+     "date": "Dec 2024",
+     "value": 147534
+    },
+    {
+     "date": "Dec 2025",
+     "value": 178449
+    },
+    {
+     "date": "Sep 2026",
+     "value": 206172
+    }
+   ],
+   "shares": 7766.945,
+   "filedShares": 7766.945,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 27850
+  },
+  "HDB": {
+   "equity": {
+    "value": 94304,
+    "page": 4
+   },
+   "minority": {
+    "value": 4593,
+    "page": 4
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 12763
+    },
+    {
+     "period": "FY 2025",
+     "value": 16524
+    },
+    {
+     "period": "9M 2026",
+     "value": 14177,
+     "page": 6
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 42537
+    },
+    {
+     "date": "Dec 2024",
+     "value": 54491
+    },
+    {
+     "date": "Dec 2025",
+     "value": 75570
+    },
+    {
+     "date": "Sep 2026",
+     "value": 89711
+    }
+   ],
+   "shares": 6506.859,
+   "filedShares": 5005.276,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 20250,
+   "notes": {
+    "shares": "Includes the 30% bonus shares of October 2026. Convertible bonds are not counted."
+   }
+  },
+  "LPB": {
+   "equity": {
+    "value": 46592,
+    "page": 4
+   },
+   "minority": {
+    "value": 0,
+    "page": 4
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 9721
+    },
+    {
+     "period": "FY 2025",
+     "value": 11422
+    },
+    {
+     "period": "9M 2026",
+     "value": 8361,
+     "page": 7
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 34117
+    },
+    {
+     "date": "Dec 2024",
+     "value": 43338
+    },
+    {
+     "date": "Dec 2025",
+     "value": 47192
+    },
+    {
+     "date": "Sep 2026",
+     "value": 46592
+    }
+   ],
+   "shares": 2987.282,
+   "filedShares": 2987.282,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 31550,
+   "notes": {
+    "text": "The filing covers the bank alone."
+   }
+  },
+  "MBB": {
+   "equity": {
+    "value": 164142,
+    "page": 4
+   },
+   "minority": {
+    "value": 7125,
+    "page": 4
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 22634
+    },
+    {
+     "period": "FY 2025",
+     "value": 26779
+    },
+    {
+     "period": "9M 2026",
+     "value": 23784,
+     "page": 6
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 92738
+    },
+    {
+     "date": "Dec 2024",
+     "value": 112149
+    },
+    {
+     "date": "Dec 2025",
+     "value": 136136
+    },
+    {
+     "date": "Sep 2026",
+     "value": 157017
+    }
+   ],
+   "shares": 10268.631,
+   "filedShares": 10068.75,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 16950,
+   "since": [
+    {
+     "text": "199.9 million shares sold privately, after costs",
+     "value": 3016,
+     "url": "https://www.tinnhanhchungkhoan.vn/mb-phan-phoi-gan-het-200-trieu-co-phieu-thu-hon-3016-ty-dong-post402889.html"
+    }
+   ]
+  },
+  "SHB": {
+   "equity": {
+    "value": 79200,
+    "page": 5
+   },
+   "minority": {
+    "value": 0,
+    "page": 5
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 9322
+    },
+    {
+     "period": "FY 2025",
+     "value": 11960
+    },
+    {
+     "period": "9M 2026",
+     "value": 11447,
+     "page": 7
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 50098
+    },
+    {
+     "date": "Dec 2024",
+     "value": 58067
+    },
+    {
+     "date": "Dec 2025",
+     "value": 68131
+    },
+    {
+     "date": "Sep 2026",
+     "value": 79200
+    }
+   ],
+   "shares": 5322.307,
+   "filedShares": 4594.2,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 9320,
+   "since": [
+    {
+     "text": "459.3 million shares sold to shareholders at VND 12,500",
+     "value": 5742,
+     "url": "https://vtv.vn/shb-nang-von-dieu-le-len-53228-ty-dong-100261211150958641.htm"
+    },
+    {
+     "text": "200 million shares sold privately, after costs",
+     "value": 3300,
+     "url": "https://antt.nguoiduatin.vn/shb-tang-von-dieu-le-vuot-47900-ty-dong-sau-dot-chao-ban-co-phieu-205260428100216149.htm"
+    },
+    {
+     "text": "69.2 million shares sold to staff",
+     "value": 692,
+     "url": "https://index.vn/tin-tuc/shb-dieu-chinh-ket-qua-esop-hoan-tra-gan-214-ty-dong-cho-nguoi-lao-dong"
+    },
+    {
+     "text": "Cash dividend of VND 600 a share, 29 December",
+     "value": -3193,
+     "url": "https://www.vietnam.vn/shb-huy-dong-lien-tiep-1-800-ty-dong-trai-phieu-rieng-le-chot-lich-chi-khoang-3-193-ty-dong-tra-co-tuc"
+    }
+   ]
+  },
+  "SSB": {
+   "equity": {
+    "value": 43249,
+    "page": 7
+   },
+   "minority": {
+    "value": 0,
+    "page": 7
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 4816
+    },
+    {
+     "period": "FY 2025",
+     "value": 5510
+    },
+    {
+     "period": "9M 2026",
+     "value": 3154,
+     "page": 9
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 30297
+    },
+    {
+     "date": "Dec 2024",
+     "value": 35003
+    },
+    {
+     "date": "Dec 2025",
+     "value": 40373
+    },
+    {
+     "date": "Sep 2026",
+     "value": 43249
+    }
+   ],
+   "shares": 3468.8,
+   "filedShares": 3428.8,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 14350,
+   "since": [
+    {
+     "text": "40 million shares sold to staff",
+     "value": 400,
+     "url": "https://antt.nguoiduatin.vn/seabank-chot-ngay-phat-hanh-co-phieu-esop-cho-684-can-bo-nhan-vien-205260723193620158.htm"
+    }
+   ],
+   "notes": {
+    "text": "Profit in 2025 included a large one-off gain from selling an investment."
+   }
+  },
+  "SSI": {
+   "equity": {
+    "value": 39352,
+    "page": 6
+   },
+   "minority": {
+    "value": 231,
+    "page": 6
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 2835
+    },
+    {
+     "period": "FY 2025",
+     "value": 4106
+    },
+    {
+     "period": "9M 2026",
+     "value": 3634,
+     "page": 13
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 23100
+    },
+    {
+     "date": "Dec 2024",
+     "value": 26676
+    },
+    {
+     "date": "Dec 2025",
+     "value": 31936
+    },
+    {
+     "date": "Sep 2026",
+     "value": 39121
+    }
+   ],
+   "shares": 3000.501,
+   "filedShares": 3003.294,
+   "industry": "Brokerage & Investment Banking",
+   "beta": 1.17,
+   "price": 16650
+  },
+  "STB": {
+   "equity": {
+    "value": 64137,
+    "page": 4
+   },
+   "minority": {
+    "value": 0,
+    "page": 4
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 10087
+    },
+    {
+     "period": "FY 2025",
+     "value": 5939
+    },
+    {
+     "period": "9M 2026",
+     "value": 4278,
+     "page": 5
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 45734
+    },
+    {
+     "date": "Dec 2024",
+     "value": 54972
+    },
+    {
+     "date": "Dec 2025",
+     "value": 59867
+    },
+    {
+     "date": "Sep 2026",
+     "value": 64137
+    }
+   ],
+   "shares": 1885.216,
+   "filedShares": 1885.216,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 66100
+  },
+  "TCB": {
+   "equity": {
+    "value": 197325,
+    "page": 8
+   },
+   "minority": {
+    "value": 10238,
+    "page": 8
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 21523
+    },
+    {
+     "period": "FY 2025",
+     "value": 25290
+    },
+    {
+     "period": "9M 2026",
+     "value": 21964,
+     "page": 10
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 128982
+    },
+    {
+     "date": "Dec 2024",
+     "value": 145419
+    },
+    {
+     "date": "Dec 2025",
+     "value": 170045
+    },
+    {
+     "date": "Sep 2026",
+     "value": 187087
+    }
+   ],
+   "shares": 10659.001,
+   "filedShares": 7086.24,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 18150,
+   "since": [
+    {
+     "text": "29.6 million shares sold to staff",
+     "value": 296,
+     "url": "https://www.tinnhanhchungkhoan.vn/techcombank-tcb-411-nhan-vien-chi-gan-2965-ty-dong-mua-co-phieu-esop-voi-gia-10000-dongco-phieu-post403308.html"
+    }
+   ],
+   "notes": {
+    "shares": "Includes the 50% bonus shares of October 2026."
+   }
+  },
+  "TCX": {
+   "equity": {
+    "value": 47406,
+    "page": 11
+   },
+   "minority": {
+    "value": 0,
+    "page": 11
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 3850
+    },
+    {
+     "period": "FY 2025",
+     "value": 5683
+    },
+    {
+     "period": "9M 2026",
+     "value": 4587,
+     "page": 16
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 23630
+    },
+    {
+     "date": "Dec 2024",
+     "value": 26297
+    },
+    {
+     "date": "Dec 2025",
+     "value": 44100
+    },
+    {
+     "date": "Sep 2026",
+     "value": 47406
+    }
+   ],
+   "shares": 3329.34,
+   "filedShares": 3329.34,
+   "industry": "Brokerage & Investment Banking",
+   "beta": 1.17,
+   "price": 22900,
+   "notes": {
+    "text": "The filing covers the company alone."
+   }
+  },
+  "VCB": {
+   "equity": {
+    "value": 253761,
+    "page": 17
+   },
+   "minority": {
+    "value": 92,
+    "page": 17
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 33831
+    },
+    {
+     "period": "FY 2025",
+     "value": 35178
+    },
+    {
+     "period": "9M 2026",
+     "value": 33032,
+     "page": 20
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 164919
+    },
+    {
+     "date": "Dec 2024",
+     "value": 196113
+    },
+    {
+     "date": "Dec 2025",
+     "value": 224487
+    },
+    {
+     "date": "Sep 2026",
+     "value": 253669
+    }
+   ],
+   "shares": 8355.675,
+   "filedShares": 8355.675,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 44500
+  },
+  "VIB": {
+   "equity": {
+    "value": 49766,
+    "page": 9
+   },
+   "minority": {
+    "value": 0,
+    "page": 9
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 7204
+    },
+    {
+     "period": "FY 2025",
+     "value": 7285
+    },
+    {
+     "period": "9M 2026",
+     "value": 6071,
+     "page": 12
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 37940
+    },
+    {
+     "date": "Dec 2024",
+     "value": 41862
+    },
+    {
+     "date": "Dec 2025",
+     "value": 46905
+    },
+    {
+     "date": "Sep 2026",
+     "value": 49766
+    }
+   ],
+   "shares": 3735.386,
+   "filedShares": 3404.006,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 13450,
+   "notes": {
+    "shares": "Includes the 9.5% bonus shares and staff shares registered after September 2026."
+   }
+  },
+  "VPB": {
+   "equity": {
+    "value": 200078,
+    "page": 6
+   },
+   "minority": {
+    "value": 13115,
+    "page": 6
+   },
+   "profits": [
+    {
+     "period": "FY 2024",
+     "value": 15779
+    },
+    {
+     "period": "FY 2025",
+     "value": 23990
+    },
+    {
+     "period": "9M 2026",
+     "value": 23227,
+     "page": 8
+    }
+   ],
+   "books": [
+    {
+     "date": "Dec 2023",
+     "value": 134631
+    },
+    {
+     "date": "Dec 2024",
+     "value": 141905
+    },
+    {
+     "date": "Dec 2025",
+     "value": 167903
+    },
+    {
+     "date": "Sep 2026",
+     "value": 186963
+    }
+   ],
+   "shares": 10000.0,
+   "filedShares": 7933.924,
+   "industry": "Bank (Money Center)",
+   "beta": 0.76,
+   "price": 18150,
+   "notes": {
+    "shares": "Includes the 26% bonus shares registered in October 2026."
+   }
+  }
+ }
+}

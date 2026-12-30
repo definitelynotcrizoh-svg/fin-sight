@@ -21,6 +21,7 @@ test('every label and data string has Vietnamese',async()=>{
   }
   const valuation=JSON.parse(await read('data/valuation.json')), data=JSON.parse(await read('data/financials.json'));
   for(const row of Object.values(valuation.companies)){need(row.industry);need(row.notes?.text);need(row.notes?.shares);}
+  for(const row of Object.values(JSON.parse(await read('data/banks.json')).companies)){need(row.industry);need(row.notes?.text);need(row.notes?.shares);for(const s of row.since??[])need(s.text);}
   for(const c of data.companies){need(c.sector);for(const r of c.records??[])for(const s of r.sources??[])need(s.label);}
   need(data.coverageNote);
   // ROE-style initials and brand names read the same in both languages.

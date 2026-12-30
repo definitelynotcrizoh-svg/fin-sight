@@ -27,6 +27,7 @@ How can an accessible web application turn published financial statements from V
 - Explain the question and why you chose the Vietnamese market.
 - Open Compare and select 9M 2026. Search for VCB and open Financials. Switch from nine-month earnings to Q3 and explain why those figures cannot be added together.
 - Open Balance Sheet. Explain why assets use a date while profit covers a period. Show the original PDF page.
+- Open Valuation for a bank, set both returns on equity to the required return and explain why the value equals equity today.
 - Filter the screener to Banking. Explain why a bank's interest income differs from a manufacturer's sales.
 - Search for FPT. Explain the change in consolidation scope, then select Annual archive and follow FY2025 net revenue to PDF page 12.
 - In Ratios, select 28.27% for return on equity. Trace net profit and both equity balances.

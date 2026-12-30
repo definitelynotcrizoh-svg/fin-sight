@@ -548,6 +548,13 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 .step.whole i{background:linear-gradient(#f3eddf 0 calc(100% - var(--early,30%)),var(--panel) calc(100% - var(--early,30%)) calc(100% - var(--early,30%) + 3px),var(--gold) 0)}
 .step:is(:hover,:focus) i{filter:brightness(1.18)}
 .step:is(:hover,:focus){color:var(--ink)}
+.value-bridge .scroll{max-height:none}
+.step-plot.four{grid-template-columns:repeat(4,1fr)}
+.step.whole.plain i{background:var(--gold)}
+.step.loss i{background:repeating-linear-gradient(-45deg,#f3eddf 0 4px,#8a8068 4px 8px)}
+.price-view{margin:20px 0}
+.price-view h3{margin:0 0 8px!important}
+.price-view p{margin:0;line-height:1.55}
 #step-note{min-height:1.5em;color:var(--ink);font-size:14px}
 .dcf-bar{background:linear-gradient(to right,#ffd42a33 var(--bar),transparent var(--bar))}
 .dcf td,.dcf th{font-size:14px;padding:10px 12px}

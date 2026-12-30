@@ -105,7 +105,7 @@ export function analyze(company, year) {
   return { ...row, ...metrics(row, previous) };
 }
 
-function csvCell(value) {
+export function csvCell(value) {
   let text = String(value ?? '');
   // Text beginning with spreadsheet formula characters is exported as literal text.
   if (typeof value === 'string' && /^[\s]*[=+\-@]/.test(text)) text = "'" + text;
