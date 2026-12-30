@@ -137,6 +137,7 @@ src/effects.js         Shared motion: headings, counting numbers, menus and dial
 styles.css             Shared colours and terminal design
 home.css               Homepage design
 logo.svg, favicon.svg  Brand marks
+preview.jpg            Picture shown when the site link is shared (1200 × 630)
 skyline.svg            Still skyline shown when 3D is unavailable
 fonts/                 Inter Tight and JetBrains Mono, with Vietnamese characters
 vendor/                Animation libraries and their licences
