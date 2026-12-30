@@ -15,9 +15,15 @@ How can an accessible web application turn published financial statements from V
 7. **Testing:** check expected outputs and difficult cases without needing a browser.
 8. **Git:** commit a small, reviewed change; use a branch and pull request for a new feature.
 9. **Build step:** `node scripts/build.mjs` combines the source and JSON into `bundle.js`, so opening the HTML directly works without module or fetch restrictions.
+10. **Motion:** `src/motion.js` turns the DCF result into the opening story, `src/blocks.js` builds it from 3D blocks, `src/particles.js` draws the closing scene and `src/effects.js` holds the shared animation. The figures come from `src/finance.js`, so the animation never sets a number.
+11. **Valuation:** `src/valuation.js` turns each company's filed figures in `data/valuation.json` into starting assumptions, using one set of rules. `src/finance.js` then discounts the cash flows, subtracts claims and divides by shares.
+12. **Two languages:** `src/language.js` holds the current language, the word list and date names. `say()` picks between two sentences and `tell()` looks up a label. English names stay as keys in the code.
+13. **Backtest:** `scripts/backtest.mjs` runs the valuation rules on past filings. [The write-up](BACKTEST.md) explains why the result does not support picking stocks with the model.
 
 ## Five-minute demo
 
+- Scroll the opening scene. Explain why year five shrinks more than year one, and why most of the value comes from the terminal value.
+- Open DCF valuation, drag the cost of capital and explain why the total moves the other way.
 - Explain the question and why you chose the Vietnamese market.
 - Open Compare and select 9M 2026. Search for VCB and open Financials. Switch from nine-month earnings to Q3 and explain why those figures cannot be added together.
 - Open Balance Sheet. Explain why assets use a date while profit covers a period. Show the original PDF page.
@@ -43,7 +49,6 @@ Problem and intended users; requirements; source selection; data model; applicat
 | --- | --- | --- |
 | Extend the archive | Reading reports and JSON | Add a fourth issuer's annual figures and check every source link |
 | Add 2022 | Comparative data and averages | FY2023 growth/ROA/ROE become available |
-| Vietnamese labels | UI copy and locale formatting | Language switch covers controls, formulas and number display |
 | Same-industry peers | Analytical comparability | Add the median of an industry to the screener |
 | Backend service | Python, HTTP and SQLite | A documented read-only endpoint serves reviewed company data |
 | Automated ingestion | Provider integration and validation | A permitted provider updates a staging dataset for review |

@@ -2,6 +2,90 @@
 (function () {
 "use strict";
 const packagedData = {"schemaVersion":2,"unit":"VND billion","accountingBasis":"VAS","period":"2026-09-30","membershipUrl":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2479382/15072026%20CBTT%20-%20Danh%20muc%20thanh%20phan%20HOSE-Index%20thang%207.2026.pdf#page=1","coverageNote":"VN30 · July 2026 HOSE review. All 30 issuers have September 2026 filings. Full-year history covers FPT, VNM and HPG for FY2023–FY2025. Amounts are rounded to VND billions.","companies":[{"ticker":"FPT","name":"FPT Corporation","sector":"Technology & telecom","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2508914/20261028%20-%20FPT%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf","lines":{"assets":{"value":75329,"prior":88142,"page":4},"liabilities":{"value":31290,"prior":44394,"page":5},"equity":{"value":44039,"prior":43748,"page":6},"currentAssets":{"value":45977,"prior":58137,"page":3},"currentLiabilities":{"value":27787,"prior":41525,"page":5},"cash":{"value":7377,"prior":10522,"page":3},"inventory":{"value":1965,"prior":2194,"page":3},"revenue":{"value":40023,"prior":49887,"page":7,"q3":13754,"q3Prior":17205},"cost":{"value":27234,"prior":31046,"page":7,"q3":9490,"q3Prior":10686},"grossProfit":{"value":12789,"prior":18841,"page":7,"q3":4264,"q3Prior":6519},"operatingProfit":{"value":8660,"prior":9470,"page":7,"q3":3027,"q3Prior":3346},"pretax":{"value":8770,"prior":9540,"page":7,"q3":3056,"q3Prior":3375},"netProfit":{"value":7776,"prior":8237,"page":7,"q3":2729,"q3Prior":2902},"operatingCashFlow":{"value":952,"prior":6028,"page":10},"investing":{"value":-5543,"prior":-8331,"page":10},"financing":{"value":1475,"prior":2852,"page":11},"cashChange":{"value":-3116,"prior":549,"page":11},"capex":{"value":-2029,"prior":-4126,"page":10},"dividends":{"value":-1716,"prior":-2872,"page":11}}},"financials":[{"year":2023,"revenue":52618,"grossProfit":20320,"netProfit":7788,"assets":60283,"liabilities":30350,"equity":29933,"currentAssets":36706,"currentLiabilities":29652,"operatingCashFlow":9517,"sales":52625,"deductions":7,"cost":32298,"interest":833,"selling":5243,"operatingProfit":9112,"pretax":9203,"cash":8279,"inventory":1593,"capex":-3978,"investing":-6548,"financing":-1168,"dividends":-2931,"sources":[{"label":"2024 annual report · PDF pp. 148–156 · FPTS mirror","url":"https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"},{"label":"FPT investor report library","url":"https://fpt.com/en/ir/report?tab=0"}]},{"year":2024,"revenue":62849,"grossProfit":23698,"netProfit":9427,"assets":72000,"liabilities":36272,"equity":35728,"currentAssets":45536,"currentLiabilities":34836,"operatingCashFlow":11704,"sales":62963,"deductions":114,"cost":39150,"interest":552,"selling":6116,"operatingProfit":11025,"pretax":11070,"cash":9315,"inventory":1857,"capex":-3275,"investing":-8462,"financing":-2198,"dividends":-3292,"sources":[{"label":"2024 annual report · PDF pp. 148–156 · FPTS mirror","url":"https://file.fpts.com.vn/FileStore2/File/2025/04/03/20250403_FPT_250403_Annual_Report_2024.pdf#page=148"},{"label":"FPT investor report library","url":"https://fpt.com/en/ir/report?tab=0"}]},{"year":2025,"revenue":70113,"grossProfit":25889,"netProfit":11232,"assets":88142,"liabilities":44394,"equity":43748,"currentAssets":58137,"currentLiabilities":41525,"operatingCashFlow":10136,"sales":70208,"deductions":95,"cost":44224,"interest":810,"selling":7563,"operatingProfit":12952,"pretax":13044,"cash":10522,"inventory":2194,"capex":-5098,"investing":-11625,"financing":2801,"dividends":-4574,"sources":[{"label":"2025 consolidated financial statements · PDF pp. 8–14","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2445606/20260319%20-%20FPT%20-%20Audited%20Consolidated%20Financial%20Statements%20for%202025.pdf#page=8"}]}]},{"ticker":"VNM","name":"Vinamilk","sector":"Consumer staples","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/VNM/Bao_cao_tai_chinh_Hop_nhat_Soat_xet_quy_3_nam_2026_.pdf","lines":{"assets":{"value":57892,"prior":53312,"page":9},"liabilities":{"value":19628,"prior":18829,"page":10},"equity":{"value":38264,"prior":34483,"page":10},"currentAssets":{"value":40803,"prior":36250,"page":7},"currentLiabilities":{"value":19305,"prior":18520,"page":10},"cash":{"value":3612,"prior":1795,"page":7},"inventory":{"value":7469,"prior":6530,"page":7},"revenue":{"value":53461,"prior":46689,"page":11,"q3":18465,"q3Prior":16983},"cost":{"value":30725,"prior":27419,"page":11,"q3":10829,"q3Prior":9912},"grossProfit":{"value":22737,"prior":19270,"page":11,"q3":7637,"q3Prior":7070},"operatingProfit":{"value":10603,"prior":8177,"page":11,"q3":3703,"q3Prior":3141},"pretax":{"value":10608,"prior":8173,"page":11,"q3":3694,"q3Prior":3126},"netProfit":{"value":8605,"prior":6586,"page":12,"q3":2962,"q3Prior":2511},"operatingCashFlow":{"value":7746,"prior":7008,"page":13},"investing":{"value":-1149,"prior":2171,"page":14},"financing":{"value":-4768,"prior":-6259,"page":14},"cashChange":{"value":1829,"prior":2920,"page":15},"capex":{"value":-1312,"prior":-1416,"page":14},"dividends":{"value":-3901,"prior":-5257,"page":14}}},"financials":[{"year":2023,"revenue":60369,"grossProfit":24545,"netProfit":9019,"assets":52673,"liabilities":17648,"equity":35026,"currentAssets":35936,"currentLiabilities":17139,"operatingCashFlow":7887,"sales":60479,"deductions":110,"cost":35824,"interest":354,"selling":13018,"operatingProfit":10904,"pretax":10968,"cash":2912,"inventory":6128,"capex":-1580,"investing":-2989,"financing":-4293,"dividends":-8152,"sources":[{"label":"2024 audited consolidated VAS report · PDF pp. 7–13 · 24HMoney mirror","url":"https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"},{"label":"Report listing · published March 2025","url":"https://24hmoney.vn/report/52998/financialstatements"}]},{"year":2024,"revenue":61783,"grossProfit":25590,"netProfit":9453,"assets":55049,"liabilities":18875,"equity":36174,"currentAssets":37554,"currentLiabilities":18460,"operatingCashFlow":9686,"sales":61824,"deductions":41,"cost":36192,"interest":279,"selling":13358,"operatingProfit":11594,"pretax":11600,"cash":2226,"inventory":5687,"capex":-1742,"investing":-3739,"financing":-6641,"dividends":-8160,"sources":[{"label":"2024 audited consolidated VAS report · PDF pp. 7–13 · 24HMoney mirror","url":"https://cdn.24hmoney.vn/upload/file/2025-2/2025-06-17/no-name-1750099102.pdf#page=7"},{"label":"Report listing · published March 2025","url":"https://24hmoney.vn/report/52998/financialstatements"}]},{"year":2025,"revenue":63646,"grossProfit":26209,"netProfit":9414,"assets":53312,"liabilities":18829,"equity":34483,"currentAssets":36261,"currentLiabilities":18520,"operatingCashFlow":8668,"sales":63724,"deductions":78,"cost":37436,"interest":326,"selling":13642,"operatingProfit":11660,"pretax":11650,"cash":1795,"inventory":6839,"capex":-1762,"investing":1976,"financing":-11082,"dividends":-11264,"sources":[{"label":"2025 consolidated financial statements · PDF pp. 7–13","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2440890/20260227%20-%20VNM%20-%20BCTC%20HOP%20NHAT%202025%20-%20DA%20KIEM%20TOAN.pdf#page=7"}]}]},{"ticker":"HPG","name":"Hòa Phát Group","sector":"Materials","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/HPG/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":283450,"prior":257899,"page":4},"liabilities":{"value":133881,"prior":126679,"page":4},"equity":{"value":149568,"prior":131220,"page":5},"currentAssets":{"value":114130,"prior":103549,"page":2},"currentLiabilities":{"value":102808,"prior":94188,"page":4},"cash":{"value":6853,"prior":8325,"page":2},"inventory":{"value":46949,"prior":52131,"page":2},"revenue":{"value":170274,"prior":109940,"page":6,"q3":62214,"q3Prior":36407},"cost":{"value":139499,"prior":91838,"page":6,"q3":50292,"q3Prior":30320},"grossProfit":{"value":30775,"prior":18101,"page":6,"q3":11922,"q3Prior":6087},"operatingProfit":{"value":26681,"prior":13338,"page":6,"q3":8822,"q3Prior":4571},"pretax":{"value":27056,"prior":13440,"page":6,"q3":9109,"q3Prior":4628},"netProfit":{"value":23746,"prior":11627,"page":6,"q3":8265,"q3Prior":4012},"operatingCashFlow":{"value":20936,"prior":8802,"page":7},"investing":{"value":-33419,"prior":-22207,"page":7},"financing":{"value":11012,"prior":15610,"page":8},"cashChange":{"value":-1471,"prior":2204,"page":8},"capex":{"value":-14607,"prior":-23863,"page":7},"dividends":{"value":-3937,"prior":-11,"page":8}}},"financials":[{"year":2023,"revenue":118953,"grossProfit":12938,"netProfit":6800,"assets":187783,"liabilities":84946,"equity":102836,"currentAssets":82716,"currentLiabilities":71513,"operatingCashFlow":8643,"sales":120355,"deductions":1402,"cost":106015,"interest":3585,"selling":1961,"operatingProfit":7651,"pretax":7793,"cash":12252,"inventory":34504,"capex":-17374,"investing":-11995,"financing":7276,"dividends":-8,"sources":[{"label":"2024 annual report · consolidated statements · PDF pp. 99–107","url":"https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"}]},{"year":2024,"revenue":138855,"grossProfit":18498,"netProfit":12020,"assets":224490,"liabilities":109842,"equity":114647,"currentAssets":86674,"currentLiabilities":75225,"operatingCashFlow":6608,"sales":140561,"deductions":1706,"cost":120358,"interest":2287,"selling":2337,"operatingProfit":13267,"pretax":13694,"cash":6888,"inventory":46091,"capex":-35495,"investing":-29788,"financing":17815,"dividends":-5,"sources":[{"label":"2024 annual report · consolidated statements · PDF pp. 99–107","url":"https://file.hoaphat.com.vn/hoaphat-com-vn/2025/04/hpg-annual-report-2024.pdf#page=99"}]},{"year":2025,"revenue":156116,"grossProfit":24498,"netProfit":15515,"assets":257899,"liabilities":126679,"equity":131220,"currentAssets":103659,"currentLiabilities":94186,"operatingCashFlow":17366,"sales":158332,"deductions":2216,"cost":131618,"interest":3115,"selling":2634,"operatingProfit":17906,"pretax":18041,"cash":8301,"inventory":52828,"capex":-25748,"investing":-25814,"financing":9862,"dividends":-37,"sources":[{"label":"2025 consolidated financial statements · PDF pp. 96–101","url":"https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/annual-report-2025.pdf#page=96"}]}]},{"ticker":"ACB","name":"Asia Commercial Bank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2508608/20261027%20-%20ACB%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf","lines":{"assets":{"value":1104380,"prior":1025850,"page":3},"liabilities":{"value":1000366,"prior":931330,"page":4},"equity":{"value":104013,"prior":94520,"page":4},"loans":{"value":757344,"prior":679153,"page":3},"deposits":{"value":596302,"prior":585180,"page":4},"netInterest":{"value":22969,"prior":19812,"page":6,"q3":8195,"q3Prior":6770},"fees":{"value":2610,"prior":2252,"page":6,"q3":791,"q3Prior":795},"pretax":{"value":16614,"prior":16072,"page":6,"q3":5879,"q3Prior":5382},"netProfit":{"value":13312,"prior":12840,"page":6,"q3":4699,"q3Prior":4281},"operatingCashFlow":{"value":-45692,"prior":-21191,"page":7},"investing":{"value":-981,"prior":-91,"page":8},"financing":{"value":-3266,"prior":-4467,"page":8},"cashChange":{"value":-49939,"prior":-25748,"page":8}}},"financials":[]},{"ticker":"BID","name":"BIDV","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510745/20261030%20-%20BID%20-%20CBTT%20BCTC%20HN%20giua%20nien%20do%20Q3.pdf","lines":{"assets":{"value":3493271,"prior":3330826,"page":4},"equity":{"value":203020,"prior":173553,"page":5},"loans":{"value":2526924,"prior":2338010,"page":4},"deposits":{"value":2360525,"prior":2222992,"page":5},"netInterest":{"value":50594,"prior":44110,"page":7,"q3":17056,"q3Prior":15173},"fees":{"value":5442,"prior":5159,"page":7,"q3":1858,"q3Prior":1734},"pretax":{"value":29483,"prior":23632,"page":7,"q3":10579,"q3Prior":7594},"netProfit":{"value":23647,"prior":18940,"page":7,"q3":8473,"q3Prior":6087},"operatingCashFlow":{"value":-42484,"prior":111840,"page":8},"investing":{"value":-1622,"prior":-1286,"page":9},"financing":{"value":16383,"prior":14307,"page":9},"cashChange":{"value":-27723,"prior":124861,"page":9},"liabilities":{"value":3290251,"prior":3157273,"page":5,"derived":true}}},"financials":[]},{"ticker":"BSR","name":"Bình Sơn Refining and Petrochemical","sector":"Energy","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510023/20261030%20-%20BSR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Quy%203%20nam%202026.pdf","lines":{"assets":{"value":120135,"prior":85143,"page":4},"liabilities":{"value":36610,"prior":24630,"page":5},"equity":{"value":83525,"prior":60513,"page":5},"currentAssets":{"value":106594,"prior":70241,"page":4},"currentLiabilities":{"value":35766,"prior":23774,"page":5},"cash":{"value":1758,"prior":7663,"page":4},"inventory":{"value":15430,"prior":12667,"page":4},"revenue":{"value":164217,"prior":103957,"page":6,"q3":59581,"q3Prior":35290},"cost":{"value":136262,"prior":101550,"page":6,"q3":49930,"q3Prior":34282},"grossProfit":{"value":27955,"prior":2407,"page":6,"q3":9651,"q3Prior":1009},"operatingProfit":{"value":27937,"prior":2479,"page":6,"q3":10060,"q3Prior":1057},"pretax":{"value":27998,"prior":2504,"page":6,"q3":10072,"q3Prior":1051},"netProfit":{"value":24902,"prior":2155,"page":6,"q3":8969,"q3Prior":909},"operatingCashFlow":{"value":14483,"prior":267,"page":7},"investing":{"value":-21845,"prior":-16875,"page":7},"financing":{"value":1517,"prior":-1732,"page":8},"cashChange":{"value":-5845,"prior":-18340,"page":8},"capex":{"value":-3155,"prior":-715,"page":7},"dividends":{"value":-1504,"prior":-12,"page":8}}},"financials":[]},{"ticker":"CTG","name":"VietinBank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510436/20261030%20-%20CTG%20-%20BCTC%20hop%20nhat%20Quy%20III.2026%20va%20giai%20trinh%20bien%20dong%20loi%20nhuan_signed.pdf","lines":{"assets":{"value":2951845,"prior":2767699,"page":4},"liabilities":{"value":2744379,"prior":2588044,"page":5},"equity":{"value":207466,"prior":179655,"page":5},"loans":{"value":2100105,"prior":1957463,"page":4},"deposits":{"value":1944301,"prior":1793732,"page":5},"netInterest":{"value":61931,"prior":48494,"page":7,"q3":21816,"q3Prior":17176},"fees":{"value":6602,"prior":4632,"page":7,"q3":2487,"q3Prior":1587},"pretax":{"value":39557,"prior":29535,"page":7,"q3":13689,"q3Prior":10614},"netProfit":{"value":31615,"prior":23764,"page":8,"q3":10871,"q3Prior":8512},"operatingCashFlow":{"value":71620,"prior":78700,"page":9},"investing":{"value":1137,"prior":-1155,"page":10},"financing":{"value":-4274,"prior":6323,"page":10},"cashChange":{"value":68483,"prior":83868,"page":10}}},"financials":[]},{"ticker":"GAS","name":"PV GAS","sector":"Energy","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/GAS/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":105020,"prior":93568,"page":3},"liabilities":{"value":30402,"prior":25915,"page":4},"equity":{"value":74618,"prior":67653,"page":4},"currentAssets":{"value":79942,"prior":69902,"page":3},"currentLiabilities":{"value":23750,"prior":20574,"page":4},"cash":{"value":15541,"prior":6876,"page":3},"inventory":{"value":2571,"prior":4399,"page":3},"revenue":{"value":120977,"prior":91446,"page":5,"q3":39708,"q3Prior":35690},"cost":{"value":102457,"prior":78300,"page":5,"q3":33490,"q3Prior":31588},"grossProfit":{"value":18520,"prior":13146,"page":5,"q3":6219,"q3Prior":4102},"operatingProfit":{"value":16972,"prior":12599,"page":5,"q3":5764,"q3Prior":3209},"pretax":{"value":16981,"prior":12616,"page":5,"q3":5773,"q3Prior":3206},"netProfit":{"value":13595,"prior":10184,"page":5,"q3":4569,"q3Prior":2613},"operatingCashFlow":{"value":12071,"prior":12549,"page":6},"investing":{"value":-4555,"prior":-5573,"page":6},"financing":{"value":1191,"prior":-905,"page":6},"cashChange":{"value":8707,"prior":6072,"page":6},"capex":{"value":-3670,"prior":-1511,"page":6},"dividends":{"value":0,"prior":-999,"page":6}}},"financials":[]},{"ticker":"GVR","name":"Vietnam Rubber Group","sector":"Materials","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510027/20261030%20-%20GVR%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20quy%203%20nam%202026%20%28kem%20Giai%20trinh%29.pdf","lines":{"assets":{"value":95337,"prior":86341,"page":7},"liabilities":{"value":25548,"prior":24187,"page":8},"equity":{"value":69789,"prior":62154,"page":9},"currentAssets":{"value":43791,"prior":32876,"page":6},"currentLiabilities":{"value":10883,"prior":10970,"page":8},"cash":{"value":9928,"prior":8237,"page":6},"inventory":{"value":4681,"prior":6595,"page":6},"revenue":{"value":25434,"prior":20434,"page":10,"q3":9506,"q3Prior":9294},"cost":{"value":18001,"prior":14270,"page":10,"q3":6580,"q3Prior":6646},"grossProfit":{"value":7433,"prior":6164,"page":10,"q3":2926,"q3Prior":2648},"operatingProfit":{"value":6156,"prior":4952,"page":10,"q3":2425,"q3Prior":2160},"pretax":{"value":10249,"prior":6220,"page":10,"q3":4423,"q3Prior":2619},"netProfit":{"value":8626,"prior":5217,"page":10,"q3":3679,"q3Prior":2187},"operatingCashFlow":{"value":9554,"prior":4348,"page":11},"investing":{"value":-7297,"prior":1356,"page":11},"financing":{"value":-396,"prior":-4416,"page":12},"cashChange":{"value":1861,"prior":1289,"page":12},"capex":{"value":-1123,"prior":-545,"page":11},"dividends":{"value":-104,"prior":-372,"page":12}}},"financials":[]},{"ticker":"HDB","name":"HDBank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/HDB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":1142906,"prior":931104,"page":3},"liabilities":{"value":1048602,"prior":852818,"page":4},"equity":{"value":94304,"prior":78286,"page":4},"loans":{"value":708564,"prior":539071,"page":3},"deposits":{"value":709167,"prior":560714,"page":4},"netInterest":{"value":27524,"prior":24991,"page":6,"q3":9288,"q3Prior":7763},"fees":{"value":4028,"prior":3252,"page":6,"q3":1677,"q3Prior":1187},"pretax":{"value":18379,"prior":14803,"page":6,"q3":5176,"q3Prior":4735},"netProfit":{"value":14766,"prior":11833,"page":6,"q3":4066,"q3Prior":3799},"operatingCashFlow":{"value":-1295,"prior":26715,"page":8},"investing":{"value":-8199,"prior":50,"page":9},"financing":{"value":11426,"prior":4624,"page":9},"cashChange":{"value":1933,"prior":31389,"page":9}}},"financials":[]},{"ticker":"LPB","name":"LPBank","sector":"Banking","interim":{"kind":"bank","scope":"issuer","url":"https://cdn.simplize.vn/simplizevn/report/LPB/Bao_cao_tai_chinh_quy_3_nam_2026_.pdf","lines":{"assets":{"value":694183,"prior":605585,"page":3},"liabilities":{"value":647591,"prior":558392,"page":4},"equity":{"value":46592,"prior":47192,"page":4},"loans":{"value":475910,"prior":386867,"page":3},"deposits":{"value":421831,"prior":337583,"page":4},"netInterest":{"value":11689,"prior":11253,"page":6,"q3":3923,"q3Prior":4235},"fees":{"value":5977,"prior":2533,"page":6,"q3":3395,"q3Prior":853},"pretax":{"value":10421,"prior":9612,"page":6,"q3":4448,"q3Prior":3448},"netProfit":{"value":8361,"prior":7692,"page":7,"q3":3562,"q3Prior":2762},"operatingCashFlow":{"value":-26396,"prior":4299,"page":8},"investing":{"value":525,"prior":-541,"page":9},"financing":{"value":-4945,"prior":-7468,"page":9},"cashChange":{"value":-30816,"prior":-3710,"page":9}}},"financials":[]},{"ticker":"MBB","name":"Military Commercial Joint Stock Bank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510179/20261030%20-%20MBB%20-%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026.pdf","lines":{"assets":{"value":1837857,"prior":1615764,"page":3},"liabilities":{"value":1673716,"prior":1473741,"page":4},"equity":{"value":164142,"prior":142023,"page":4},"loans":{"value":1269947,"prior":1070869,"page":3},"deposits":{"value":993988,"prior":921368,"page":4},"netInterest":{"value":49643,"prior":37055,"page":6,"q3":17836,"q3Prior":12991},"fees":{"value":5192,"prior":4478,"page":6,"q3":1678,"q3Prior":1327},"pretax":{"value":30518,"prior":23139,"page":6,"q3":10330,"q3Prior":7250},"netProfit":{"value":24400,"prior":18480,"page":6,"q3":8252,"q3Prior":5800},"operatingCashFlow":{"value":-65265,"prior":11922,"page":7},"investing":{"value":-1522,"prior":-1178,"page":7},"financing":{"value":7072,"prior":7771,"page":8},"cashChange":{"value":-59715,"prior":18515,"page":8}}},"financials":[]},{"ticker":"MCH","name":"Masan Consumer","sector":"Consumer staples","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2506905/20261022%20-%20MCH%20-%20BCTC%20hop%20nhat%20quy%203.2026%20-%20signed.pdf","lines":{"assets":{"value":34636,"prior":33933,"page":5},"liabilities":{"value":15882,"prior":15271,"page":6},"equity":{"value":18754,"prior":18662,"page":6},"currentAssets":{"value":15911,"prior":17765,"page":4},"currentLiabilities":{"value":13302,"prior":12642,"page":6},"cash":{"value":5034,"prior":8297,"page":4},"inventory":{"value":3242,"prior":2895,"page":4},"revenue":{"value":24380,"prior":21281,"page":8,"q3":8743,"q3Prior":7517},"cost":{"value":13262,"prior":11582,"page":8,"q3":4775,"q3Prior":4087},"grossProfit":{"value":11118,"prior":9699,"page":8,"q3":3969,"q3Prior":3430},"operatingProfit":{"value":6103,"prior":5336,"page":8,"q3":2272,"q3Prior":1951},"pretax":{"value":6098,"prior":5332,"page":8,"q3":2269,"q3Prior":1948},"netProfit":{"value":5222,"prior":4660,"page":9,"q3":1938,"q3Prior":1698},"operatingCashFlow":{"value":4897,"prior":395,"page":11},"investing":{"value":-3031,"prior":1426,"page":12},"financing":{"value":-5131,"prior":-511,"page":12},"cashChange":{"value":-3264,"prior":1311,"page":12},"capex":{"value":-704,"prior":-834,"page":12},"dividends":{"value":-5252,"prior":-2634,"page":12}}},"financials":[]},{"ticker":"MSN","name":"Masan Group","sector":"Consumer staples","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/MSN/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":150223,"prior":128322,"page":7},"liabilities":{"value":96592,"prior":83244,"page":8},"equity":{"value":53631,"prior":45079,"page":9},"currentAssets":{"value":47814,"prior":36229,"page":6},"currentLiabilities":{"value":59105,"prior":40257,"page":8},"cash":{"value":8626,"prior":12129,"page":6},"inventory":{"value":17468,"prior":10782,"page":6},"revenue":{"value":89118,"prior":58376,"page":11,"q3":36981,"q3Prior":21164},"cost":{"value":61881,"prior":40050,"page":11,"q3":26561,"q3Prior":14722},"grossProfit":{"value":27237,"prior":18325,"page":11,"q3":10420,"q3Prior":6442},"operatingProfit":{"value":11635,"prior":5279,"page":11,"q3":5122,"q3Prior":2136},"pretax":{"value":11504,"prior":5221,"page":11,"q3":5021,"q3Prior":2152},"netProfit":{"value":10325,"prior":4468,"page":11,"q3":4552,"q3Prior":1866},"operatingCashFlow":{"value":2428,"prior":2525,"page":14},"investing":{"value":-8803,"prior":20772,"page":14},"financing":{"value":2871,"prior":-28634,"page":15},"cashChange":{"value":-3505,"prior":-5337,"page":15},"capex":{"value":-1795,"prior":-1283,"page":14},"dividends":{"value":-2679,"prior":-783,"page":15}}},"financials":[]},{"ticker":"MWG","name":"Mobile World Investment Corporation","sector":"Retail","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2509350/20261029%20-%20MWG%20-%20CBTT%20Dinh%20Chinh%20BCTC%20Hop%20Nhat%20Quy%203%20Nam%202026.pdf","lines":{"assets":{"value":107392,"prior":83946,"page":9},"liabilities":{"value":54997,"prior":50770,"page":10},"equity":{"value":52395,"prior":33176,"page":10},"currentAssets":{"value":99592,"prior":77202,"page":8},"currentLiabilities":{"value":54558,"prior":50381,"page":10},"cash":{"value":6456,"prior":5000,"page":8},"inventory":{"value":35054,"prior":27267,"page":8},"revenue":{"value":147827,"prior":113607,"page":11,"q3":52614,"q3Prior":39853},"cost":{"value":115886,"prior":91360,"page":11,"q3":41192,"q3Prior":32374},"grossProfit":{"value":31941,"prior":22247,"page":11,"q3":11421,"q3Prior":7478},"operatingProfit":{"value":11630,"prior":6172,"page":11,"q3":4248,"q3Prior":2190},"pretax":{"value":11600,"prior":6135,"page":11,"q3":4239,"q3Prior":2172},"netProfit":{"value":9634,"prior":4989,"page":12,"q3":3521,"q3Prior":1784},"operatingCashFlow":{"value":3044,"prior":6708,"page":13},"investing":{"value":-10478,"prior":-6236,"page":13},"financing":{"value":8890,"prior":142,"page":14},"cashChange":{"value":1456,"prior":613,"page":14},"capex":{"value":-1216,"prior":-539,"page":13},"dividends":{"value":-2188,"prior":-1481,"page":14}}},"financials":[]},{"ticker":"SAB","name":"SABECO","sector":"Consumer staples","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/SAB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":29922,"prior":32597,"page":7},"liabilities":{"value":7238,"prior":9598,"page":8},"equity":{"value":22684,"prior":23000,"page":9},"currentAssets":{"value":20886,"prior":22139,"page":6},"currentLiabilities":{"value":6543,"prior":8880,"page":8},"cash":{"value":2392,"prior":4017,"page":6},"inventory":{"value":1641,"prior":2027,"page":6},"revenue":{"value":20029,"prior":19052,"page":10,"q3":6684,"q3Prior":6437},"cost":{"value":12414,"prior":12345,"page":10,"q3":4138,"q3Prior":4050},"grossProfit":{"value":7615,"prior":6706,"page":10,"q3":2547,"q3Prior":2386},"operatingProfit":{"value":4641,"prior":4160,"page":10,"q3":1558,"q3Prior":1563},"pretax":{"value":4660,"prior":4279,"page":10,"q3":1576,"q3Prior":1696},"netProfit":{"value":3761,"prior":3454,"page":10,"q3":1272,"q3Prior":1404},"operatingCashFlow":{"value":4124,"prior":3351,"page":11},"investing":{"value":909,"prior":1940,"page":11},"financing":{"value":-6658,"prior":-6858,"page":12},"cashChange":{"value":-1625,"prior":-1567,"page":12},"capex":{"value":-220,"prior":-182,"page":11},"dividends":{"value":-6499,"prior":-6489,"page":12}}},"financials":[]},{"ticker":"SHB","name":"Saigon – Hanoi Bank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510172/20261030%20-%20SHB%20-%20Bao%20cao%20tai%20chinh%20Q3.2026%20Hop%20nhat.pdf","lines":{"assets":{"value":993512,"prior":892009,"page":4},"liabilities":{"value":914311,"prior":823878,"page":5},"equity":{"value":79200,"prior":68131,"page":5},"loans":{"value":658143,"prior":604364,"page":4},"deposits":{"value":646402,"prior":572150,"page":5},"netInterest":{"value":18751,"prior":20028,"page":7,"q3":6493,"q3Prior":5324},"fees":{"value":5744,"prior":1888,"page":7,"q3":1920,"q3Prior":875},"pretax":{"value":14309,"prior":12235,"page":7,"q3":5166,"q3Prior":3288},"netProfit":{"value":11447,"prior":9750,"page":7,"q3":4119,"q3Prior":2607},"operatingCashFlow":{"value":1347,"prior":12582,"page":8},"investing":{"value":-585,"prior":-127,"page":9},"financing":{"value":-1,"prior":1025,"page":9},"cashChange":{"value":761,"prior":13481,"page":9}}},"financials":[]},{"ticker":"SSB","name":"SeABank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510607/20261030%20-%20SSB%20-%20BCTC%20hop%20nhat%20Q3.2026%20va%20Giai%20trinh%20bien%20dong%20LNST.pdf","lines":{"assets":{"value":429376,"prior":396443,"page":6},"liabilities":{"value":386127,"prior":356071,"page":7},"equity":{"value":43249,"prior":40373,"page":7},"loans":{"value":254279,"prior":233780,"page":6},"deposits":{"value":196600,"prior":191807,"page":7},"netInterest":{"value":7132,"prior":7252,"page":9,"q3":2468,"q3Prior":2337},"fees":{"value":584,"prior":552,"page":9,"q3":185,"q3Prior":204},"pretax":{"value":3940,"prior":6739,"page":9,"q3":1315,"q3Prior":956},"netProfit":{"value":3154,"prior":5405,"page":9,"q3":1052,"q3Prior":779},"operatingCashFlow":{"value":5858,"prior":17750,"page":10},"investing":{"value":-114,"prior":4123,"page":11},"financing":{"value":0,"prior":100,"page":11},"cashChange":{"value":5744,"prior":21972,"page":11}}},"financials":[]},{"ticker":"SSI","name":"SSI Securities","sector":"Securities","interim":{"kind":"broker","scope":"consolidated","url":"https://cafefnew.mediacdn.vn/Images/Uploaded/DuLieuDownload/BCTC/SSI_202610302020SSI2020Bao20cao20tai20chinh20hop20nhat20Quy20320nam202026_signed_06112026160959.pdf?v=1793956201011","lines":{"assets":{"value":93827,"prior":94050,"page":5},"liabilities":{"value":54475,"prior":61984,"page":6},"equity":{"value":39352,"prior":32066,"page":6},"currentAssets":{"value":88646,"prior":89323,"page":4},"currentLiabilities":{"value":54412,"prior":61902,"page":6},"cash":{"value":1127,"prior":3646,"page":4},"tradingRevenue":{"value":9665,"prior":9329,"page":10,"q3":3168,"q3Prior":4177},"pretax":{"value":4511,"prior":4080,"page":13,"q3":1389,"q3Prior":1835},"netProfit":{"value":3634,"prior":3287,"page":13,"q3":1125,"q3Prior":1476},"operatingCashFlow":{"value":1367,"prior":-22812,"page":15},"investing":{"value":433,"prior":-476,"page":16},"financing":{"value":-4320,"prior":23303,"page":16},"cashChange":{"value":-2520,"prior":16,"page":17}}},"financials":[]},{"ticker":"STB","name":"Sacombank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/STB/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":1057398,"prior":917120,"page":3},"liabilities":{"value":993261,"prior":857253,"page":4},"equity":{"value":64137,"prior":59867,"page":4},"loans":{"value":682457,"prior":606336,"page":3},"deposits":{"value":775422,"prior":618342,"page":4},"netInterest":{"value":17517,"prior":21323,"page":5,"q3":5228,"q3Prior":7874},"fees":{"value":8206,"prior":2320,"page":5,"q3":4255,"q3Prior":673},"pretax":{"value":5893,"prior":10988,"page":5,"q3":1757,"q3Prior":3657},"netProfit":{"value":4278,"prior":8692,"page":5,"q3":1347,"q3Prior":2901},"operatingCashFlow":{"value":17384,"prior":34871,"page":7},"investing":{"value":-198,"prior":-410,"page":8},"financing":{"value":12850,"prior":-3386,"page":8},"cashChange":{"value":30036,"prior":31075,"page":8}}},"financials":[]},{"ticker":"TCB","name":"Techcombank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2505924/20261020%20-%20TCB%20-%20BCTC%20hop%20nhat%20Q3%20nam%202026%20%28VAS%29.pdf","lines":{"assets":{"value":1318165,"prior":1192344,"page":7},"liabilities":{"value":1120841,"prior":1012843,"page":8},"equity":{"value":197325,"prior":179501,"page":8},"loans":{"value":856641,"prior":757119,"page":7},"deposits":{"value":661390,"prior":618912,"page":8},"netInterest":{"value":31985,"prior":27367,"page":10,"q3":11700,"q3Prior":9925},"fees":{"value":10425,"prior":6201,"page":10,"q3":3615,"q3Prior":2266},"pretax":{"value":28915,"prior":23385,"page":10,"q3":10375,"q3Prior":8250},"netProfit":{"value":23014,"prior":18975,"page":10,"q3":8337,"q3Prior":6614},"operatingCashFlow":{"value":-8952,"prior":847,"page":11},"investing":{"value":-412,"prior":-514,"page":11},"financing":{"value":-5184,"prior":12107,"page":12},"cashChange":{"value":-14548,"prior":12439,"page":12}}},"financials":[]},{"ticker":"TCX","name":"Techcom Securities","sector":"Securities","interim":{"kind":"broker","scope":"issuer","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2506073/20261020%20-%20TCX%20-%20Bao%20cao%20tai%20chinh%20va%20Giai%20trinh%20KQKD%20Q3.2026.pdf","lines":{"assets":{"value":96974,"prior":80632,"page":10},"liabilities":{"value":49568,"prior":36533,"page":11},"equity":{"value":47406,"prior":44100,"page":11},"currentAssets":{"value":93292,"prior":76613,"page":10},"currentLiabilities":{"value":43655,"prior":35017,"page":11},"cash":{"value":4252,"prior":3108,"page":10},"tradingRevenue":{"value":10062,"prior":7852,"page":14,"q3":3534,"q3Prior":3164},"pretax":{"value":5708,"prior":5067,"page":16,"q3":2152,"q3Prior":2024},"netProfit":{"value":4587,"prior":4050,"page":16,"q3":1748,"q3Prior":1620},"operatingCashFlow":{"value":-10529,"prior":-20252,"page":17},"investing":{"value":141,"prior":-69,"page":18},"financing":{"value":11532,"prior":22748,"page":18},"cashChange":{"value":1144,"prior":2427,"page":18}}},"financials":[]},{"ticker":"VCB","name":"Vietcombank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510515/20261030%20-%20VCB%20-%20BCTC%20Hop%20nhat%20Q3%202026.pdf","lines":{"assets":{"value":2682409,"prior":2442324,"page":16},"liabilities":{"value":2428648,"prior":2217736,"page":17},"equity":{"value":253761,"prior":224588,"page":17},"loans":{"value":1784925,"prior":1648545,"page":16},"deposits":{"value":1781703,"prior":1672535,"page":17},"netInterest":{"value":57179,"prior":42505,"page":19,"q3":20386,"q3Prior":14657},"fees":{"value":2707,"prior":2605,"page":19,"q3":904,"q3Prior":938},"pretax":{"value":40440,"prior":33133,"page":19,"q3":11218,"q3Prior":11239},"netProfit":{"value":33054,"prior":26565,"page":20,"q3":9041,"q3Prior":9026},"operatingCashFlow":{"value":81449,"prior":106283,"page":21},"investing":{"value":-1375,"prior":-718,"page":22},"financing":{"value":-3760,"prior":0,"page":22},"cashChange":{"value":76314,"prior":105565,"page":22}}},"financials":[]},{"ticker":"VHM","name":"Vinhomes","sector":"Real estate","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/VHM/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":1339199,"prior":794704,"page":10},"liabilities":{"value":1031406,"prior":545488,"page":11},"equity":{"value":307792,"prior":249217,"page":12},"currentAssets":{"value":930808,"prior":498687,"page":9},"currentLiabilities":{"value":741336,"prior":345921,"page":11},"cash":{"value":39530,"prior":49085,"page":9},"inventory":{"value":247303,"prior":131415,"page":9},"revenue":{"value":202586,"prior":50413,"page":13,"q3":85364,"q3Prior":16420},"cost":{"value":83961,"prior":32795,"page":13,"q3":33874,"q3Prior":12436},"grossProfit":{"value":118625,"prior":17618,"page":13,"q3":51490,"q3Prior":3984},"operatingProfit":{"value":93183,"prior":18348,"page":13,"q3":29569,"q3Prior":5240},"pretax":{"value":92811,"prior":18293,"page":13,"q3":29523,"q3Prior":5420},"netProfit":{"value":75059,"prior":15313,"page":13,"q3":23021,"q3Prior":4436},"operatingCashFlow":{"value":181070,"prior":42908,"page":15},"investing":{"value":-259781,"prior":-82804,"page":15},"financing":{"value":69156,"prior":59884,"page":16},"cashChange":{"value":-9555,"prior":19987,"page":16},"capex":{"value":-13838,"prior":-7170,"page":15},"dividends":{"value":-24405,"prior":-107,"page":16}}},"financials":[]},{"ticker":"VIB","name":"Vietnam International Bank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2509243/20261028%20-%20VIB%20-%20BCTC%20hop%20nhat%20soat%20xet%20Quy%203%202026.pdf","lines":{"assets":{"value":599584,"prior":556098,"page":8},"liabilities":{"value":549818,"prior":509194,"page":9},"equity":{"value":49766,"prior":46905,"page":9},"loans":{"value":405812,"prior":377113,"page":8},"deposits":{"value":322211,"prior":294578,"page":9},"netInterest":{"value":13187,"prior":11879,"page":11,"q3":4781,"q3Prior":4173},"fees":{"value":4055,"prior":1272,"page":11,"q3":990,"q3Prior":494},"pretax":{"value":7592,"prior":7046,"page":12,"q3":2406,"q3Prior":2030},"netProfit":{"value":6071,"prior":5637,"page":12,"q3":1925,"q3Prior":1625},"operatingCashFlow":{"value":-9571,"prior":-9440,"page":13},"investing":{"value":-343,"prior":-171,"page":13},"financing":{"value":-3063,"prior":-2085,"page":13},"cashChange":{"value":-12977,"prior":-11697,"page":14}}},"financials":[]},{"ticker":"VIC","name":"Vingroup","sector":"Conglomerates","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/VIC/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":1619213,"prior":1118623,"page":7},"liabilities":{"value":1382893,"prior":967134,"page":8},"equity":{"value":236319,"prior":151489,"page":9},"currentAssets":{"value":1123267,"prior":658772,"page":6},"currentLiabilities":{"value":887987,"prior":602600,"page":8},"cash":{"value":52603,"prior":72227,"page":6},"inventory":{"value":293816,"prior":201580,"page":6},"revenue":{"value":372499,"prior":167905,"page":10,"q3":150579,"q3Prior":39066},"cost":{"value":267618,"prior":146268,"page":10,"q3":101132,"q3Prior":44572},"grossProfit":{"value":104881,"prior":21637,"page":10,"q3":49447,"q3Prior":-5506},"operatingProfit":{"value":46355,"prior":-3463,"page":10,"q3":25271,"q3Prior":5035},"pretax":{"value":64336,"prior":15183,"page":10,"q3":29936,"q3Prior":4024},"netProfit":{"value":43665,"prior":7565,"page":10,"q3":22760,"q3Prior":3025},"operatingCashFlow":{"value":156529,"prior":78689,"page":12},"investing":{"value":-325830,"prior":-144536,"page":12},"financing":{"value":149677,"prior":95415,"page":13},"cashChange":{"value":-19623,"prior":29568,"page":13},"capex":{"value":-95925,"prior":-68827,"page":12},"dividends":{"value":-7005,"prior":-893,"page":13}}},"financials":[]},{"ticker":"VJC","name":"Vietjet Air","sector":"Transportation","interim":{"kind":"corporate","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2510612/20261030%20%E2%80%93%20VJC%20%E2%80%93%20Bao%20cao%20tai%20chinh%20hop%20nhat%20Q3.2026%20sealed.pdf","lines":{"assets":{"value":152790,"prior":139391,"page":6},"liabilities":{"value":126210,"prior":114582,"page":7},"equity":{"value":26580,"prior":24809,"page":7},"currentAssets":{"value":56266,"prior":49719,"page":5},"currentLiabilities":{"value":50438,"prior":46605,"page":7},"cash":{"value":5210,"prior":10987,"page":5},"inventory":{"value":2560,"prior":2194,"page":5},"revenue":{"value":74385,"prior":52769,"page":8,"q3":22849,"q3Prior":16931},"cost":{"value":67816,"prior":45852,"page":8,"q3":20812,"q3Prior":14836},"grossProfit":{"value":6569,"prior":6916,"page":8,"q3":2037,"q3Prior":2096},"operatingProfit":{"value":1969,"prior":1977,"page":8,"q3":408,"q3Prior":397},"pretax":{"value":1972,"prior":2051,"page":8,"q3":410,"q3Prior":400},"netProfit":{"value":1721,"prior":1614,"page":8,"q3":348,"q3Prior":320},"operatingCashFlow":{"value":429,"prior":281,"page":9},"investing":{"value":-11036,"prior":-14468,"page":9},"financing":{"value":4723,"prior":15084,"page":10},"cashChange":{"value":-5884,"prior":897,"page":10},"capex":{"value":-14104,"prior":-16464,"page":9}}},"financials":[]},{"ticker":"VPB","name":"VPBank","sector":"Banking","interim":{"kind":"bank","scope":"consolidated","url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2505255/20261019%20-%20VPB%20-%20BCTC%20hop%20nhat%20quy%203%20nam%202026.pdf","lines":{"assets":{"value":1610787,"prior":1260150,"page":5},"liabilities":{"value":1410708,"prior":1079874,"page":6},"equity":{"value":200078,"prior":180276,"page":6},"loans":{"value":1191737,"prior":926473,"page":5},"deposits":{"value":793047,"prior":628045,"page":6},"netInterest":{"value":53092,"prior":41896,"page":8,"q3":18158,"q3Prior":15061},"fees":{"value":8644,"prior":4904,"page":8,"q3":3089,"q3Prior":2392},"pretax":{"value":29911,"prior":20396,"page":8,"q3":11031,"q3Prior":9166},"netProfit":{"value":23968,"prior":16236,"page":8,"q3":8863,"q3Prior":7364},"operatingCashFlow":{"value":46180,"prior":27398,"page":9},"investing":{"value":-11842,"prior":-32,"page":10},"financing":{"value":-3965,"prior":-3968,"page":10},"cashChange":{"value":30373,"prior":23398,"page":10}}},"financials":[]},{"ticker":"VPL","name":"Vinpearl","sector":"Hospitality","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/VPL/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":129009,"prior":86846,"page":6},"liabilities":{"value":83000,"prior":50248,"page":7},"equity":{"value":46010,"prior":36598,"page":8},"currentAssets":{"value":74440,"prior":27739,"page":5},"currentLiabilities":{"value":60384,"prior":28024,"page":7},"cash":{"value":834,"prior":1463,"page":5},"inventory":{"value":23413,"prior":5491,"page":5},"revenue":{"value":10686,"prior":9014,"page":9,"q3":3892,"q3Prior":3101},"cost":{"value":7444,"prior":6576,"page":9,"q3":2974,"q3Prior":2282},"grossProfit":{"value":3242,"prior":2438,"page":9,"q3":917,"q3Prior":819},"operatingProfit":{"value":1578,"prior":579,"page":9,"q3":754,"q3Prior":145},"pretax":{"value":3285,"prior":526,"page":9,"q3":766,"q3Prior":145},"netProfit":{"value":2829,"prior":428,"page":9,"q3":649,"q3Prior":169},"operatingCashFlow":{"value":-4207,"prior":-2739,"page":11},"investing":{"value":-12990,"prior":1835,"page":11},"financing":{"value":16568,"prior":4212,"page":12},"cashChange":{"value":-629,"prior":3308,"page":12},"capex":{"value":-1527,"prior":-1590,"page":11}}},"financials":[]},{"ticker":"VRE","name":"Vincom Retail","sector":"Real estate","interim":{"kind":"corporate","scope":"consolidated","url":"https://cdn.simplize.vn/simplizevn/report/VRE/Bao_cao_tai_chinh_Hop_nhat_quy_3_nam_2026_.pdf","lines":{"assets":{"value":62416,"prior":61279,"page":6},"liabilities":{"value":11583,"prior":12911,"page":7},"equity":{"value":50833,"prior":48368,"page":7},"currentAssets":{"value":8898,"prior":7961,"page":6},"currentLiabilities":{"value":3786,"prior":5174,"page":7},"cash":{"value":2775,"prior":4435,"page":6},"inventory":{"value":200,"prior":236,"page":6},"revenue":{"value":7041,"prior":6525,"page":8,"q3":2374,"q3Prior":2251},"cost":{"value":3168,"prior":3003,"page":8,"q3":1152,"q3Prior":1114},"grossProfit":{"value":3874,"prior":3522,"page":8,"q3":1222,"q3Prior":1137},"operatingProfit":{"value":5640,"prior":4289,"page":8,"q3":1828,"q3Prior":1448},"pretax":{"value":5895,"prior":4742,"page":9,"q3":1900,"q3Prior":1721},"netProfit":{"value":4737,"prior":3787,"page":9,"q3":1522,"q3Prior":1376},"operatingCashFlow":{"value":984,"prior":-948,"page":10},"investing":{"value":-354,"prior":-939,"page":10},"financing":{"value":-2290,"prior":1810,"page":11},"cashChange":{"value":-1660,"prior":-76,"page":11},"capex":{"value":-1636,"prior":-884,"page":10}}},"financials":[]}]};
+const packagedValuation = {"asOf":"2026-09-30","unit":"VND billion","sharesUnit":"million","priceDate":"2026-12-29","market":{"governmentYield":4.33,"equityPremium":8.13,"taxRate":20,"longRunGrowth":3},"companies":{"BSR":{"bridge":{"cash":{"value":1758,"page":4},"deposits":{"value":56893,"page":4},"investments":{"value":9,"page":4},"shortDebt":{"value":13525,"page":5},"longDebt":{"value":0,"page":5},"minority":{"value":32,"page":5}},"shares":{"value":5007.3,"page":32},"periods":[{"period":"FY 2024","revenue":123027,"gross":491,"selling":652,"admin":561,"operatingCash":-80,"securities":0,"capex":-521,"interest":261},{"period":"FY 2025","revenue":141582,"gross":6114,"selling":824,"admin":751,"operatingCash":5258,"securities":0,"capex":-857,"interest":274},{"period":"9M 2026","revenue":164217,"gross":27955,"selling":733,"admin":730,"operatingCash":14483,"securities":0,"capex":-3155,"interest":268}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/BSR/Bao_cao_thuong_nien_nam_2025_.pdf","income":43,"cash":43},"industry":"Total Market (without financials)","beta":0.9,"price":17900},"FPT":{"bridge":{"cash":{"value":7377,"page":3},"deposits":{"value":21450,"page":3},"investments":{"value":12175,"page":4},"shortDebt":{"value":14316,"page":5},"longDebt":{"value":2280,"page":5},"minority":{"value":1166,"page":6}},"shares":{"value":1885.728,"page":44},"periods":[{"period":"9M 2026","revenue":40023,"gross":12789,"selling":3209,"admin":3680,"operatingCash":952,"securities":0,"capex":-2029,"interest":612}],"industry":"Computer Services","beta":0.96,"price":45400,"notes":{"growth":[12.4,9],"text":"FPT Telecom left the consolidated accounts in 2026, so the margin uses 2026 only. Growth is the like-for-like rate FPT reports."}},"GAS":{"bridge":{"cash":{"value":15541,"page":3},"deposits":{"value":35270,"page":3},"investments":{"value":410,"page":3},"shortDebt":{"value":1551,"page":4},"longDebt":{"value":2710,"page":4},"minority":{"value":1410,"page":4}},"shares":{"value":2412.95,"page":30},"periods":[{"period":"FY 2024","revenue":103564,"gross":17654,"selling":2415,"admin":3197,"operatingCash":9035,"securities":0,"capex":-1925,"interest":319},{"period":"FY 2025","revenue":135129,"gross":17051,"selling":2602,"admin":1324,"operatingCash":13040,"securities":0,"capex":-2315,"interest":216},{"period":"9M 2026","revenue":120977,"gross":18520,"selling":1765,"admin":743,"operatingCash":12071,"securities":0,"capex":-3670,"interest":177}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/GAS/Bao_cao_thuong_nien_nam_2025_.pdf","income":76,"cash":77},"industry":"Oil/Gas Distribution","beta":0.47,"price":68000},"GVR":{"bridge":{"cash":{"value":9928,"page":6},"deposits":{"value":24064,"page":6},"investments":{"value":2476,"page":7},"shortDebt":{"value":1359,"page":8},"longDebt":{"value":1311,"page":8},"minority":{"value":6482,"page":9}},"shares":{"value":4000,"page":83},"periods":[{"period":"FY 2024","revenue":26242,"gross":6965,"selling":554,"admin":2325,"operatingCash":434,"securities":0,"capex":-596,"interest":353},{"period":"FY 2025","revenue":29078,"gross":8653,"selling":477,"admin":3209,"operatingCash":6954,"securities":0,"capex":-1158,"interest":241},{"period":"9M 2026","revenue":25434,"gross":7433,"selling":341,"admin":2210,"operatingCash":9554,"securities":0,"capex":-1123,"interest":127}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/GVR/Bao_cao_thuong_nien_nam_2025_.pdf","income":82,"cash":83},"industry":"Farming/Agriculture","beta":0.85,"price":24100},"HPG":{"bridge":{"cash":{"value":6853,"page":2},"deposits":{"value":39274,"page":2},"investments":{"value":12666,"page":3},"shortDebt":{"value":78615,"page":4},"longDebt":{"value":27122,"page":4},"minority":{"value":773,"page":5}},"shares":{"value":8442.965,"page":29},"periods":[{"period":"FY 2024","revenue":138855,"gross":18498,"selling":2337,"admin":1546,"operatingCash":6608,"securities":0,"capex":-35495,"interest":2287},{"period":"FY 2025","revenue":156116,"gross":24498,"selling":2634,"admin":1437,"operatingCash":17366,"securities":0,"capex":-25748,"interest":3115},{"period":"9M 2026","revenue":170274,"gross":30775,"selling":4755,"admin":1155,"operatingCash":20936,"securities":0,"capex":-14607,"interest":4627}],"annual":{"url":"https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/annual-report-2025.pdf","income":99,"cash":100},"industry":"Steel","beta":0.94,"price":18250},"MCH":{"bridge":{"cash":{"value":5034,"page":4},"deposits":{"value":5767,"page":4},"investments":{"value":10017,"page":5},"shortDebt":{"value":7205,"page":6},"longDebt":{"value":2386,"page":6},"minority":{"value":642,"page":6}},"shares":{"value":1307.405,"page":49},"periods":[{"period":"FY 2024","revenue":30897,"gross":14405,"selling":5904,"admin":976,"operatingCash":9227,"securities":2593,"capex":-514,"interest":328},{"period":"FY 2025","revenue":30557,"gross":13906,"selling":5749,"admin":1020,"operatingCash":2132,"securities":-2401,"capex":-1185,"interest":494},{"period":"9M 2026","revenue":24380,"gross":11118,"selling":4885,"admin":726,"operatingCash":4897,"securities":-102,"capex":-704,"interest":459}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/MCH/Bao_cao_thuong_nien_nam_2025_.pdf","income":69,"cash":70},"industry":"Food Processing","beta":0.47,"price":122800},"MSN":{"bridge":{"cash":{"value":8626,"page":6},"deposits":{"value":12642,"page":6},"investments":{"value":53218,"page":7},"shortDebt":{"value":35920,"page":8},"longDebt":{"value":33737,"page":8},"minority":{"value":9904,"page":9}},"shares":{"value":1534.951,"page":65},"periods":[{"period":"FY 2024","revenue":83178,"gross":24656,"selling":14565,"admin":3917,"operatingCash":9525,"securities":4183,"capex":-3099,"interest":6405},{"period":"FY 2025","revenue":81621,"gross":25581,"selling":14203,"admin":3714,"operatingCash":1370,"securities":-3824,"capex":-1878,"interest":5418},{"period":"9M 2026","revenue":89118,"gross":27237,"selling":13004,"admin":2982,"operatingCash":2428,"securities":-2712,"capex":-1795,"interest":4328}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/MSN/Bao_cao_thuong_nien_nam_2025_.pdf","income":69,"cash":70},"industry":"Total Market (without financials)","beta":0.9,"price":61900,"notes":{"shares":"Includes 74.6 million preference shares that convert one for one."}},"MWG":{"bridge":{"cash":{"value":6456,"page":8},"deposits":{"value":53315,"page":8},"investments":{"value":3795,"page":9},"shortDebt":{"value":27774,"page":10},"longDebt":{"value":0,"page":10},"minority":{"value":5181,"page":10}},"shares":{"value":1475.694,"page":43},"periods":[{"period":"FY 2024","revenue":134341,"gross":27499,"selling":19850,"admin":3566,"operatingCash":8517,"securities":0,"capex":-304,"interest":1137},{"period":"FY 2025","revenue":155928,"gross":31002,"selling":19331,"admin":4596,"operatingCash":6096,"securities":0,"capex":-888,"interest":1471},{"period":"9M 2026","revenue":147827,"gross":31941,"selling":18153,"admin":3833,"operatingCash":3044,"securities":0,"capex":-1216,"interest":1308}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/MWG/Bao_cao_thuong_nien_nam_2025_.pdf","income":85,"cash":88},"industry":"Retail (Special Lines)","beta":1,"price":65000,"notes":{"shares":"Excludes 1.3 million treasury shares."}},"SAB":{"bridge":{"cash":{"value":2392,"page":6},"deposits":{"value":16134,"page":6},"investments":{"value":3198,"page":7},"shortDebt":{"value":108,"page":8},"longDebt":{"value":167,"page":8},"minority":{"value":1913,"page":9}},"shares":{"value":1282.562,"page":39},"periods":[{"period":"FY 2024","revenue":31872,"gross":9318,"selling":4042,"admin":839,"operatingCash":4363,"securities":0,"capex":-296,"interest":27},{"period":"FY 2025","revenue":25888,"gross":9301,"selling":4022,"admin":984,"operatingCash":3899,"securities":0,"capex":-242,"interest":34},{"period":"9M 2026","revenue":20029,"gross":7615,"selling":3132,"admin":740,"operatingCash":4124,"securities":0,"capex":-220,"interest":20}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/SAB/Bao_cao_thuong_nien_nam_2025_.zip","income":69,"cash":70},"industry":"Beverage (Alcoholic)","beta":0.63,"price":40500},"VHM":{"bridge":{"cash":{"value":39530,"page":9},"deposits":{"value":15921,"page":9},"investments":{"value":60337,"page":10},"shortDebt":{"value":65251,"page":11},"longDebt":{"value":175371,"page":11},"minority":{"value":21044,"page":12}},"shares":{"value":8214.824,"page":62},"periods":[{"period":"FY 2024","revenue":102323,"gross":32967,"selling":3791,"admin":4593,"operatingCash":-22400,"securities":-1500,"capex":-10645,"interest":7589},{"period":"FY 2025","revenue":153271,"gross":46343,"selling":1899,"admin":6188,"operatingCash":41189,"securities":3628,"capex":-15431,"interest":11214},{"period":"9M 2026","revenue":202586,"gross":118625,"selling":1551,"admin":4687,"operatingCash":181070,"securities":0,"capex":-13838,"interest":10958}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/VHM/Bao_cao_thuong_nien_nam_2025_.pdf","income":92,"cash":93},"industry":"Real Estate (Development)","beta":0.56,"price":48000},"VIC":{"bridge":{"cash":{"value":52603,"page":6},"deposits":{"value":54242,"page":6},"investments":{"value":51987,"page":7},"shortDebt":{"value":136405,"page":8},"longDebt":{"value":253495,"page":8},"minority":{"value":43167,"page":9}},"shares":{"value":7762.186,"page":9},"periods":[{"period":"FY 2024","revenue":189068,"gross":27301,"selling":18054,"admin":15148,"operatingCash":20846,"securities":-450,"capex":-48567,"interest":22980},{"period":"FY 2025","revenue":331838,"gross":52683,"selling":31065,"admin":17989,"operatingCash":69245,"securities":3628,"capex":-76157,"interest":29160},{"period":"9M 2026","revenue":372499,"gross":104881,"selling":26164,"admin":16836,"operatingCash":156529,"securities":783,"capex":-95925,"interest":28830}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/VIC/Bao_cao_thuong_nien_nam_2025_.pdf","income":110,"cash":110},"industry":"Total Market (without financials)","beta":0.9,"price":244000},"VJC":{"bridge":{"cash":{"value":5210,"page":5},"deposits":{"value":5290,"page":5},"investments":{"value":1044,"page":6},"shortDebt":{"value":27949,"page":7},"longDebt":{"value":42594,"page":7},"minority":{"value":49,"page":7}},"shares":{"value":769.093,"page":47},"periods":[{"period":"FY 2024","revenue":72045,"gross":7153,"selling":2597,"admin":1396,"operatingCash":-1682,"securities":0,"capex":-8787,"interest":3212},{"period":"FY 2025","revenue":82093,"gross":8469,"selling":2406,"admin":2132,"operatingCash":1509,"securities":0,"capex":-31207,"interest":3620},{"period":"9M 2026","revenue":74385,"gross":6569,"selling":1923,"admin":887,"operatingCash":429,"securities":0,"capex":-14104,"interest":2748}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/VJC/Bao_cao_thuong_nien_nam_2025_.zip","income":90,"cash":90},"industry":"Air Transport","beta":0.76,"price":143900},"VNM":{"bridge":{"cash":{"value":3612,"page":7},"deposits":{"value":22926,"page":7},"investments":{"value":1117,"page":9},"shortDebt":{"value":8385,"page":10},"longDebt":{"value":97,"page":10},"minority":{"value":3793,"page":10}},"shares":{"value":2089.955,"page":59},"periods":[{"period":"FY 2024","revenue":61783,"gross":25590,"selling":13358,"admin":1828,"operatingCash":9686,"securities":0,"capex":-1742,"interest":279},{"period":"FY 2025","revenue":63646,"gross":26209,"selling":13642,"admin":1904,"operatingCash":8668,"securities":0,"capex":-1762,"interest":326},{"period":"9M 2026","revenue":53461,"gross":22737,"selling":11714,"admin":1519,"operatingCash":7746,"securities":0,"capex":-1312,"interest":334}],"annual":{"url":"https://staticfile.hsx.vn/Uploads/UploadDocuments/2440890/20260227%20-%20VNM%20-%20BCTC%20HOP%20NHAT%202025%20-%20DA%20KIEM%20TOAN.pdf","income":10,"cash":12},"industry":"Food Processing","beta":0.47,"price":54900},"VPL":{"bridge":{"cash":{"value":834,"page":5},"deposits":{"value":23298,"page":5},"investments":{"value":9999,"page":6},"shortDebt":{"value":3345,"page":7},"longDebt":{"value":18774,"page":7},"minority":{"value":3,"page":8}},"shares":{"value":1877.45,"page":8},"periods":[{"period":"FY 2024","revenue":14376,"gross":2863,"selling":618,"admin":1664,"operatingCash":22409,"securities":0,"capex":-3533,"interest":1326},{"period":"FY 2025","revenue":15539,"gross":5394,"selling":527,"admin":2067,"operatingCash":-1400,"securities":0,"capex":-1544,"interest":1221},{"period":"9M 2026","revenue":10686,"gross":3242,"selling":425,"admin":1707,"operatingCash":-4207,"securities":0,"capex":-1527,"interest":699}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/VPL/Bao_cao_thuong_nien_nam_2025_.pdf","income":69,"cash":69},"industry":"Hotel/Gaming","beta":0.88,"price":93400,"notes":{"shares":"Includes 84.2 million preference shares."}},"VRE":{"bridge":{"cash":{"value":2775,"page":6},"deposits":{"value":2340,"page":6},"investments":{"value":0,"page":6},"shortDebt":{"value":19,"page":7},"longDebt":{"value":6341,"page":7},"minority":{"value":0,"page":7}},"shares":{"value":2272.318,"page":33},"periods":[{"period":"FY 2024","revenue":8939,"gross":4755,"selling":341,"admin":642,"operatingCash":758,"securities":0,"capex":-4192,"interest":566},{"period":"FY 2025","revenue":8837,"gross":4732,"selling":271,"admin":568,"operatingCash":-3262,"securities":0,"capex":-2686,"interest":628},{"period":"9M 2026","revenue":7041,"gross":3874,"selling":158,"admin":243,"operatingCash":984,"securities":-2203,"capex":-1636,"interest":611}],"annual":{"url":"https://cdn.simplize.vn/simplizevn/report/VRE/Bao_cao_thuong_nien_nam_2025_.pdf","income":255,"cash":256},"industry":"Real Estate (Operations & Services)","beta":0.86,"price":22100,"notes":{"shares":"Excludes 56.5 million treasury shares."}}}};
+const packagedRecord = {"end":"2026-12-29","valuations":57,"miss":43,"close":20,"correlation":0.13,"above":9,"aboveBeat":3,"companies":{"BSR":[{"date":"2023-04-17","value":16076,"price":16400,"change":91,"index":49},{"date":"2024-04-15","value":47967,"price":18900,"change":59,"index":29},{"date":"2025-04-15","value":28020,"price":15950,"change":83,"index":28},{"date":"2026-04-15","value":12462,"price":26150,"change":-31,"index":-13}],"FPT":[{"date":"2023-04-17","value":55583,"price":79600,"change":5,"index":49},{"date":"2024-04-15","value":87797,"price":111600,"change":-37,"index":29},{"date":"2025-04-15","value":86295,"price":116000,"change":-48,"index":28},{"date":"2026-04-15","value":83600,"price":75100,"change":-31,"index":-13}],"GAS":[{"date":"2023-04-17","value":94951,"price":97200,"change":5,"index":49},{"date":"2024-04-15","value":103198,"price":76000,"change":7,"index":29},{"date":"2025-04-15","value":93545,"price":58200,"change":28,"index":28},{"date":"2026-04-15","value":109331,"price":79200,"change":-12,"index":-13}],"GVR":[{"date":"2023-04-17","value":5905,"price":15400,"change":65,"index":49},{"date":"2024-04-15","value":7908,"price":29800,"change":-16,"index":29},{"date":"2025-04-15","value":9352,"price":24400,"change":2,"index":28},{"date":"2026-04-15","value":11017,"price":33000,"change":-26,"index":-13}],"HPG":[{"date":"2023-04-17","value":22838,"price":20850,"change":29,"index":49},{"date":"2024-04-15","value":16797,"price":28500,"change":-5,"index":29},{"date":"2025-04-15","value":4121,"price":25850,"change":-5,"index":28},{"date":"2026-04-15","value":6081,"price":28050,"change":-27,"index":-13}],"MCH":[{"date":"2023-04-17","value":63978,"price":65400,"change":328,"index":49},{"date":"2024-04-15","value":111969,"price":128000,"change":106,"index":29},{"date":"2025-04-15","value":117527,"price":118000,"change":32,"index":28},{"date":"2026-04-15","value":73641,"price":140000,"change":-11,"index":-13}],"MSN":[{"date":"2023-04-17","value":null,"price":78100,"change":-21,"index":49},{"date":"2024-04-15","value":null,"price":66900,"change":-7,"index":29},{"date":"2025-04-15","value":6883,"price":58500,"change":6,"index":28},{"date":"2026-04-15","value":14410,"price":77200,"change":-20,"index":-13}],"MWG":[{"date":"2023-04-17","value":25535,"price":39850,"change":86,"index":49},{"date":"2024-04-15","value":24368,"price":49900,"change":48,"index":29},{"date":"2025-04-15","value":25941,"price":57100,"change":29,"index":28},{"date":"2026-04-15","value":35090,"price":80000,"change":-17,"index":-13}],"SAB":[{"date":"2023-04-17","value":116221,"price":164000,"change":-30,"index":49},{"date":"2024-04-15","value":54805,"price":55000,"change":0,"index":29},{"date":"2025-04-15","value":70636,"price":48700,"change":6,"index":28},{"date":"2026-04-15","value":49868,"price":46150,"change":1,"index":-13}],"VHM":[{"date":"2023-04-17","value":33444,"price":50300,"change":98,"index":49},{"date":"2024-04-15","value":138765,"price":42400,"change":135,"index":29},{"date":"2025-04-15","value":53902,"price":57500,"change":73,"index":28},{"date":"2026-04-15","value":63939,"price":137000,"change":-27,"index":-13}],"VIC":[{"date":"2023-04-17","value":null,"price":52900,"change":822,"index":49},{"date":"2024-04-15","value":null,"price":47000,"change":938,"index":29},{"date":"2025-04-15","value":null,"price":70500,"change":592,"index":28},{"date":"2026-04-15","value":null,"price":177000,"change":38,"index":-13}],"VJC":[{"date":"2023-04-17","value":null,"price":99600,"change":88,"index":49},{"date":"2024-04-15","value":null,"price":105900,"change":77,"index":29},{"date":"2025-04-15","value":null,"price":83300,"change":125,"index":28},{"date":"2026-04-15","value":null,"price":178200,"change":5,"index":-13}],"VNM":[{"date":"2023-04-17","value":49864,"price":71700,"change":1,"index":49},{"date":"2024-04-15","value":75028,"price":64900,"change":6,"index":29},{"date":"2025-04-15","value":89099,"price":56300,"change":17,"index":28},{"date":"2026-04-15","value":69494,"price":61300,"change":-1,"index":-13}],"VPL":[{"date":"2026-04-15","value":null,"price":84000,"change":11,"index":-13}],"VRE":[{"date":"2023-04-17","value":7755,"price":28300,"change":-19,"index":49},{"date":"2024-04-15","value":14133,"price":22500,"change":2,"index":29},{"date":"2025-04-15","value":8508,"price":20300,"change":13,"index":28},{"date":"2026-04-15","value":7911,"price":29300,"change":-22,"index":-13}]}};
+// Vietnamese and English. Sentences sit beside each other in the code as say('English','Tiếng Việt').
+// Short labels that repeat, and text that comes from the data files, are looked up here with tell().
+// Vietnamese is the first language. A visitor's choice is remembered in the browser.
+const languages={vi:'Tiếng Việt',en:'English'};
+let language='vi';
+const inVietnamese=()=>language==='vi';
+const say=(english,vietnamese)=>inVietnamese()?vietnamese:english;
+function setLanguage(next){if(Object.hasOwn(languages,next))language=next;return language;}
+
+const words={
+  // Statement lines and ratios
+  'Net interest income':'Thu nhập lãi thuần','Net fee income':'Lãi thuần từ dịch vụ','Net customer loans':'Cho vay khách hàng','Customer deposits':'Tiền gửi của khách hàng',
+  'Operating revenue':'Doanh thu hoạt động','Net cash flow before FX':'Dòng tiền thuần trước tỷ giá','Gross sales':'Doanh thu gộp','Revenue deductions':'Các khoản giảm trừ doanh thu',
+  'Net revenue':'Doanh thu thuần','Cost of sales':'Giá vốn hàng bán','Gross profit':'Lợi nhuận gộp','Interest expense':'Chi phí lãi vay','Selling expenses':'Chi phí bán hàng',
+  'Operating profit':'Lợi nhuận thuần từ kinh doanh','Profit before tax':'Lợi nhuận trước thuế','Net profit':'Lợi nhuận sau thuế','Cash & equivalents':'Tiền và tương đương tiền',
+  'Inventories':'Hàng tồn kho','Current assets':'Tài sản ngắn hạn','Total assets':'Tổng tài sản','Current liabilities':'Nợ ngắn hạn','Total liabilities':'Nợ phải trả',
+  'Total equity':'Vốn chủ sở hữu','Working capital':'Vốn lưu động','Operating cash flow':'Dòng tiền kinh doanh','Long-term asset purchases':'Chi mua tài sản dài hạn',
+  'Investing cash flow':'Dòng tiền đầu tư','Cash distributions':'Tiền trả cổ tức','Financing cash flow':'Dòng tiền tài chính','Free cash flow':'Dòng tiền tự do',
+  'Revenue growth':'Tăng trưởng doanh thu','Net profit growth':'Tăng trưởng lợi nhuận','Net margin':'Biên lợi nhuận ròng','Gross margin':'Biên lợi nhuận gộp','Operating margin':'Biên lợi nhuận kinh doanh',
+  'Return on equity':'ROE','Return on assets':'ROA','Current ratio':'Hệ số thanh toán ngắn hạn','Cash conversion':'Tỷ lệ chuyển đổi tiền mặt','Liabilities / equity':'Nợ / vốn chủ sở hữu',
+  'Asset purchases':'Mua tài sản','Net flow before FX':'Dòng tiền thuần',
+  // Formulas
+  'Net revenue ÷ prior-year revenue − 1':'Doanh thu thuần ÷ doanh thu năm trước − 1','Net profit ÷ prior-year profit − 1':'Lợi nhuận sau thuế ÷ lợi nhuận năm trước − 1',
+  'Net profit ÷ net revenue':'Lợi nhuận sau thuế ÷ doanh thu thuần','Gross profit ÷ net revenue':'Lợi nhuận gộp ÷ doanh thu thuần','Operating profit ÷ net revenue':'Lợi nhuận kinh doanh ÷ doanh thu thuần',
+  'Net profit ÷ average equity':'Lợi nhuận sau thuế ÷ vốn chủ sở hữu bình quân','Net profit ÷ average assets':'Lợi nhuận sau thuế ÷ tổng tài sản bình quân','Current assets ÷ current liabilities':'Tài sản ngắn hạn ÷ nợ ngắn hạn',
+  'Operating cash flow ÷ net profit':'Dòng tiền kinh doanh ÷ lợi nhuận sau thuế','Total liabilities ÷ equity':'Nợ phải trả ÷ vốn chủ sở hữu','Current assets − current liabilities':'Tài sản ngắn hạn − nợ ngắn hạn',
+  'Operating cash flow + signed purchases of fixed and other long-term assets':'Dòng tiền kinh doanh + chi mua tài sản cố định và dài hạn khác (số âm)',
+  // Statements and pages
+  'Income Statement':'Kết quả kinh doanh','Balance Sheet':'Cân đối kế toán','Cash Flow Statement':'Lưu chuyển tiền tệ','Ratios':'Chỉ số','Segments & KPIs':'Mảng kinh doanh','Custom Metrics':'Chỉ số tự chọn',
+  'Overview':'Tổng quan','Financials':'Báo cáo tài chính','Price & quarters':'Giá & quý','DCF valuation':'Định giá DCF','Investor Relations':'Quan hệ cổ đông','Research':'Ghi chú','Estimates':'Kế hoạch',
+  'News':'Tin tức','Ownership':'Cổ đông','Industry':'Cùng ngành','Dividends':'Cổ tức','Modeling':'Kịch bản','Filings':'Tài liệu',
+  'Markets':'Thị trường','Dashboard':'Bảng chính','Analysis':'Phân tích','Charting':'Biểu đồ','Compare':'So sánh','Screener':'Bộ lọc','Watchlist':'Theo dõi','Calendar':'Lịch','Data':'Dữ liệu','Guide':'Hướng dẫn',
+  // Headings and control labels
+  'Company overview':'Tổng quan doanh nghiệp','FY2025 estimates vs. actuals':'Kế hoạch và thực tế 2025','Three-year scenario':'Kịch bản ba năm','Imported dataset':'Dữ liệu đã nhập','Net profit by company':'Lợi nhuận sau thuế theo doanh nghiệp',
+  'Company results':'Kết quả kinh doanh','Events calendar · 2025 archive':'Lịch sự kiện · Lưu trữ 2025','Investor relations':'Quan hệ cổ đông','Dividends and distributions':'Cổ tức và lợi nhuận đã chia',
+  'Vietnam · Macro data & funds':'Việt Nam · Số liệu vĩ mô & quỹ','Quotes & price history':'Giá & lịch sử giá','Data & sources':'Dữ liệu & nguồn','How it works':'Cách hoạt động','Discounted cash flow':'Chiết khấu dòng tiền',
+  'Reporting period':'Kỳ báo cáo','First year':'Năm đầu','Last year':'Năm cuối','Numerator':'Tử số','Denominator':'Mẫu số','Sector':'Ngành','Screen metric':'Chỉ số lọc','Chart ticker':'Mã trên biểu đồ',
+  'Company ticker':'Mã chứng khoán','Chart metric':'Chỉ số biểu đồ','Valuation company':'Doanh nghiệp định giá','All sectors':'Tất cả ngành',
+  // Sectors, companies and research from the data files
+  'Technology & telecom':'Công nghệ & viễn thông','Consumer staples':'Hàng tiêu dùng','Materials':'Nguyên vật liệu','Banking':'Ngân hàng','Energy':'Năng lượng','Retail':'Bán lẻ','Securities':'Chứng khoán',
+  'Real estate':'Bất động sản','Conglomerates':'Tập đoàn đa ngành','Transportation':'Vận tải','Hospitality':'Du lịch & nghỉ dưỡng',
+  'FPT Corporation':'Tập đoàn FPT','Hòa Phát Group':'Tập đoàn Hòa Phát','Asia Commercial Bank':'Ngân hàng Á Châu','Bình Sơn Refining and Petrochemical':'Lọc hóa dầu Bình Sơn',
+  'Vietnam Rubber Group':'Tập đoàn Công nghiệp Cao su Việt Nam','Military Commercial Joint Stock Bank':'Ngân hàng Quân đội','Mobile World Investment Corporation':'Thế Giới Di Động',
+  'Saigon – Hanoi Bank':'Ngân hàng Sài Gòn – Hà Nội','SSI Securities':'Chứng khoán SSI','Techcom Securities':'Chứng khoán Kỹ Thương','Vietnam International Bank':'Ngân hàng Quốc tế','SABECO':'Sabeco','Masan Group':'Tập đoàn Masan',
+  '2024 annual report · PDF pp. 148–156 · FPTS mirror':'Báo cáo thường niên 2024 · PDF tr. 148–156 · Bản lưu FPTS','2025 consolidated financial statements · PDF pp. 8–14':'BCTC hợp nhất 2025 · PDF tr. 8–14',
+  'FPT investor report library':'Thư viện báo cáo cổ đông FPT','2024 audited consolidated VAS report · PDF pp. 7–13 · 24HMoney mirror':'BCTC hợp nhất kiểm toán 2024 · PDF tr. 7–13 · Bản lưu 24HMoney',
+  '2025 consolidated financial statements · PDF pp. 7–13':'BCTC hợp nhất 2025 · PDF tr. 7–13','Report listing · published March 2025':'Trang công bố báo cáo · Tháng 3/2025',
+  '2024 annual report · consolidated statements · PDF pp. 99–107':'Báo cáo thường niên 2024 · BCTC hợp nhất · PDF tr. 99–107','2025 consolidated financial statements · PDF pp. 96–101':'BCTC hợp nhất 2025 · PDF tr. 96–101',
+  'VN30 · July 2026 HOSE review. All 30 issuers have September 2026 filings. Full-year history covers FPT, VNM and HPG for FY2023–FY2025. Amounts are rounded to VND billions.':
+    'VN30 · Kỳ cơ cấu tháng 7/2026 của HOSE. Cả 30 doanh nghiệp đều có báo cáo tháng 9/2026. Số liệu cả năm gồm FPT, VNM và HPG trong 2023–2025. Số tiền làm tròn đến tỷ đồng.',
+  'Global IT':'CNTT nước ngoài','Domestic IT':'CNTT trong nước','Telecommunications':'Viễn thông','Digital content':'Nội dung số','Education, investment & other':'Giáo dục, đầu tư & khác','Eliminations':'Loại trừ nội bộ',
+  'State':'Nhà nước','Internal shareholders':'Cổ đông nội bộ','External individuals':'Cá nhân bên ngoài','External institutions':'Tổ chức bên ngoài','Domestic':'Trong nước','Overseas':'Nước ngoài','Other':'Khác',
+  'Steel':'Thép','Agriculture':'Nông nghiệp','Foreign':'Nước ngoài','FY2024 report':'Báo cáo 2024','27 Dec 2024':'27/12/2024','17 Mar 2025':'17/3/2025',
+  'FPT sets 20% revenue growth target for 2025':'FPT đặt mục tiêu doanh thu 2025 tăng 20%','Vinamilk shareholders approve 2025 growth plan':'Cổ đông Vinamilk thông qua kế hoạch tăng trưởng 2025',
+  'Hòa Phát announces first-quarter results and 2025 targets':'Hòa Phát công bố kết quả quý 1 và mục tiêu 2025','Pre-tax profit growth':'Tăng trưởng lợi nhuận trước thuế','Pre-tax profit':'Lợi nhuận trước thuế',
+  'GDP growth · 2025 estimate':'Tăng trưởng GDP · Ước tính 2025','Average inflation · 2025':'Lạm phát bình quân · 2025','DCVFMVN30 ETF':'Quỹ ETF DCVFMVN30','VanEck Vietnam ETF':'Quỹ VanEck Vietnam ETF','Fund holdings':'Danh mục quỹ',
+  // Notes and industries in data/valuation.json
+  'FPT Telecom left the consolidated accounts in 2026, so the margin uses 2026 only. Growth is the like-for-like rate FPT reports.':'FPT Telecom không còn trong báo cáo hợp nhất từ 2026, nên biên lợi nhuận chỉ dùng số liệu 2026. Tăng trưởng là mức so sánh tương đương do FPT công bố.',
+  'Includes 74.6 million preference shares that convert one for one.':'Gồm 74,6 triệu cổ phiếu ưu đãi chuyển đổi theo tỷ lệ 1:1.','Includes 84.2 million preference shares.':'Gồm 84,2 triệu cổ phiếu ưu đãi.',
+  'Excludes 56.5 million treasury shares.':'Không gồm 56,5 triệu cổ phiếu quỹ.','Excludes 1.3 million treasury shares.':'Không gồm 1,3 triệu cổ phiếu quỹ.',
+  'Computer Services':'dịch vụ máy tính','Food Processing':'chế biến thực phẩm','Oil/Gas Distribution':'phân phối dầu khí','Farming/Agriculture':'nông nghiệp','Retail (Special Lines)':'bán lẻ chuyên biệt',
+  'Beverage (Alcoholic)':'đồ uống có cồn','Real Estate (Development)':'phát triển bất động sản','Air Transport':'hàng không','Hotel/Gaming':'khách sạn & giải trí','Real Estate (Operations & Services)':'vận hành bất động sản',
+  'Total Market (without financials)':'toàn thị trường, trừ tài chính',
+  // Messages raised by the calculation itself
+  'Enter positive first-year sales up to 1 billion VND bn.':'Nhập doanh thu năm 1 lớn hơn 0, tối đa 1 tỷ tỷ đồng.','Fill in every rate.':'Điền đủ các tỷ lệ.',
+  'Growth must exceed −100% and be at most 100%. The model requires a positive cash flow margin up to 100%.':'Tăng trưởng phải trên −100% và không quá 100%. Biên dòng tiền phải lớn hơn 0 và không quá 100%.',
+  'Use a positive WACC up to 100% and a terminal growth rate above −100% and below WACC.':'WACC phải lớn hơn 0 và không quá 100%. Tăng trưởng dài hạn phải trên −100% và thấp hơn WACC.',
+  'Enter net claims in VND billion.':'Nhập các khoản nợ và tiền theo tỷ đồng.','For per-share value, enter net claims and diluted shares in millions (at least 0.001).':'Để tính giá trị mỗi cổ phiếu, nhập đủ các khoản nợ, tiền và số cổ phiếu theo triệu (ít nhất 0,001).',
+  'Check the scale of sales and the spread between WACC and growth.':'Kiểm tra quy mô doanh thu và khoảng cách giữa WACC và tăng trưởng.','Maximum file size is 5 MB.':'Tệp tối đa 5 MB.'
+};
+const tell=text=>inVietnamese()&&Object.hasOwn(words,text)?words[text]:text;
+
+// Period names are stored in English. 9M 2026 becomes 9T 2026, and Sep 2027 becomes 9/2027.
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function when(text){
+  if(!inVietnamese())return String(text);
+  const month=name=>MONTHS.indexOf(name)+1;
+  return String(text).replace(/\b(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2,4})\b/g,(_,d,m,y)=>`${d}/${month(m)}/${y}`)
+    .replace(/\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{2,4})\b/g,(_,m,y)=>`${month(m)}/${y}`)
+    .replace(/\b9M(?= |$)/g,'9T').replace(/\bQ([1-4]) (\d{4})\b/g,'Quý $1/$2').replace(/\bFY ?(\d{4})\b/g,'Năm $1');
+}
+
 // Pure functions: the same calculations run in the browser and in Node tests.
 function ratio(numerator, denominator) {
   return Number.isFinite(numerator) && Number.isFinite(denominator) && denominator > 0
@@ -233,13 +317,14 @@ function interimCSV(companies) {
   return rows.map(r=>r.map(csvCell).join(',')).join('\r\n');
 }
 
-// Five year-end cash flows followed by a growing perpetuity.
+// Five year-end cash flows followed by a growing perpetuity. The margin can differ after year
+// five, because slower growth needs less reinvestment.
 // Rates are entered in percentage points. All monetary values use VND billion.
-function discountedCashFlow({sales,growthRate,margin,wacc,terminal,claims,shares}) {
-  const rates=[growthRate,margin,wacc,terminal];
+function discountedCashFlow({sales,growthRate,margin,terminalMargin=margin,wacc,terminal,claims,shares}) {
+  const rates=[growthRate,margin,terminalMargin,wacc,terminal];
   if(!Number.isFinite(sales)||sales<=0||sales>1e9)throw Error('Enter positive first-year sales up to 1 billion VND bn.');
-  if(!rates.every(Number.isFinite))throw Error('Fill in all four rates.');
-  if(growthRate<=-100||growthRate>100||margin<=0||margin>100)
+  if(!rates.every(Number.isFinite))throw Error('Fill in every rate.');
+  if(growthRate<=-100||growthRate>100||margin<=0||margin>100||terminalMargin<=0||terminalMargin>100)
     throw Error('Growth must exceed −100% and be at most 100%. The model requires a positive cash flow margin up to 100%.');
   if(wacc<=0||wacc>100||terminal<=-100||terminal>=wacc)
     throw Error('Use a positive WACC up to 100% and a terminal growth rate above −100% and below WACC.');
@@ -254,7 +339,7 @@ function discountedCashFlow({sales,growthRate,margin,wacc,terminal,claims,shares
     return {year:i+1,revenue,fcff,factor,pv:fcff*factor};
   });
   const last=forecast.at(-1);
-  const terminalValue=last.fcff*(1+terminal/100)*100/(wacc-terminal);
+  const terminalValue=last.revenue*terminalMargin/100*(1+terminal/100)*100/(wacc-terminal);
   const terminalPV=terminalValue*last.factor;
   const explicitPV=forecast.reduce((sum,y)=>sum+y.pv,0);
   const enterprise=explicitPV+terminalPV;
@@ -279,24 +364,111 @@ function sensitivity(inputs) {
   return {growths,rows};
 }
 
-function valuationCSV(company,inputs) {
+// `row` is the company's record in data/valuation.json. It adds the filed figure and its page.
+function valuationCSV(company,inputs,row) {
   const m=discountedCashFlow(inputs), grid=sensitivity(inputs);
   const line=company.interim.lines.revenue;
+  const filed=(...keys)=>{
+    if(!row)return [];
+    const parts=keys.map(k=>k==='shares'?row.shares:row.bridge[k]);
+    return ['In filing',parts.reduce((sum,p)=>sum+p.value,0),...new Set(parts.map(p=>company.interim.url+'#page='+p.page))];
+  };
   const rows=[
     [company.ticker,'Illustrative DCF at 30 Sep 2026','VND billion unless specified'],
     ['Reported 9M 2026 net revenue',line.value,company.interim.url+'#page='+line.page],
     ['Year 1 revenue',inputs.sales],['Growth years 2-5 (%)',inputs.growthRate],
-    ['FCFF margin (%)',inputs.margin],['WACC (%)',inputs.wacc],['Terminal growth (%)',inputs.terminal],
+    ['FCFF margin years 1-5 (%)',inputs.margin],['FCFF margin after year 5 (%)',inputs.terminalMargin??inputs.margin],['WACC (%)',inputs.wacc],['Terminal growth (%)',inputs.terminal],
     ['Year ending','Revenue','FCFF','Discount factor','Present value'],
     ...m.forecast.map(r=>['Sep '+(2026+r.year),r.revenue,r.fcff,r.factor,r.pv]),
     ['PV of 5 years',m.explicitPV],['Terminal value at year 5',m.terminalValue],
     ['PV of terminal value',m.terminalPV],['Enterprise value',m.enterprise],
-    ['Net claims',inputs.claims],['Equity value',m.equity],['Diluted shares (millions)',inputs.shares],
-    ['Value per share (VND)',m.perShare],[],
+    ['Debt',inputs.debt,...filed('shortDebt','longDebt')],['Cash and deposits',inputs.cash,...filed('cash','deposits')],
+    ['Minority interests',inputs.minority,...filed('minority')],['Long-term investments',inputs.investments,...filed('investments')],
+    ['Net claims',inputs.claims],['Equity value',m.equity],['Shares (millions)',inputs.shares,...filed('shares')],
+    ['Value per share (VND)',m.perShare],['Share price entered (VND)',inputs.price],[],
     ['Enterprise value sensitivity'],['WACC (%) / terminal growth (%)',...grid.growths],
     ...grid.rows.map(r=>[r.wacc,...r.values])
   ];
+  if(m.perShare!=null)rows.push([],['Value per share sensitivity (VND)'],['WACC (%) / terminal growth (%)',...grid.growths],
+    ...grid.rows.map(r=>[r.wacc,...r.values.map(v=>v==null||v<inputs.claims?null:(v-inputs.claims)*1000/inputs.shares)]));
   return rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+
+// Starting assumptions for the DCF tab. Every company goes through the same rules, and every
+// input comes from data/valuation.json, which records the filing page behind each figure.
+// Money is in VND billion, shares in millions, rates in percent.
+const total=(rows,pick)=>rows.reduce((sum,row)=>sum+pick(row),0);
+const within=(value,low,high)=>Math.min(high,Math.max(low,value));
+const toStep=(value,step)=>Number((Math.round(value/step)*step).toFixed(6));
+const monthsIn=period=>period.period.startsWith('9M')?9:12;
+
+// Debt and minority holders rank ahead of shareholders. Cash and investments belong to them.
+function netClaims(bridge){
+  const v=key=>bridge[key].value;
+  const debt=v('shortDebt')+v('longDebt'), cash=v('cash')+v('deposits');
+  return {debt,cash,netDebt:debt-cash,minority:v('minority'),investments:v('investments'),
+    claims:debt-cash+v('minority')-v('investments')};
+}
+
+// Gathers one company's record at the latest filing and hands it to the rules.
+function startingPoint(company,row,market){
+  const {revenue,equity}=company.interim.lines, year=name=>row.periods.find(p=>p.period===name);
+  const last=year('FY 2025'), first=year('FY 2024');
+  // Sales in the last 12 months: the full year, plus this year's nine months, less last year's.
+  const recentSales=last?last.revenue+revenue.value-revenue.prior:revenue.value*4/3;
+  const recentGrowth=row.notes?.growth?.[0]??(first
+    ?yearlyGrowth(first.revenue,recentSales,21)
+    :yearlyGrowth(revenue.prior,revenue.value,12));
+  return assumptions({...row,recentSales,recentGrowth,equity:equity.value,shares:row.shares.value},market);
+}
+function yearlyGrowth(before,after,months){return ((after/before)**(12/months)-1)*100;}
+
+// The rules themselves. They work for any reporting date, which is what lets them be backtested.
+function assumptions({periods,recentSales,recentGrowth,equity,bridge:balances,shares,price,beta:industryRisk},market){
+  const months=total(periods,monthsIn), sold=total(periods,p=>p.revenue);
+  const tax=market.taxRate/100, longRun=market.longRunGrowth;
+
+  // Sales: the last 12 months, or the average year when the last 12 months are far above it.
+  const averageSales=sold/months*12;
+  const uneven=recentSales>averageSales*1.5;
+  const baseSales=uneven?averageSales:recentSales;
+
+  // Growth: halfway between recent growth (3% to 15%) and the long-run rate.
+  const growthRate=toStep((within(recentGrowth,longRun,15)+longRun)/2,.5);
+
+  // Margin: operating profit after tax, less the share of it that growth has to be paid for with.
+  const operating=total(periods,p=>p.gross-p.selling-p.admin)/sold*100;
+  const afterTax=operating*(1-tax);
+  const bridge=netClaims(balances);
+  const invested=equity+bridge.debt-bridge.cash-bridge.investments;
+  const returns=afterTax*baseSales/invested;
+  const reinvested=growth=>within(growth/returns,0,.8);
+  const margin=toStep(afterTax*(1-reinvested(growthRate)),.1);
+  const terminalMargin=toStep(afterTax*(1-reinvested(longRun)),.1);
+
+  // Cost of capital: industry risk, adjusted for this company's own borrowing.
+  const marketCap=price*shares/1000, leverage=bridge.debt/marketCap;
+  const geared=industryRisk*(1+(1-tax)*leverage), beta=1/3+geared*2/3;
+  const equityCost=market.governmentYield+beta*market.equityPremium;
+  const interest=periods.at(-1).interest*12/monthsIn(periods.at(-1));
+  const debtCost=bridge.debt?within(interest/bridge.debt*100,market.governmentYield,12)*(1-tax):0;
+  const equityShare=marketCap/(marketCap+bridge.debt);
+  const wacc=toStep(equityCost*equityShare+debtCost*(1-equityShare),.5);
+
+  // Profit is called uneven when its range is wider than the average margin itself.
+  const margins=periods.map(p=>(p.gross-p.selling-p.admin)/p.revenue*100);
+  const lowest=Math.min(...margins), highest=Math.max(...margins);
+  const swings=highest-lowest>operating;
+
+  // What the cash flow statements show for the same months, for comparison only.
+  const actual=total(periods,p=>p.operatingCash-p.securities+p.capex+p.interest*(1-tax))/sold*100;
+
+  return {
+    inputs:{sales:Math.round(baseSales*(1+growthRate/100)),growthRate,margin,terminalMargin,wacc,terminal:longRun,
+      claims:bridge.claims,shares},
+    basis:{recentSales,averageSales,uneven,baseSales,recentGrowth,operating,lowest,highest,swings,afterTax,returns,actual,
+      invested,marketCap,beta,equityCost,debtCost,equityShare,months,...bridge}
+  };
 }
 
 // Supplemental historical research is only shown with the reviewed dataset.
@@ -337,10 +509,849 @@ const resources = [
   ['VanEck Vietnam ETF', 'Fund holdings', 'https://www.vaneck.com/us/en/investments/vietnam-etf-vnm/holdings/']
 ];
 
+// The opening scene. The logo's pill stands in the mist as a shell of stone blocks with
+// gold light behind the seams. Scrolling breaks the shell, and the same blocks land as
+// the DCF towers. One full block stands for VND 2,000 billion, so towers can be counted.
+// three.js is loaded only when the scene is needed.
+const TOWER_X=[-9,-5.5,-2,1.5,5];
+const TERMINAL_X=10;
+const BLOCK_COUNT=176;
+const blockValue=2000;
+// The first blocks belong to the five years. The rest are kept for the terminal value.
+const YEAR_BLOCKS=8;
+const TERMINAL_BLOCKS=BLOCK_COUNT-YEAR_BLOCKS*5;
+
+function towerHeights(model,frame){
+  return {
+    years:model.forecast.map(r=>(r.fcff+(r.pv-r.fcff)*frame.discount)/blockValue),
+    ghosts:model.forecast.map(r=>r.fcff/blockValue),
+    terminal:model.terminalPV/blockValue*frame.value
+  };
+}
+// How much of block k is filled in a tower of this height.
+function blockFill(height,k){return Math.min(1,Math.max(0,height-k));}
+const towerCapacity={year:YEAR_BLOCKS,terminal:TERMINAL_BLOCKS};
+
+let threeLoading;
+function loadThree(){
+  if(window.THREE)return Promise.resolve(window.THREE);
+  threeLoading??=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='./vendor/three.custom.min.js?v=2';
+    script.onload=()=>resolve(window.THREE);
+    script.onerror=()=>{threeLoading=null;reject(new Error('three.js could not be loaded'));};
+    document.head.append(script);
+  });
+  return threeLoading;
+}
+
+// Repeatable pseudo-random numbers keep the scene identical on every visit.
+function seeded(seed){
+  return ()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+}
+const between=(t,a,b)=>{const u=Math.min(1,Math.max(0,(t-a)/(b-a)));return u*u*(3-2*u);};
+
+const NOISE=`
+  float h1(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+  float n3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+    return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),
+      mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}
+  float rock(vec3 p){return n3(p)*.5+n3(p*2.1+7.)*.27+n3(p*4.7+3.)*.15+n3(p*10.3)*.08;}
+  vec3 roughen(vec3 view,vec3 normal,float height,float amount){
+    vec3 dx=dFdx(view),dy=dFdy(view),a=cross(dy,normal),b=cross(normal,dx);
+    float d=dot(dx,a);
+    vec3 g=sign(d)*(dFdx(height)*a+dFdy(height)*b);
+    return normalize(abs(d)*normal-g*amount);
+  }`;
+
+function buildBlocks(T,canvas,hud){
+  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+  renderer.toneMapping=T.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.05;
+  renderer.shadowMap.enabled=true;
+  const scene=new T.Scene();
+  const mist=new T.Color('#454440');
+  scene.fog=new T.FogExp2(mist,.01);
+  const camera=new T.PerspectiveCamera(32,1,1,1200);
+
+  // A small studio of light panels gives the gold something to reflect.
+  const studio=new T.Scene();
+  studio.background=new T.Color('#191712');
+  const panel=(w,h,x,y,z,color,power)=>{
+    const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(power),side:T.DoubleSide}));
+    m.position.set(x,y,z);m.lookAt(0,0,0);studio.add(m);
+  };
+  panel(9,16,-15,7,9,'#fff6e2',6.5);
+  panel(3,20,15,4,5,'#ffe7b4',8);
+  panel(30,10,0,17,-3,'#f4ecdc',3.6);
+  panel(40,6,0,-9,14,'#6b4a10',1.1);
+  const pmrem=new T.PMREMGenerator(renderer);
+  scene.environment=pmrem.fromScene(studio,.03).texture;
+  scene.environmentIntensity=1;
+  const sun=new T.DirectionalLight('#fff8ea',2.5);
+  sun.castShadow=true;
+  sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;
+  scene.add(sun,sun.target);
+
+  const glow={hearth:{value:1},towers:{value:0},time:{value:0}};
+
+  // Stone turns to gold, one block at a time, as each lands in a tower.
+  const skin=new T.MeshStandardMaterial({color:'#ffffff',metalness:0,roughness:1});
+  skin.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,glow);
+    shader.vertexShader=shader.vertexShader.replace('#include <common>',`#include <common>
+      attribute float gilt,seed;varying float vGilt,vSeed;varying vec3 vSpot,vWorld,vOut,vUnit;`)
+      .replace('#include <begin_vertex>',`#include <begin_vertex>
+        vec3 size=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));
+        vGilt=gilt;vSeed=seed;vUnit=position;vSpot=position*size+seed*31.;
+        vWorld=(modelMatrix*instanceMatrix*vec4(position,1.)).xyz;
+        vOut=normalize(mat3(instanceMatrix)*(normal/max(size*size,vec3(1e-6))));`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+      varying float vGilt,vSeed;varying vec3 vSpot,vWorld,vOut,vUnit;uniform float hearth;${NOISE}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>
+        float grit=rock(vSpot*1.35);
+        vec3 a=abs(vUnit)*2.;
+        float rim=smoothstep(.8,1.,max(min(a.x,a.y),max(min(a.y,a.z),min(a.x,a.z))));
+        float snow=smoothstep(.25,.9,vOut.y+grit*.7-.2);
+        vec3 stone=mix(vec3(.082,.081,.078),vec3(.25,.247,.237),grit)*(.82+.36*fract(vSeed*7.3));
+        stone=mix(stone,vec3(.6,.595,.575),max(snow*.72,rim*.3*grit));
+        diffuseColor.rgb=mix(stone,vec3(1.,.63,.08)*(.9+.2*grit),vGilt);`)
+      .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.94,.3+.2*grit,vGilt);')
+      .replace('#include <metalnessmap_fragment>','float metalnessFactor=vGilt;')
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        normal=roughen(-vViewPosition,normal,grit,mix(1.05,.16,vGilt));`)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+        vec3 inward=normalize(vec3(-vWorld.x,min(0.,11.6-vWorld.y),-vWorld.z));
+        float reach=length(vec3(vWorld.x,max(0.,vWorld.y-11.6),vWorld.z));
+        float lit=pow(max(0.,dot(normalize(vOut),inward)*.62+.34),1.7)*exp(-max(0.,reach-2.6)*.62);
+        totalEmissiveRadiance+=vec3(1.,.62,.13)*lit*hearth*(1.-vGilt)*7.+vec3(1.,.6,.08)*vGilt*(.07+.1*max(0.,vOut.y));`);
+  };
+  const brick=new T.RoundedBoxGeometry(1,1,1,3,.075);
+  const rand=seeded(29);
+  const gilt=new T.InstancedBufferAttribute(new Float32Array(BLOCK_COUNT),1).setUsage(T.DynamicDrawUsage);
+  const seeds=new T.InstancedBufferAttribute(Float32Array.from({length:BLOCK_COUNT},()=>rand()),1);
+  brick.setAttribute('gilt',gilt);brick.setAttribute('seed',seeds);
+  const wall=new T.InstancedMesh(brick,skin,BLOCK_COUNT);
+  wall.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  wall.frustumCulled=false;wall.castShadow=wall.receiveShadow=true;
+  scene.add(wall);
+
+  // Where every block sits in the shell: courses around a pill, then rings over its top.
+  const RADIUS=3.3, COURSE=1.3, ROWS=9, AROUND=11, shell=[];
+  const basis=new T.Matrix4();
+  function seat(angle,lift,ring,y,w,h,loose){
+    const out=new T.Vector3(Math.cos(lift)*Math.sin(angle),Math.sin(lift),Math.cos(lift)*Math.cos(angle));
+    const side=new T.Vector3(Math.cos(angle),0,-Math.sin(angle)), up=new T.Vector3().crossVectors(out,side);
+    basis.makeBasis(side,up,out);
+    shell.push({pos:new T.Vector3(Math.sin(angle)*ring,y,Math.cos(angle)*ring),turn:new T.Quaternion().setFromRotationMatrix(basis),
+      size:new T.Vector3(w,h,1.02),out,loose});
+  }
+  for(let r=0;r<ROWS;r++)for(let i=0;i<AROUND;i++)
+    seat((i+(r%2)*.5+(rand()-.5)*.05)/AROUND*Math.PI*2,0,RADIUS,(r+.5)*COURSE,2*Math.PI*RADIUS/AROUND-.12+(rand()-.5)*.06,COURSE-.12,Math.max(0,r-4)/ROWS*.55);
+  [[10,.26],[7,.76],[3,1.2]].forEach(([n,lift],ring)=>{
+    for(let i=0;i<n;i++)seat((i+ring*.5)/n*Math.PI*2,lift,RADIUS*Math.cos(lift),ROWS*COURSE+RADIUS*Math.sin(lift),2*Math.PI*RADIUS*Math.cos(lift)/n-.2,RADIUS*.5-.12,.62+ring*.2);
+  });
+  // Spare blocks lie around the base or hang in the mist.
+  const inShell=shell.length;
+  for(let i=inShell;i<BLOCK_COUNT;i++){
+    const angle=rand()*Math.PI*2, away=7+Math.pow(rand(),1.6)*22, small=.35+rand()*.75, air=rand()<.3;
+    const out=new T.Vector3(Math.sin(angle),.2,Math.cos(angle)).normalize();
+    shell.push({pos:new T.Vector3(Math.sin(angle)*away,air?6+rand()*13:small*.3,Math.cos(angle)*away*.8-3),
+      turn:new T.Quaternion(rand()-.5,rand()-.5,rand()-.5,1).normalize(),size:new T.Vector3(1.6*small,1.05*small,1.1*small),out,loose:air?1:0,spare:true});
+  }
+  // The years take blocks from the whole shell, so it breaks evenly.
+  const order=Array.from({length:BLOCK_COUNT},(_,i)=>i).sort((a,b)=>(a*83%inShell)-(b*83%inShell));
+  const actors=order.map((home,i)=>{
+    const year=i<YEAR_BLOCKS*5?Math.floor(i/YEAR_BLOCKS):-1;
+    return {...shell[home],year,k:year<0?i-YEAR_BLOCKS*5:i%YEAR_BLOCKS,delay:rand(),phase:rand()*40,push:0,yaw:(rand()-.5)*.07,
+      spin:new T.Quaternion(rand()-.5,rand()-.5,rand()-.5,.35).normalize(),visible:true};
+  });
+
+  const light=new T.ShaderMaterial({
+    uniforms:{power:{value:1},time:glow.time},fog:false,
+    vertexShader:'varying vec3 n,v,p;void main(){vec4 q=modelViewMatrix*vec4(position,1.);p=(modelMatrix*vec4(position,1.)).xyz;n=normalMatrix*normal;v=-q.xyz;gl_Position=projectionMatrix*q;}',
+    fragmentShader:`uniform float power,time;varying vec3 n,v,p;${NOISE}
+      void main(){float f=max(0.,dot(normalize(n),normalize(v)));float s=n3(vec3(p.x*2.,p.y*.55-time*.5,p.z*2.));
+        gl_FragColor=vec4(mix(vec3(1.,.42,.03),vec3(1.,.83,.4),f*.75+s*.3)*(1.1+1.9*f*(.6+s*.7))*power,1.);}`
+  });
+  // The gold pill inside the shell, and a thin lit core inside each tower.
+  const core=new T.Group(), CORE=2.35;
+  const coreBody=new T.Mesh(new T.CylinderGeometry(CORE,CORE,1,48,1,true).translate(0,.5,0),light);
+  const coreCap=new T.Mesh(new T.SphereGeometry(CORE,48,20,0,Math.PI*2,0,Math.PI/2),light);
+  coreBody.scale.y=ROWS*COURSE;coreCap.position.y=ROWS*COURSE;
+  core.add(coreBody,coreCap);scene.add(core);
+  const seam=new T.MeshBasicMaterial({color:new T.Color('#ffb52e').multiplyScalar(2.6)});
+  const spine=new T.BoxGeometry(1,1,1).translate(0,.5,0);
+  const spines=[...TOWER_X,TERMINAL_X].map(x=>{const m=new T.Mesh(spine,seam);m.position.x=x;scene.add(m);return m;});
+  // Thin outlines keep the undiscounted height in view.
+  const wire=new T.LineBasicMaterial({color:'#fff1c4',transparent:true,opacity:0,fog:false});
+  const frameBox=new T.EdgesGeometry(new T.BoxGeometry(1,1,1).translate(0,.5,0));
+  const ghosts=TOWER_X.map(x=>{const m=new T.LineSegments(frameBox,wire);m.position.x=x;scene.add(m);return m;});
+
+  // The four-point star from the Finsight logo.
+  const spark=new T.Shape();
+  spark.moveTo(0,1);
+  spark.bezierCurveTo(.05,.29,.23,.05,1,0);
+  spark.bezierCurveTo(.23,-.05,.05,-.29,0,-1);
+  spark.bezierCurveTo(-.05,-.29,-.23,-.05,-1,0);
+  spark.bezierCurveTo(-.23,.05,-.05,.29,0,1);
+  const starShape=new T.ExtrudeGeometry(spark,{depth:.09,bevelEnabled:true,bevelThickness:.05,bevelSize:.03,bevelSegments:4,curveSegments:22}).translate(0,0,-.045);
+  const star=new T.Mesh(starShape,new T.MeshStandardMaterial({color:'#ffc928',metalness:.7,roughness:.25,emissive:'#ffb31a',emissiveIntensity:1.7,fog:false}));
+  scene.add(star);
+
+  // Bare ground around the blocks, rising to ridges in the distance.
+  const ground=new T.PlaneGeometry(900,760,230,200).rotateX(-Math.PI/2).translate(0,0,-150);
+  {
+    const p=ground.attributes.position, wave=(x,z)=>Math.sin(x*1.7+Math.sin(z*1.3)*1.4)*Math.cos(z*1.9+Math.sin(x*.9)*1.7);
+    for(let i=0;i<p.count;i++){
+      const x=p.getX(i), z=p.getZ(i), far=Math.hypot(x*.8,z);
+      const open=between(z,34,-70)*.86+.14*between(Math.abs(x),30,170);
+      let ridge=0,size=1,step=.011;
+      for(let o=0;o<5;o++){ridge+=size*(1-Math.abs(wave(x*step+o*3.1,z*step-o*1.7)));size*=.48;step*=2.13;}
+      const bumps=wave(x*.21,z*.21)*.5+wave(x*.53+2,z*.53)*.22;
+      p.setY(i,-.16+bumps*between(far,13,34)*1.1+Math.pow(ridge/1.93,2.6)*74*between(far,38,240)*open);
+    }
+    ground.computeVertexNormals();
+  }
+  const earth=new T.MeshStandardMaterial({color:'#ffffff',roughness:1,metalness:0});
+  earth.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,glow);
+    shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWorld,vUp;')
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvWorld=position;vUp=normal;');
+    shader.fragmentShader=shader.fragmentShader.replace('#include <common>',`#include <common>
+      varying vec3 vWorld,vUp;uniform float hearth,towers;${NOISE}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>
+        float coarse=rock(vWorld*vec3(.16,.3,.16)),fine=rock(vWorld*vec3(.9,1.6,.9));
+        float grit=coarse*2.2+fine*.42;
+        float snow=smoothstep(.62,.98,vUp.y+(coarse-.5)*.55);
+        diffuseColor.rgb=mix(vec3(.058,.057,.054),vec3(.27,.267,.255),snow*(.5+.5*fine));`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        normal=roughen(-vViewPosition,normal,grit,1.5);`)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+        float base=exp(-max(0.,length(vWorld.xz)-3.4)*.3)*hearth;
+        float strip=exp(-abs(vWorld.z)*.3)*exp(-max(0.,abs(vWorld.x)-9.)*.34)*towers;
+        totalEmissiveRadiance+=vec3(1.,.58,.12)*(base*.85+strip*.22)*(.35+fine);`);
+  };
+  const land=new T.Mesh(ground,earth);land.receiveShadow=true;scene.add(land);
+
+  const dome=new T.Mesh(new T.SphereGeometry(1000,32,20),new T.ShaderMaterial({
+    side:T.BackSide,depthWrite:false,fog:false,uniforms:{tint:{value:mist},time:glow.time},
+    vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader:`uniform vec3 tint;uniform float time;varying vec3 d;${NOISE}
+      void main(){vec3 v=normalize(d);float up=max(0.,v.y);float cloud=rock(vec3(v.x*3.2+time*.012,v.y*7.,v.z*3.2));
+        gl_FragColor=vec4(mix(tint*(1.02+cloud*.22),vec3(.026,.026,.025),smoothstep(-.02,.52,up+(cloud-.5)*.22)),1.);}`
+  }));
+  scene.add(dome);
+
+  function softDisc(inner,outer){
+    const c=document.createElement('canvas');c.width=c.height=128;
+    const g=c.getContext('2d'), fill=g.createRadialGradient(64,64,0,64,64,64);
+    fill.addColorStop(0,inner);fill.addColorStop(.4,outer);fill.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=fill;g.fillRect(0,0,128,128);
+    const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;return map;
+  }
+  const haze=softDisc('rgba(146,143,134,.34)','rgba(128,125,117,.15)');
+  const banks=Array.from({length:7},(_,i)=>{
+    const s=new T.Sprite(new T.SpriteMaterial({map:haze,transparent:true,depthWrite:false,fog:false,opacity:.75}));
+    s.userData={x:(i-3)*.42+(rand()-.5)*.3,z:-.5-rand()*.9,w:1.1+rand()*.9,v:.4+rand()*.6};
+    s.renderOrder=2;scene.add(s);return s;
+  });
+
+  // Fine snow with a few gold flecks. Each speck wraps around the camera's target.
+  const FLAKES=520, flakes=new Float32Array(FLAKES*4);
+  for(let i=0;i<FLAKES*4;i++)flakes[i]=rand();
+  const flakeShape=new T.BufferGeometry();
+  flakeShape.setAttribute('position',new T.BufferAttribute(new Float32Array(FLAKES*3),3));
+  flakeShape.setAttribute('seat',new T.BufferAttribute(flakes,4));
+  const snowfall=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,uniforms:{time:glow.time,centre:{value:new T.Vector3()},span:{value:40},dot:{value:2}},
+    vertexShader:`attribute vec4 seat;uniform float time,span,dot;uniform vec3 centre;varying float a,g;
+      void main(){vec3 q=fract(seat.xyz+vec3(time*.012*(seat.w+.3),-time*.02*(seat.w*.7+.3),time*.004))-.5;
+        q.x+=sin(time*.4+seat.w*40.)*.006;a=(1.-smoothstep(.36,.5,max(abs(q.x),abs(q.y))))*(.25+seat.w*.75);g=step(.8,seat.w);
+        vec4 p=modelViewMatrix*vec4(centre+q*vec3(span*1.7,span,span),1.);gl_Position=projectionMatrix*p;
+        gl_PointSize=dot*(.6+seat.w*1.3)*span/max(1.,-p.z);}`,
+    fragmentShader:'varying float a,g;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;gl_FragColor=vec4(mix(vec3(.85,.82,.74),vec3(2.2,1.35,.3),g),a*(1.-smoothstep(.1,.5,d)));}'
+  });
+  const snow=new T.Points(flakeShape,snowfall);snow.frustumCulled=false;snow.renderOrder=3;scene.add(snow);
+
+  // Finishing passes: glow, colour fringing, and the frost that hides each change of scene.
+  const flat=new T.OrthographicCamera(-1,1,1,-1,0,1), sheet=new T.PlaneGeometry(2,2), pass=new T.Scene();
+  const cover=new T.Mesh(sheet);cover.frustumCulled=false;pass.add(cover);
+  const canvasUv='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  const target=(samples,depth)=>new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples,depthBuffer:depth,minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+  const view=target(4,true), soft=[target(0,false),target(0,false)];
+  const blur=new T.ShaderMaterial({depthTest:false,uniforms:{map:{value:null},step:{value:new T.Vector2()},cut:{value:0}},vertexShader:canvasUv,
+    fragmentShader:`uniform sampler2D map;uniform vec2 step;uniform float cut;varying vec2 u;
+      vec3 t(vec2 o){vec3 c=min(texture2D(map,u+o*step).rgb,vec3(9.));return c*mix(1.,smoothstep(.85,1.7,max(c.r,max(c.g,c.b))),cut);}
+      void main(){gl_FragColor=vec4(t(vec2(0))*.2+(t(vec2(1.4))+t(vec2(-1.4)))*.17+(t(vec2(3.3))+t(vec2(-3.3)))*.12+(t(vec2(5.6))+t(vec2(-5.6)))*.07+(t(vec2(8.4))+t(vec2(-8.4)))*.04,1.);}`});
+  const finish=new T.ShaderMaterial({depthTest:false,
+    uniforms:{map:{value:view.texture},halo:{value:soft[0].texture},time:glow.time,frost:{value:0},ratio:{value:1}},vertexShader:canvasUv,
+    fragmentShader:`uniform sampler2D map,halo;uniform float time,frost,ratio;varying vec2 u;${NOISE}
+      void main(){
+        vec2 s=vec2(u.x*ratio,u.y),c=u-.5;
+        float grain=h1(vec3(gl_FragCoord.xy*.73,fract(time)*91.));
+        vec2 move=vec2(0);float veil=0.;
+        if(frost>.002){
+          float front=rock(vec3(s*3.4,time*.25));
+          float bite=smoothstep(front-.12,front+.3,frost*1.15);
+          vec2 cell=floor(s*vec2(15.,34.));float pick=h1(vec3(cell,floor(time*9.)));
+          vec2 chip=floor(s*vec2(90.,64.)+n3(vec3(s*24.,5.))*3.);
+          vec2 ice=vec2(h1(vec3(chip,2.)),h1(vec3(chip,9.)))-.5;
+          move=ice*.034*bite+vec2(pick-.5,0.)*.13*step(.62,pick)*bite*(1.-bite*.5);
+          veil=bite*(.42+.46*front);
+        }
+        vec2 q=u+move;float fringe=.0009+dot(c,c)*.0026+length(move)*.2;
+        vec3 col=vec3(texture2D(map,q+c*fringe*2.).r,texture2D(map,q).g,texture2D(map,q-c*fringe*2.).b);
+        col+=texture2D(halo,q).rgb*.62;
+        col=mix(col,vec3(.31,.305,.285)*(.8+grain*.3),veil);
+        col*=1.-dot(c,c)*.7;
+        gl_FragColor=vec4(col,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        gl_FragColor.rgb+=(grain-.5)*.026;
+      }`});
+  function quad(material,to){cover.material=material;renderer.setRenderTarget(to);renderer.render(pass,flat);}
+
+  // Each shot names what has to fit in the free part of the screen.
+  const shot=(x,y,turn,rise,w,h)=>({x,y,turn,rise,w,h});
+  const shots=()=>({
+    opening:shot(0,9.3,-22,2.6,15,23.4),
+    forecast:shot(-2,2.9,-13,6,18.5,11.4),
+    discount:shot(-2,2.8,11,7,18.5,11.4),
+    value:wide?shot(1,peak*.53,-7,3.2,26,peak*1.4):shot(1,peak*.72,-7,3.2,26,peak*1.72)
+  });
+  let width=1,height=1,wide=true,ratio=1,peak=55;
+  const free=()=>wide?{w:.54,h:.8,dx:.2,dy:.02}:{w:.95,h:.44,dx:0,dy:.215};
+  function pose(s){
+    const room=free(), lens=2*Math.tan(camera.fov*Math.PI/360);
+    return {...s,distance:Math.max(s.h/(lens*room.h),s.w/(lens*camera.aspect*room.w))};
+  }
+  const blend=(a,b,t)=>Object.fromEntries(['x','y','turn','rise'].map(k=>[k,a[k]+(b[k]-a[k])*t])
+    .concat([['distance',Math.exp(Math.log(a.distance)*(1-t)+Math.log(b.distance)*t)]]));
+  const eye=new T.Vector3(), aim=new T.Vector3(), tip=new T.Vector3();
+  let sway=0,nod=0;
+  function frameCamera(frame,time){
+    const s=shots();
+    let c=blend(pose(s.opening),pose(s.forecast),frame.forecast);
+    if(frame.discount)c=blend(c,pose(s.discount),frame.discount);
+    if(frame.value)c=blend(c,pose(s.value),frame.value);
+    const drift=Math.sin(time*.16)*1.6*(1-frame.forecast);
+    const turn=(c.turn+sway*5+drift)*Math.PI/180, rise=(c.rise+nod*1.8)*Math.PI/180;
+    aim.set(c.x,c.y,0);
+    eye.set(c.x+Math.sin(turn)*Math.cos(rise)*c.distance,Math.max(1.2,c.y+Math.sin(rise)*c.distance),Math.cos(turn)*Math.cos(rise)*c.distance);
+    camera.position.copy(eye);camera.lookAt(aim);
+    camera.updateMatrixWorld();
+    scene.fog.density=.4/c.distance;
+    const reach=c.distance*.62;
+    sun.target.position.copy(aim);
+    sun.position.set(aim.x-reach*1.05,aim.y+reach*1.35,-reach*.35);
+    Object.assign(sun.shadow.camera,{left:-reach,right:reach,top:reach,bottom:-reach,near:1,far:reach*4});
+    sun.shadow.camera.updateProjectionMatrix();
+    snowfall.uniforms.centre.value.copy(aim);snowfall.uniforms.span.value=c.distance*.72;
+    for(const b of banks){
+      const {x,z,w,v}=b.userData, d=c.distance;
+      b.position.set(c.x+(x+Math.sin(time*.05*v+x*9)*.12)*d,d*.02,z*d-6);b.scale.set(w*d*.8,d*.17,1);
+    }
+    return c.distance;
+  }
+
+  function place(node,x,y,opacity,anchor='translate(-50%,-100%)'){
+    node.style.opacity=opacity.toFixed(3);
+    if(opacity<.01)return;
+    tip.set(x,y,0).project(camera);
+    node.style.transform=`translate3d(${((tip.x+1)*width/2).toFixed(1)}px,${((1-tip.y)*height/2).toFixed(1)}px,0) ${anchor}`;
+  }
+
+  const seatAt=new T.Vector3(), slotAt=new T.Vector3(), sizeAt=new T.Vector3(), spinAt=new T.Quaternion(), upright=new T.Quaternion(), matrix=new T.Matrix4(), axisY=new T.Vector3(0,1,0);
+  const FACE=2.35;
+  function moveBlocks(h,frame,time,arrival,pointer){
+    const closed=1-between(frame.forecast,0,.35);
+    actors.forEach((a,i)=>{
+      // In the shell: breathing, and leaning away from the pointer.
+      const breath=Math.max(0,Math.sin(time*.55+a.phase))**3*(.12+a.loose*.8)+a.loose*a.loose*(a.spare?0:1.15);
+      let want=0;
+      if(pointer&&closed>.5&&!a.spare){
+        tip.copy(a.pos).project(camera);
+        const dx=(tip.x-pointer.x)*camera.aspect, dy=tip.y-pointer.y;
+        want=a.out.dot(eye)>0?Math.exp(-(dx*dx+dy*dy)/.05)*1.25:0;
+      }
+      a.push+=(want-a.push)*.09;
+      const landed=1-Math.pow(1-Math.min(1,Math.max(0,arrival*1.7-a.delay*.7)),3);
+      const out=breath+a.push+(1-landed)*(5+a.delay*9);
+      seatAt.copy(a.pos).addScaledVector(a.out,out);
+      seatAt.y+=(1-landed)*4*a.delay+(a.spare&&a.loose?Math.sin(time*.4+a.phase)*.4:0);
+      spinAt.copy(a.turn);
+      if(out>.02)spinAt.slerp(a.spin,Math.min(.5,(1-landed)*.5+(breath+a.push)*.06));
+      sizeAt.copy(a.size);
+      let turned=0;
+      const top=a.year<0?h.terminal:h.years[a.year], fill=blockFill(top,a.k);
+      if(a.year>=0){
+        const u=between(frame.forecast,.04+a.delay*.34,.5+a.delay*.5), arc=Math.sin(Math.PI*u);
+        if(u>0){
+          slotAt.set(TOWER_X[a.year],a.k+fill/2,0);
+          seatAt.lerp(slotAt,u).addScaledVector(a.out,arc*7);seatAt.y+=arc*3;
+          upright.setFromAxisAngle(axisY,a.yaw);
+          spinAt.slerp(a.spin,arc*.7).slerp(upright,u*u);
+          slotAt.set(FACE,Math.max(.001,fill-.09),FACE);sizeAt.lerp(slotAt,u);
+          turned=between(u,.55,.98);
+        }
+      }else{
+        // Terminal blocks blow away into the mist, then drop into place from above.
+        const gone=between(frame.forecast,a.delay*.35,.45+a.delay*.5);
+        const land=between(frame.value,.0+a.k/TERMINAL_BLOCKS*.35,.25+a.k/TERMINAL_BLOCKS*.5);
+        if(land>0||gone>=1){
+          seatAt.set(TERMINAL_X,a.k+fill/2+(1-land)*(6+a.delay*10),0);
+          spinAt.copy(a.spin).slerp(upright.setFromAxisAngle(axisY,a.yaw),land);
+          sizeAt.set(FACE,Math.max(.001,fill-.09),FACE).multiplyScalar(land);turned=1;
+        }else if(gone>0){
+          seatAt.addScaledVector(a.out,gone*(12+a.delay*22));seatAt.y+=gone*gone*8;
+          spinAt.slerp(a.spin,gone);sizeAt.multiplyScalar(1-gone);
+        }
+      }
+      if(fill<=.001&&(a.year>=0?frame.forecast>.99:frame.forecast>.99))sizeAt.setScalar(0);
+      wall.setMatrixAt(i,matrix.compose(seatAt,spinAt,sizeAt));
+      gilt.array[i]=turned;
+      a.at??=new T.Vector3();a.at.copy(seatAt);
+    });
+    wall.instanceMatrix.needsUpdate=true;gilt.needsUpdate=true;
+  }
+
+  // Measuring lines join three or four blocks that face the viewer.
+  let picks=[], round=-1;
+  function drawHud(time,strength){
+    hud.root.style.opacity=strength.toFixed(3);
+    if(strength<.01)return;
+    const span=4.6, now=Math.floor(time/span), t=(time%span)/span;
+    if(now!==round){
+      round=now;
+      const facing=actors.filter(a=>!a.spare&&a.out.y<.6&&a.out.clone().normalize().dot(tip.copy(eye).setY(0).normalize())>.55&&a.pos.y>2.4);
+      // One block from each level, taken from alternate sides, so the labels stay apart.
+      const across=tip.clone().set(eye.z,0,-eye.x).normalize(), levels=hud.nodes.length;
+      picks=hud.nodes.map((_,i)=>{
+        const side=(i+now)%2?1:-1, near=facing.filter(a=>Math.floor((a.pos.y-2.4)/(12.4/levels))===levels-1-i)
+          .sort((a,b)=>side*(b.out.dot(across)-a.out.dot(across)));
+        return near[now%2]??near[0];
+      });
+      hud.change(now);
+    }
+    const fade=between(t,.02,.12)*(1-between(t,.9,1));
+    const points=picks.map((a,i)=>{
+      if(!a)return '0,0';
+      tip.copy(a.at).addScaledVector(a.out,.75).project(camera);
+      const x=(tip.x+1)*width/2, y=(1-tip.y)*height/2;
+      hud.nodes[i].style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`;
+      return x.toFixed(1)+','+y.toFixed(1);
+    });
+    hud.line.setAttribute('points',points.join(' '));
+    hud.line.style.strokeDashoffset=1-between(t,.03,.26);
+    hud.root.style.setProperty('--fade',fade.toFixed(3));
+  }
+
+  return {
+    resize(){
+      width=canvas.clientWidth||1;height=canvas.clientHeight||1;
+      wide=width/height>1.02;
+      const dpr=Math.min(devicePixelRatio||1,wide?1.5:1.75)*ratio;
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(width,height,false);
+      const w=Math.max(1,Math.round(width*dpr)), h=Math.max(1,Math.round(height*dpr));
+      view.setSize(w,h);soft.forEach(t=>t.setSize(Math.ceil(w/4),Math.ceil(h/4)));
+      const shade=wide?2048:1024;
+      if(sun.shadow.mapSize.x!==shade){sun.shadow.mapSize.set(shade,shade);sun.shadow.map?.dispose();sun.shadow.map=null;}
+      snowfall.uniforms.dot.value=2.1*dpr;
+      finish.uniforms.ratio.value=width/height;
+      camera.aspect=width/height;
+      const {dx,dy}=free();
+      camera.setViewOffset(width,height,-dx*width,-dy*height,width,height);
+      hud.line.ownerSVGElement.setAttribute('viewBox',`0 0 ${width} ${height}`);
+    },
+    soften(){ratio=.7;this.resize();},
+    lean(x,y){sway=x;nod=y;},
+    draw(model,frame,time,arrival,pointer){
+      peak=55*Math.pow(model.terminalPV/55000,.85);
+      const h=towerHeights(model,frame);
+      glow.time.value=time;
+      const distance=frameCamera(frame,time);
+      moveBlocks(h,frame,time,arrival,pointer);
+      const shell=1-between(frame.forecast,.1,.75);
+      glow.hearth.value=shell*between(arrival,.1,.9)*(.92+.08*Math.sin(time*1.7));
+      core.visible=shell>.01;
+      core.scale.set(shell,1,shell);light.uniforms.power.value=between(arrival,.05,.8)*(1+(1-shell)*2);
+      const standing=between(frame.forecast,.72,1);
+      glow.towers.value=standing;
+      spines.forEach((m,i)=>{
+        const top=(i<5?h.years[i]:h.terminal)*(i<5?standing:between(frame.value,.4,1));
+        m.visible=top>.15;m.scale.set(FACE-.2,Math.max(.01,top-.12),FACE-.2);
+      });
+      wire.opacity=frame.discount*(1-frame.value*.6)*.75;
+      ghosts.forEach((m,i)=>{m.visible=wire.opacity>.01;m.position.y=h.years[i];m.scale.set(FACE,Math.max(.01,h.ghosts[i]-h.years[i]),FACE);});
+      const opening=(1-between(frame.forecast,.0,.4))*between(arrival,.55,1), closing=between(frame.value,.78,1);
+      const shown=Math.max(opening,closing), size=distance*(wide?.036:.023)*shown, bob=Math.sin(time*1.3)*size*.05;
+      star.visible=size>.01;
+      star.scale.setScalar(size||.001);
+      star.position.set(closing>0?TERMINAL_X:0,(closing>0?h.terminal:ROWS*COURSE+RADIUS+1.7)+size*1.16+bob,0);
+      star.rotation.y=Math.sin(time*.7)*.6;
+      const mark=frame.forecast*(1-frame.value);
+      hud.years.forEach((node,i)=>place(node,TOWER_X[i],h.ghosts[i]+.4,Math.max(0,(mark-.82)/.18)));
+      const settled=Math.max(0,(frame.value-.8)/.2);
+      place(hud.terminal,TERMINAL_X-FACE*.5,h.terminal*.8,settled,'translate(-100%,-100%)');
+      place(hud.early,TOWER_X[2],Math.max(...h.ghosts)+1.4,settled);
+      drawHud(time,between(arrival,.9,1)*(1-between(frame.forecast,.0,.14)));
+      const change=Math.sin(Math.PI*Math.min(1,frame.forecast));
+      finish.uniforms.frost.value=Math.max(change**1.6*.92,Math.sin(Math.PI*Math.min(1,frame.value))**2*.34,1-between(arrival,.0,.6));
+
+      renderer.setRenderTarget(view);renderer.render(scene,camera);
+      renderer.shadowMap.autoUpdate=false;
+      const {step,cut,map}=blur.uniforms, tw=soft[0].width, th=soft[0].height;
+      map.value=view.texture;cut.value=1;step.value.set(1/tw,0);quad(blur,soft[1]);
+      map.value=soft[1].texture;cut.value=0;step.value.set(0,1/th);quad(blur,soft[0]);
+      map.value=soft[0].texture;step.value.set(2.6/tw,0);quad(blur,soft[1]);
+      map.value=soft[1].texture;step.value.set(0,2.6/th);quad(blur,soft[0]);
+      quad(finish,null);
+      renderer.shadowMap.autoUpdate=true;
+    },
+    dispose(){
+      scene.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();o.material.dispose();}});
+      [view,...soft].forEach(t=>t.dispose());[blur,finish,sheet].forEach(t=>t.dispose());
+      sun.shadow.map?.dispose();scene.environment.dispose();pmrem.dispose();renderer.dispose();
+    }
+  };
+}
+
+// Owns the animation loop. The page only passes in scroll progress and the model.
+function blockStage(section,on,{model,still,tags}){
+  const canvas=section.querySelector('.sky canvas'), toggle=section.querySelector('.orbit-toggle');
+  const root=section.querySelector('.marks'), nodes=[...root.querySelectorAll('.mark')];
+  const hud={
+    root,nodes,line:root.querySelector('polyline'),
+    years:[...section.querySelectorAll('.tower-label[data-year]')],terminal:section.querySelector('.tower-label[data-terminal]'),early:section.querySelector('.tower-label[data-early]'),
+    change(round){nodes.forEach((node,i)=>{const tag=tags[(round*nodes.length+i)%tags.length];if(tag)decode(node.firstElementChild,tag);});}
+  };
+  let view3d,frame=storyFrame(0),raf=0,last=0,time=0,arrival=0,paused=false,visible=true,ended=false,hovering=false;
+  let hoverX=0,hoverY=0,x=0,y=0,slow=0,counted=0;
+  const pointer={x:0,y:0};
+  function tick(now){
+    raf=0;
+    if(!view3d||ended)return;
+    const gap=last?now-last:16;
+    last=now;
+    if(!paused&&!still())time+=Math.min(50,gap)/1000;
+    arrival=still()?1:Math.min(1,arrival+Math.min(50,gap)/2600);
+    x+=(hoverX-x)*.05;y+=(hoverY-y)*.05;
+    view3d.lean(x,y);
+    view3d.draw(model(),frame,time,arrival,hovering&&!still()?pointer:null);
+    // Lower the resolution once if this device cannot keep up.
+    if(counted<90&&arrival===1&&gap<400){counted++;if(gap>36&&gap<96)slow++;if(counted===90&&slow>54)view3d.soften();}
+    if(!still()&&(!paused||arrival<1||Math.abs(hoverX-x)>.004))request();
+  }
+  function request(){if(!raf&&view3d&&visible&&!document.hidden&&!ended)raf=requestAnimationFrame(tick);}
+  const watcher=new IntersectionObserver(entries=>{visible=entries.at(-1).isIntersecting;last=0;request();});
+  watcher.observe(canvas);
+  on(document,'visibilitychange',()=>{last=0;request();});
+  on(toggle,'click',()=>{
+    paused=!paused;
+    toggle.setAttribute('aria-label',paused?say('Play scene animation','Phát chuyển động'):say('Pause scene animation','Tạm dừng chuyển động'));
+    toggle.classList.toggle('paused',paused);
+    last=0;request();
+  });
+  on(section,'pointermove',e=>{
+    if(paused||e.pointerType!=='mouse'||still())return;
+    const box=canvas.getBoundingClientRect();
+    hoverX=2*(e.clientX-box.left)/box.width-1;hoverY=2*(e.clientY-box.top)/box.height-1;
+    pointer.x=hoverX;pointer.y=-hoverY;hovering=true;request();
+  });
+  on(section,'pointerleave',()=>{hovering=false;});
+  on(canvas,'webglcontextlost',()=>section.classList.remove('live'));
+  loadThree().then(T=>{
+    if(ended)return;
+    view3d=buildBlocks(T,canvas,hud);
+    view3d.resize();
+    section.classList.add('live');
+    request();
+  }).catch(()=>section.classList.add('flat'));
+  return {
+    update(next){frame=next;request();},
+    refresh(){request();},
+    resize(){view3d?.resize();last=0;request();},
+    stop(){ended=true;cancelAnimationFrame(raf);watcher.disconnect();view3d?.dispose();}
+  };
+}
+
+// The closing scene. Gold dust forms the Finsight mark, then a new shape for each link.
+const dustShapes={
+  mark(g){
+    g.roundRect(82,78,36,104,18);g.fill();
+    g.beginPath();g.moveTo(100,8);g.bezierCurveTo(103,30,110,38,132,42);g.bezierCurveTo(110,46,103,54,100,76);
+    g.bezierCurveTo(97,54,90,46,68,42);g.bezierCurveTo(90,38,97,30,100,8);g.fill();
+  },
+  candles(g){
+    [[26,96,44,14],[62,70,52,16],[98,84,38,12],[134,46,58,18],[170,28,46,14]].forEach(([x,y,h,w])=>{g.fillRect(x-11,y,22,h);g.fillRect(x-2,y-w,4,h+w*2);});
+  },
+  towers(g){[[24,34],[48,42],[72,51],[96,61],[120,72]].forEach(([x,h])=>{g.beginPath();g.roundRect(x-9,176-h,18,h,7);g.fill();});g.beginPath();g.roundRect(150,20,24,156,10);g.fill();},
+  code(g){
+    g.lineWidth=17;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(58,56);g.lineTo(18,100);g.lineTo(58,144);g.moveTo(142,56);g.lineTo(182,100);g.lineTo(142,144);g.moveTo(114,42);g.lineTo(86,158);g.stroke();
+  },
+  up(g){g.lineWidth=20;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(100,170);g.lineTo(100,34);g.moveTo(48,86);g.lineTo(100,32);g.lineTo(152,86);g.stroke();}
+};
+function dustPoints(name,count,random){
+  const c=document.createElement('canvas');c.width=c.height=200;
+  const g=c.getContext('2d',{willReadFrequently:true});
+  g.fillStyle=g.strokeStyle='#fff';g.beginPath();dustShapes[name](g);
+  const pixels=g.getImageData(0,0,200,200).data, filled=[];
+  for(let i=0;i<40000;i++)if(pixels[i*4+3]>120)filled.push(i);
+  const out=new Float32Array(count*3);
+  for(let i=0;i<count;i++){
+    const p=filled[Math.floor(random()*filled.length)], stray=random()<.07?22:0;
+    out[i*3]=(p%200+random()-100+(random()-.5)*stray)/100;
+    out[i*3+1]=(100-Math.floor(p/200)-random()+(random()-.5)*stray)/100;
+    out[i*3+2]=(random()-.5)*(.26+stray*.02);
+  }
+  return out;
+}
+
+function buildDust(T,canvas,count){
+  const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'high-performance'});
+  renderer.setClearColor(0,0);
+  const scene=new T.Scene(), camera=new T.PerspectiveCamera(30,1,.1,30), random=seeded(47);
+  camera.position.z=4.6;
+  const from=dustPoints('mark',count,random), to=from.slice(), shape=new T.BufferGeometry();
+  for(let i=0;i<from.length;i++)from[i]+=(random()-.5)*5;
+  const grains=Float32Array.from({length:count},()=>random());
+  shape.setAttribute('position',new T.BufferAttribute(from,3));
+  shape.setAttribute('to',new T.BufferAttribute(to,3));
+  shape.setAttribute('grain',new T.BufferAttribute(grains,1));
+  const look=new T.ShaderMaterial({
+    transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+    uniforms:{t:{value:0},time:{value:0},dot:{value:3},poke:{value:new T.Vector3(9,9,0)}},
+    vertexShader:`attribute vec3 to;attribute float grain;uniform float t,time,dot;uniform vec3 poke;varying float heat,fade;
+      vec3 swirl(vec3 p){return vec3(sin(p.y*3.1+time*.7)+cos(p.z*4.+time*.3),sin(p.z*3.7+time*.5)+cos(p.x*2.9-time*.6),sin(p.x*3.3-time*.4)+cos(p.y*3.6+time*.8));}
+      void main(){float u=clamp(t*1.5-grain*.5,0.,1.);u=u*u*(3.-2.*u);float fly=4.*u*(1.-u);
+        vec3 p=mix(position,to,u);p+=swirl(p*1.3+grain*2.)*(.006+.2*fly);
+        vec2 off=p.xy-poke.xy;float near=exp(-dot2(off)*14.)*poke.z;p.xy+=normalize(off+1e-4)*near*.3;p.z+=near*.35;
+        heat=clamp(fly+near*1.4,0.,1.);fade=.4+.6*fract(grain*17.);
+        vec4 q=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*q;gl_PointSize=dot*(.55+fract(grain*31.)*.95)*4.6/-q.z;}`.replace('dot2(off)','(off.x*off.x+off.y*off.y)'),
+    fragmentShader:`varying float heat,fade;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
+      gl_FragColor=vec4(mix(vec3(1.,.72,.12),vec3(1.,.96,.84),heat),(1.-smoothstep(.12,.5,d))*fade*.85);}`
+  });
+  const cloud=new T.Points(shape,look);cloud.frustumCulled=false;scene.add(cloud);
+  let t=0;
+  const ray=new T.Vector3();
+  return {
+    // Start from wherever the grains are now, so a quick change never jumps.
+    become(name,now){
+      const next=dustPoints(name,count,random);
+      for(let i=0;i<count;i++){
+        let u=Math.min(1,Math.max(0,t*1.5-grains[i]*.5));u=u*u*(3-2*u);
+        for(let k=i*3;k<i*3+3;k++){from[k]+=(to[k]-from[k])*u;to[k]=next[k];}
+      }
+      shape.attributes.position.needsUpdate=shape.attributes.to.needsUpdate=true;
+      t=now?1:0;
+    },
+    resize(){
+      const w=canvas.clientWidth||1,h=canvas.clientHeight||1,dpr=Math.min(devicePixelRatio||1,1.75);
+      renderer.setPixelRatio(dpr);renderer.setSize(w,h,false);camera.aspect=w/h;
+      camera.position.z=camera.aspect<1?4.6/Math.max(.62,camera.aspect):4.6;
+      camera.updateProjectionMatrix();look.uniforms.dot.value=Math.max(1.5,h*.0042)*dpr;
+    },
+    draw(gap,time,pointer,still){
+      t=still?1:Math.min(1,t+gap/1500);
+      const {poke}=look.uniforms;
+      if(pointer){ray.set(pointer.x,pointer.y,.5).unproject(camera).sub(camera.position);ray.multiplyScalar(-camera.position.z/ray.z).add(camera.position);poke.value.x=ray.x;poke.value.y=ray.y;}
+      poke.value.z+=((pointer?1:0)-poke.value.z)*.08;
+      look.uniforms.t.value=t;look.uniforms.time.value=time;
+      cloud.rotation.y=still?0:Math.sin(time*.35)*.32;
+      renderer.render(scene,camera);
+    },
+    dispose(){shape.dispose();look.dispose();renderer.dispose();}
+  };
+}
+
+function dustStage(section,on,{still}){
+  const canvas=section.querySelector('.dust canvas'), links=[...section.querySelectorAll('[data-dust]')];
+  let cloud,raf=0,last=0,time=0,ended=false,visible=false,loading=false,shown='mark',pointer=null;
+  function tick(now){
+    raf=0;if(!cloud||ended)return;
+    const gap=last?Math.min(50,now-last):16;last=now;
+    if(!still())time+=gap/1000;
+    cloud.draw(gap,time,pointer,still());
+    if(!still())request();
+  }
+  function request(){if(!raf&&cloud&&visible&&!document.hidden&&!ended)raf=requestAnimationFrame(tick);}
+  function show(name){if(name===shown||!cloud)return;shown=name;cloud.become(name,still());request();}
+  for(const link of links){
+    for(const e of ['pointerenter','focus'])on(link,e,()=>show(link.dataset.dust));
+    for(const e of ['pointerleave','blur'])on(link,e,()=>show('mark'));
+  }
+  on(section,'pointermove',e=>{
+    if(e.pointerType!=='mouse'||still())return;
+    const b=canvas.getBoundingClientRect();pointer={x:2*(e.clientX-b.left)/b.width-1,y:1-2*(e.clientY-b.top)/b.height};
+  });
+  on(section,'pointerleave',()=>{pointer=null;});
+  on(document,'visibilitychange',()=>{last=0;request();});
+  // Built only when the visitor gets close to the end of the page.
+  const watcher=new IntersectionObserver(entries=>{
+    visible=entries.at(-1).isIntersecting;last=0;
+    if(visible&&!cloud&&!loading){
+      loading=true;
+      loadThree().then(T=>{if(ended)return;cloud=buildDust(T,canvas,innerWidth<768?5200:11000);cloud.resize();section.classList.add('dusted');request();}).catch(()=>{});
+    }
+    request();
+  },{rootMargin:'25% 0px'});
+  watcher.observe(section);
+  return {resize(){cloud?.resize();last=0;request();},stop(){ended=true;cancelAnimationFrame(raf);watcher.disconnect();cloud?.dispose();}};
+}
+
+// Shared motion. GSAP, ScrollTrigger, SplitText and Lenis are loaded from vendor/.
+// Hidden starting states are only ever set here, so the page stays readable if a
+// library is missing or the visitor prefers reduced motion.
+const calm=()=>!window.gsap||matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function homeEffects(home,{on,reduced}){
+  const root=document.documentElement;
+  const top=y=>window.scrollTo({top:y,behavior:'instant'});
+  if(calm())return {refresh(){},stop(){},glide:y=>window.scrollTo({top:y,behavior:reduced?'instant':'smooth'}),jump:top};
+  gsap.registerPlugin(ScrollTrigger,SplitText);
+  home.classList.add('animated');
+  let lenis=null;
+  // Touch screens already scroll smoothly. Lenis evens out mouse wheels.
+  if(window.Lenis&&matchMedia('(pointer: fine)').matches)lenis=new Lenis({lerp:.11,anchors:false});
+  const pulse=time=>lenis?.raf(time*1000);
+  lenis?.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(pulse);
+  const splits=[];
+  const context=gsap.context(()=>{
+    // The white line rises word by word, then the gold line is drawn and catches the light.
+    function pairline(node,trigger,delay=0){
+      const white=node.querySelector('span'), golden=node.querySelector('em');
+      const split=SplitText.create(white,{type:'words',mask:'words',wordsClass:'word'});
+      splits.push(split);
+      return gsap.timeline({delay,scrollTrigger:trigger,onComplete(){split.revert();golden.classList.add('lit');}})
+        .from(split.words,{yPercent:115,duration:.85,stagger:.06,ease:'power4.out'})
+        .fromTo(golden,{clipPath:'inset(-12% 100% -24% -4%)',x:-18},
+          {clipPath:'inset(-12% -6% -24% -4%)',x:0,duration:1,ease:'power3.inOut',clearProps:'clipPath,transform'},'<.16');
+    }
+    const lead=home.querySelector('.lead');
+    pairline(lead.querySelector('h1'),null,.12);
+    gsap.from(lead.querySelectorAll('p,.links'),{opacity:0,y:22,duration:.8,stagger:.12,delay:.75,ease:'power3.out',clearProps:'all'});
+    gsap.from(home.querySelector('.stage-foot'),{opacity:0,duration:1,delay:1.2,clearProps:'all'});
+    for(const h2 of home.querySelectorAll('section:not(.stage) .pairline'))
+      pairline(h2,{trigger:h2,start:'top 84%',once:true});
+
+    for(const label of home.querySelectorAll('section:not(.stage) .kicker'))
+      ScrollTrigger.create({trigger:label,start:'top 88%',once:true,onEnter:()=>decode(label)});
+    // Fields come into focus out of the frost.
+    for(const block of home.querySelectorAll('.sim'))
+      gsap.from(block,{opacity:0,filter:'blur(14px)',duration:1.1,ease:'power2.out',clearProps:'all',scrollTrigger:{trigger:block,start:'top 86%',once:true}});
+
+    // The ticker leans with the speed of the scroll.
+    const belt=home.querySelector('.tape-window');
+    if(belt){
+      const lean=gsap.quickTo(belt,'skewX',{duration:.5,ease:'power3'});
+      ScrollTrigger.create({trigger:belt,start:'top bottom',end:'bottom top',
+        onUpdate:self=>lean(gsap.utils.clamp(-9,9,self.getVelocity()/-260)),onLeave:()=>lean(0),onLeaveBack:()=>lean(0)});
+      ScrollTrigger.addEventListener('scrollEnd',settle);
+      function settle(){lean(0);}
+      splits.push({revert(){ScrollTrigger.removeEventListener('scrollEnd',settle);}});
+    }
+    const mark=home.querySelector('footer .logo-full');
+    if(mark)gsap.from(mark,{yPercent:35,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:mark,start:'top 96%',once:true}});
+  },home);
+
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    // Main buttons lean toward the pointer. Cards are lit where it hovers.
+    for(const button of home.querySelectorAll('.primary,.terminal-button')){
+      const x=gsap.quickTo(button,'x',{duration:.4,ease:'power3'}), y=gsap.quickTo(button,'y',{duration:.4,ease:'power3'});
+      on(button,'pointermove',e=>{
+        const r=button.getBoundingClientRect();
+        x((e.clientX-r.left-r.width/2)*.16);y((e.clientY-r.top-r.height/2)*.24);
+      });
+      on(button,'pointerleave',()=>{x(0);y(0);});
+    }
+    for(const card of home.querySelectorAll('.bento article,.chapter,.sim'))on(card,'pointermove',e=>{
+      const r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',e.clientX-r.left+'px');
+      card.style.setProperty('--my',e.clientY-r.top+'px');
+    });
+  }
+  return {
+    refresh(){ScrollTrigger.refresh();},
+    glide(y){if(lenis)lenis.scrollTo(y,{duration:1.25});else window.scrollTo({top:y,behavior:'smooth'});},
+    jump(y){if(lenis)lenis.scrollTo(y,{immediate:true});else top(y);},
+    stop(){gsap.ticker.remove(pulse);lenis?.destroy();splits.forEach(s=>s.revert());context.revert();root.classList.remove('lenis','lenis-smooth');}
+  };
+}
+
+// Small labels settle letter by letter, like a readout finding its signal.
+function decode(el,text=el.textContent){
+  if(calm()||el.children.length){if(!el.children.length)el.textContent=text;return;}
+  gsap.killTweensOf(el);
+  const noise='/\\|_-+=:.0123456789', state={n:0};
+  gsap.to(state,{n:text.length,duration:Math.min(.9,.25+text.length*.028),ease:'none',
+    onUpdate(){const k=Math.floor(state.n);el.textContent=text.slice(0,k)+[...text.slice(k,k+5)].map(c=>c===' '?' ':noise[Math.floor(Math.random()*noise.length)]).join('');},
+    onComplete(){el.textContent=text;}});
+}
+
+// Counts a printed figure up or down, then restores the exact text it started with.
+function rollNumber(el,from=0,duration=.9){
+  const finalText=el.textContent, match=finalText.match(inVietnamese()?/-?[\d.]+(,\d+)?/:/-?[\d,]+(\.\d+)?/);
+  if(!match||calm())return;
+  const target=Number(inVietnamese()?match[0].replaceAll('.','').replace(',','.'):match[0].replaceAll(',','')), places=(match[1]||'.').length-1, state={n:from};
+  if(!Number.isFinite(target)||target===from)return;
+  const parts=[finalText.slice(0,match.index),finalText.slice(match.index+match[0].length)];
+  gsap.to(state,{n:target,duration,ease:'power3.out',
+    onUpdate(){el.textContent=parts[0]+num(state.n,places)+parts[1];},
+    onComplete(){el.textContent=finalText;}});
+}
+
+// The workspace is redrawn as HTML, so the highlight remembers where it was.
+const navGroups=['.rail','.terminal main>.tabs','.subtabs','.desk-map .desk-switch','.desk-list .desk-switch'];
+let navPlaces=new Map(), workspaceKey='';
+function rememberNav(){
+  navPlaces=new Map();
+  for(const group of navGroups){
+    const box=document.querySelector(group), active=box?.querySelector('.active');
+    if(active)navPlaces.set(group,{x:active.offsetLeft,y:active.offsetTop,w:active.offsetWidth,h:active.offsetHeight});
+  }
+}
+function slideNav(){
+  if(calm())return;
+  for(const [group,old] of navPlaces){
+    const active=document.querySelector(group)?.querySelector('.active');
+    if(!active||(old.x===active.offsetLeft&&old.y===active.offsetTop))continue;
+    const slider=document.createElement('i');
+    slider.className='nav-slider';active.prepend(slider);
+    active.classList.add('arriving');
+    gsap.fromTo(slider,{x:old.x-active.offsetLeft,y:old.y-active.offsetTop,width:old.w,height:old.h},
+      {x:0,y:0,width:active.offsetWidth,height:active.offsetHeight,duration:.42,ease:'power3.inOut',
+        onComplete(){active.classList.remove('arriving');slider.remove();}});
+  }
+}
+function workspaceMotion(root,key){
+  const place=key.split('|').slice(0,2).join('|'), previous=workspaceKey.split('|').slice(0,2).join('|');
+  const moved=place!==previous, changed=key!==workspaceKey;
+  workspaceKey=key;
+  if(!changed||calm())return;
+  slideNav();
+  const some=(selector,limit=40)=>[...root.querySelectorAll(selector)].slice(0,limit);
+  const enter=(items,vars)=>{if(items.length)gsap.from(items,{ease:'power3.out',clearProps:'transform,opacity',...vars});};
+  enter(some('.panel tbody tr',26),{opacity:0,y:9,duration:.42,stagger:{amount:.3}});
+  enter(some('.chart i,.amount-line'),{scaleX:0,transformOrigin:'left center',duration:.8,stagger:{amount:.35}});
+  enter(some('.spark i',120),{scaleY:0,transformOrigin:'center bottom',duration:.5,stagger:{amount:.35}});
+  if(!moved)return;
+  enter(some('.issuer>*,.desk-title>*'),{opacity:0,y:10,duration:.45,stagger:.05});
+  enter(some('.panel .cards>article,.panel .pair>article,.panel>article,.feed-card,.desk article'),{opacity:0,y:22,duration:.55,stagger:.06});
+  enter(some('.earn-grid a'),{opacity:0,scale:.82,duration:.45,stagger:{amount:.45,from:'center',grid:'auto'}});
+  for(const el of some('.headline strong,.cards article strong',8))rollNumber(el);
+}
+function dialogMotion(dialog){
+  if(!calm())gsap.from(dialog,{opacity:0,y:18,scale:.975,duration:.28,ease:'power3.out',clearProps:'all'});
+}
+
 // FinSight editorial page. The statement preview uses filings. Portfolio projections are illustrative.
+const logoImage='<img class="logo-full" alt="FinSight" width="36" height="45" src="./logo.svg?v=1">';
 const homeAnchors=['#home','#statements','#signal','#process','#letter','#access','#briefing'];
 const bounded=x=>Math.min(1,Math.max(0,x));
-const dollars=value=>'$'+Math.round(value).toLocaleString('en-US');
+const dollars=value=>'$'+Math.round(value).toLocaleString(inVietnamese()?'vi-VN':'en-US');
 const sequence=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('');
 const lineIcon=(d,size=20)=>`<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const upRight=lineIcon('M5 19 19 5M6 5h13v13',16);
@@ -354,178 +1365,13 @@ function savingsProjection(capital,years){
   const baseline=capital*1.0475**years;
   return {retained,baseline,savings:retained-baseline};
 }
-const horizonY=t=>400-308*(1.09**(t*10)-1)/(1.09**10-1);
-// Orthographic projection. Each ring is split at the equator so lights
-// on the far side of the glass pass behind the globe and the wordmark.
-function marketGlobe(canvas,on){
-  const ctx=canvas.getContext('2d');
-  const {PI,sin,cos}=Math, tau=2*PI;
-  let progress=1,raf=0,time=0,last=0,hoverX=0,hoverY=0,x=0,y=0,paused=false;
-  const toggle=canvas.parentElement.querySelector('.orbit-toggle');
-  const layer=document.createElement('canvas');
-  layer.width=canvas.width;layer.height=canvas.height;
-  const glass=layer.getContext('2d');
-  const disc=(c,x,y,r,color)=>{
-    c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,tau);c.fill();
-  };
-  const glow=(c,x,y,r,colors)=>{
-    const g=c.createRadialGradient(x,y,0,x,y,r);
-    colors.forEach(([pos,hue])=>g.addColorStop(pos,hue));
-    disc(c,x,y,r,g);
-  };
-  glass.setTransform(2,0,0,2,760,500);
-  glow(glass,0,0,246,[[0,'#00363f'],[.65,'#16e3b659'],[1,'#14efba00']]);
-  const g=glass.createRadialGradient(-22,-30,0,0,0,166);
-  for(const [p,color] of [[0,'#07222dfc'],[.53,'#083b46f7'],[.83,'#0a6169ee'],[.94,'#19b999bd'],[.99,'#65ffd4cf'],[1,'#baffee']])g.addColorStop(p,color);
-  disc(glass,0,0,166,g);
-  glass.save();glass.beginPath();glass.arc(0,0,166,0,tau);glass.clip();
-  glow(glass,-107,-129,147,[[0,'#f4ffdfcc'],[.28,'#94ffe95a'],[1,'#36dfee00']]);
-  glow(glass,125,104,114,[[0,'#92e9ffbf'],[1,'#218ffc00']]);
-  glass.restore();
-  const mark=new Path2D('M-48 -21 L52 -56 V-32 L-48 3Z M-48 13 L28 -13 V10 L-48 36Z M-48 46 L-13 34 V51 L-48 63Z');
-  const stroke=(color,width=1)=>{ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke();};
-  function draw(){
-    const q=bounded(progress/.37),turn=q*q*(3-2*q);
-    const tilt=-.35+.08*sin(time*.45)+y*.13+turn*.6;
-    const pitch=Math.max(.055,.43+.05*cos(time*.55)+x*.065-turn*.36);
-    const angle=time*.46+turn*2.6;
-    ctx.setTransform(2,0,0,2,760,500);
-    ctx.clearRect(-380,-250,760,500);
-    ctx.translate(10*x,6*y+5*sin(time*.84));
-    ctx.rotate(tilt);
-    const radius=278+turn*26;
-    const ringPoint=(a)=>[cos(a)*radius,sin(a)*radius*pitch];
-    function ring(front){
-      const start=front?0:PI;
-      ctx.beginPath();ctx.ellipse(0,0,radius,radius*pitch,0,start,start+PI);
-      stroke(front?'#9affe4c2':'#9affe479',1.45);
-      ctx.setLineDash([1,6]);
-      ctx.beginPath();ctx.ellipse(0,0,radius+11,(radius+11)*pitch,0,start,start+PI);
-      stroke('#bbefe585',1.6);ctx.setLineDash([]);
-      for(let i=0;i<3;i++){
-        const a=angle+.38+i*tau/3;
-        const color=['#4cffbc','#ffcf79','#84ddff'][i];
-        for(let n=1;n<=40;n++){
-          const b=a-n*.018;
-          if((sin(b)>0)!==front)continue;
-          const [u,v]=ringPoint(b);
-          ctx.beginPath();ctx.moveTo(u,v);ctx.lineTo(...ringPoint(b+.02));
-          ctx.globalAlpha=(1-n/41)**1.6;stroke(color,3.5);ctx.globalAlpha=1;
-        }
-        if((sin(a)>0)!==front)continue;
-        const [u,v]=ringPoint(a);
-        glow(ctx,u,v,32,[[0,color],[1,color+'00']]);disc(ctx,u,v,5,'#fffff1');
-      }
-    }
-    ring(false);
-    ctx.save();ctx.rotate(-tilt);ctx.scale(1+.17*turn,1+.17*turn);
-    ctx.rotate(turn*1.2);
-    ctx.drawImage(layer,-380,-250,760,500);
-    ctx.rotate(.27+turn*1.6+x*.18);
-    // Rotating longitude lines and rows of lights on the near hemisphere.
-    const spin=time*.27+turn*3;
-    for(let i=0;i<16;i++){
-      const a=(spin+PI*i/16)%PI;
-      ctx.beginPath();
-      for(let k=0;k<=48;k++){
-        const t=PI*k/48;
-        ctx.lineTo(164*sin(t)*cos(a),164*cos(t));
-      }
-      stroke('#98ffe452',.85);
-    }
-    for(let i=1;i<40;i++){
-      const t=PI*i/40, r=164*sin(t), h=164*cos(t);
-      if(i%4===0){ctx.beginPath();ctx.moveTo(-r,h);ctx.lineTo(r,h);stroke('#adffed44',.9);}
-      ctx.fillStyle=i%6===0?'#c0fff4ab':'#63ffe86b';
-      for(let j=0;j<40;j++){
-        const a=(spin+PI*j/40)%PI;
-        ctx.fillRect(r*cos(a),h,1.65,1.65);
-      }
-    }
-    ctx.restore();
-    ctx.save();ctx.rotate(-tilt);ctx.scale(1+.32*turn,1+.32*turn);
-    glow(ctx,0,0,133,[[0,'#011b29fa'],[.5,'#032a38dd'],[1,'#01273600']]);
-    ctx.transform(1,0,-.04+x*.06,1,0,-4);
-    const metal=ctx.createLinearGradient(-40,-45,38,45);
-    metal.addColorStop(0,'#ffffff');metal.addColorStop(.5,'#96ffe6');metal.addColorStop(1,'#00d9a7');
-    ctx.fillStyle=metal;ctx.shadowColor='#28fec7';ctx.shadowBlur=24;ctx.fill(mark);ctx.restore();
-    ring(true);
-    ctx.globalAlpha=1-motionRamp(progress,.055,.135);
-    for(let i=0;i<3;i++){
-      const a=angle+.38+i*tau/3;
-      const [u,v]=ringPoint(a);
-      ctx.save();ctx.translate(u,v);ctx.rotate(-tilt);
-      // Follow the outside of the orbit continuously through both ends.
-      const dx=cos(a)*cos(tilt)-sin(a)*pitch*sin(tilt);
-      const dy=cos(a)*sin(tilt)+sin(a)*pitch*cos(tilt);
-      const len=Math.hypot(dx,dy);
-      ctx.translate(dx/len*37,dy/len*29);
-      ctx.beginPath();ctx.roundRect(-35,-15,70,30,7);ctx.fillStyle='#042532ed';ctx.fill();
-      stroke(['#65edc7','#eac276','#83c9f3'][i]);
-      ctx.font='500 17px monospace';ctx.textAlign='center';ctx.fillStyle='#edffff';
-      ctx.fillText(['FPT','HPG','VNM'][i],0,6);ctx.restore();
-    }
-    ctx.globalAlpha=1;
-  }
-  function tick(now){
-    raf=0;
-    if(last&&!paused)time+=Math.min(50,now-last)/1000;
-    last=now;
-    x+=(hoverX-x)*.08;y+=(hoverY-y)*.08;
-    draw();
-    if(!paused)request();
-  }
-  function request(){
-    if(!raf&&progress<.39&&!document.hidden)raf=requestAnimationFrame(tick);
-  }
-  on(toggle,'click',()=>{
-    paused=!paused;
-    toggle.setAttribute('aria-label',paused?'Play globe animation':'Pause globe animation');
-    toggle.classList.toggle('paused',paused);
-    last=0;request();
-  });
-  on(document,'visibilitychange',request);
-  on(canvas.parentElement,'pointermove',e=>{
-    if(progress>.24||paused||e.pointerType!=='mouse')return;
-    const r=canvas.getBoundingClientRect();
-    hoverX=2*(e.clientX-r.left)/r.width-1;hoverY=2*(e.clientY-r.top)/r.height-1;
-  });
-  on(canvas.parentElement,'pointerleave',()=>{hoverX=hoverY=0;});
-  return {
-    update(p){
-      progress=p;
-      toggle.hidden=p>=.28;
-      if(p>=.39){cancelAnimationFrame(raf);raf=last=0;}
-      else request();
-    },
-    stop(){cancelAnimationFrame(raf);}
-  };
-}
-function horizonArt(){
-  const path=plotPath(700,100,horizonY);
-  return `<svg class="horizon" viewBox="0 0 760 500" aria-hidden="true">
-    <defs>
-      <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".19" stop-color="white"/><stop offset=".86" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
-      <mask id="edges"><rect width="800" height="431" fill="url(#fade)"/></mask>
-      <linearGradient id="field" x2="0" y2="1"><stop stop-color="#10b981" stop-opacity=".35"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></linearGradient>
-      <radialGradient id="halo"><stop stop-color="#9cffe1"/><stop offset=".16" stop-color="#1efbb1" stop-opacity=".6"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
-      <pattern id="mesh" width="70" height="60" patternUnits="userSpaceOnUse"><path d="M0 60V0H70" stroke="#678d86" stroke-opacity=".22" fill="none"/><path d="M0 3V0H3" stroke="#A3CBC3" stroke-opacity=".45" fill="none"/></pattern>
-    </defs>
-    <g class="chart-grid" mask="url(#edges)"><rect y="60" width="800" height="362" fill="url(#mesh)"/>
-    </g>
 
-    <g class="resolved" transform="translate(28 0)">
-      <path d="${path}V435H0Z" fill="url(#field)"/>
-      <path d="${path}" stroke="#10b981" stroke-width="12" opacity=".13" fill="none"/>
-      <path d="${path}" stroke="#4afac0" stroke-width="3" fill="none"/>
-      ${join([1,5,10],yr=>`<path d="M${yr*70} 436V${horizonY(yr/10)}" stroke="#d4af37" opacity=".5" stroke-dasharray="3 6"/><circle cx="${yr*70}" cy="${horizonY(yr/10)}" r="5" fill="#d4af37"/>`)}
-    </g>
-    <g class="locator"><circle r="32" fill="url(#halo)"/><circle r="6" fill="#fff"/></g>
-    <g class="chart-grid"><path d="M28 438H728" stroke="#92c9bc" stroke-opacity=".25"/>
-    ${sequence(51,i=>`<path d="M${28+i*14} 438v${i%5?4:9}" stroke="#85a59a" opacity=".5"/>`)}
-    ${sequence(6,i=>`<text x="${28+i*140}" y="473" fill="#88999e" font-size="14" text-anchor="middle">${i===0?'NOW':i*2+'Y'}</text>`)}
-  </g></svg>`;
+// The opening story uses the DCF tab's own function and example assumptions.
+function heroModel(wacc){
+  const issuer=packagedData.companies.find(c=>c.ticker==='VNM');
+  return discountedCashFlow({...dcfStart(issuer),wacc});
 }
+const heroStart=()=>dcfStart(packagedData.companies.find(c=>c.ticker==='VNM'));
 
 function scenarioY(i,t){
   const price=(1+[.06,.10,.06][i])**(t*10);
@@ -534,9 +1380,10 @@ function scenarioY(i,t){
 }
 // The ring, bar and legend share the same illustrative holdings.
 const positions=[
-  ['Equities','VND',130000,'#40e7b4'],['Bonds','USD',70000,'#72a3dc'],
-  ['Cash','EUR',30000,'#c4d9d7'],['Gold','USD',20000,'#e8c568']
+  ['Equities','VND',130000,'#ffd42a'],['Bonds','USD',70000,'#f3eddf'],
+  ['Cash','EUR',30000,'#7d7664'],['Gold','USD',20000,'#e08a1e']
 ];
+const assetName=name=>say(name,{Equities:'Cổ phiếu',Bonds:'Trái phiếu',Cash:'Tiền mặt',Gold:'Vàng'}[name]);
 function allocationBreakdown(){
   const total=positions.reduce((sum,p)=>sum+p[2],0);
   const segments=positions.map(([name,ccy,value,tone])=>({name,ccy,value,tone,share:100*value/total}));
@@ -547,69 +1394,66 @@ function portfolioRing(){
   let offset=0;
   return `<div class="holdings">
     <svg aria-hidden="true" viewBox="-140 -140 280 280">
-      <circle r="117" stroke="#63958d" stroke-opacity=".32" fill="none"/>
-      ${sequence(100,i=>`<path d="M0 -127v${i%5?4:8}" transform="rotate(${3.6*i})" stroke="#bfe4e3" opacity="${i%5?.24:.65}"/>`)}
+      <circle r="117" stroke="#f3eddf" stroke-opacity=".12" fill="none"/>
+      ${sequence(100,i=>`<path d="M0 -127v${i%5?4:8}" transform="rotate(${3.6*i})" stroke="#f3eddf" opacity="${i%5?.16:.5}"/>`)}
       ${join(segments,({tone,share})=>{
         const start=offset;
         offset+=share;
         return `<g class="arc" transform="rotate(${-90+3.6*start})" fill="none" stroke="${tone}" stroke-dasharray="${share-.65} 100">
-          <circle pathLength="100" r="93" stroke-width="32" opacity=".23"/>
-          <circle pathLength="100" r="97" stroke-width="24"/>
-          <circle pathLength="100" r="81" stroke-width="2"/>
+          <circle pathLength="100" r="95" stroke-width="26"/>
         </g>`;
       })}
     </svg>
-    <div><small class="micro">Total assets</small><b>${dollars(total)}</b><small class="micro">USD equivalent</small></div>
+    <div><small>${tell('Total assets')}</small><b>${dollars(total)}</b><small>${say('USD equivalent','quy đổi USD')}</small></div>
     </div>
     <div class="alloc-bar">${join(segments,({share,tone})=>`<i style="flex:${share};--tone:${tone}"></i>`)}</div>
-    ${join(segments,({name,ccy,value,tone,share},i)=>`<button class="asset" data-asset="${i}" aria-pressed="false" style="--tone:${tone}"><span>${name}</span><span>${ccy}</span><span>${dollars(value)}</span><span>${share}%</span></button>`)}`;
+    ${join(segments,({name,ccy,value,tone,share},i)=>`<button class="asset" data-asset="${i}" aria-pressed="false" style="--tone:${tone}"><span>${assetName(name)}</span><span>${ccy}</span><span>${dollars(value)}</span><span>${share}%</span></button>`)}`;
 }
 function deck(){
   return `<section id="signal" class="ledger-block frame">
-    <div class="kicker">The Signal</div>
-    <h2>Your portfolio, <em>in focus.</em></h2>
+    <div class="kicker">${say('The Signal','Tín hiệu')}</div>
+    <h2 class="pairline">${say(`<span>Your portfolio,</span> <em>in focus.</em>`,`<span>Danh mục của bạn,</span> <em>rõ từng phần.</em>`)}</h2>
     <div class="bento">
-      <article class="allocation"><div class="micro">01 / Holdings</div>
-        <h3>Unified Balance Sheet</h3><p>See assets in different currencies side by side, converted to one reporting currency.</p>
+      <article class="allocation"><h3>${say(`Unified Balance Sheet`,`Bảng tài sản hợp nhất`)}</h3><p>${say(`See assets in different currencies side by side, converted to one reporting currency.`,`Xem tài sản bằng nhiều loại tiền cạnh nhau, quy về một đồng tiền chung.`)}</p>
         ${portfolioRing()}
       </article>
-      <article class="drag"><div class="micro">02 / Costs</div><h3>Fee & Tax Drag X-Ray</h3>
-        <p>Compare a decade of 6% annual growth with and without fees and taxes.</p>
+      <article class="drag"><h3>${say(`Fee & Tax Drag X-Ray`,`Phí và thuế lấy đi bao nhiêu`)}</h3>
+        <p>${say(`Compare a decade of 6% annual growth with and without fees and taxes.`,`So sánh mười năm tăng trưởng 6% mỗi năm, có và không có phí, thuế.`)}</p>
         <div class="cost-display"><b id="cost-amount"></b><span id="cost-label"></span></div>
         <div class="cost-bar" aria-hidden="true"><i></i></div>
-        <button class="gross-toggle" aria-pressed="false">Compare before costs</button>
-        <label class="cost-slider">Annual drag <output id="cost-rate"></output>
-        <input aria-label="Annual fee and tax drag" id="drag-rate" type="range" min="0" max="300" step="5" value="125"></label>
+        <button class="gross-toggle" aria-pressed="false">${say('Compare before costs','So với trước chi phí')}</button>
+        <label class="cost-slider">${say('Annual drag','Chi phí mỗi năm')} <output id="cost-rate"></output>
+        <input aria-label="${say('Annual fee and tax drag','Phí và thuế mỗi năm')}" id="drag-rate" type="range" min="0" max="300" step="5" value="125"></label>
       </article>
-      <article class="stress"><div class="micro">03 / Risk</div><h3>Scenario Stress-Testing</h3>
-        <div class="paths">${join(['Base','Bull','Drawdown'],(s,i)=>`<button data-mode="${i}" aria-pressed="${i===0}">${s}</button>`)}</div>
+      <article class="stress"><h3>${say(`Scenario Stress-Testing`,`Thử kịch bản`)}</h3>
+        <div class="paths">${join([say('Base','Cơ sở'),say('Bull','Tích cực'),say('Drawdown','Sụt giảm')],(s,i)=>`<button data-mode="${i}" aria-pressed="${i===0}">${s}</button>`)}</div>
         <svg viewBox="0 0 400 90" aria-hidden="true">
           <path d="M0 18H400M0 42H400M0 66H400" stroke="#ffffff10"/>
-          ${join([0,1,2],i=>`<path class="scenario-path" d="${plotPath(400,100,t=>scenarioY(i,t))}" fill="none" stroke="${['#43e4b1','#dfbf60','#efa995'][i]}" stroke-width="2.5"/>`)}
-          <g class="scenario-live" fill="none" stroke="#6af5c6" stroke-width="2.3" stroke-linecap="round">
+          ${join([0,1,2],i=>`<path class="scenario-path" d="${plotPath(400,100,t=>scenarioY(i,t))}" fill="none" stroke="${['#f3eddf','#ffd42a','#ff8a5c'][i]}" stroke-width="2.5"/>`)}
+          <g class="scenario-live" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
             ${sequence(80,()=>'<path d="M0 0H5" vector-effect="non-scaling-stroke"/>')}
           </g>
         </svg>
         <small id="path-note" aria-live="polite"></small>
       </article>
     </div>
-    <p class="fine">Illustrative portfolios in USD. The horizon chart models 9% annual growth from $100,000. The Clarity Score is a design example. The cost and risk examples start at $100,000 and exclude deposits and withdrawals.</p>
+    <p class="fine">${say(`Illustrative portfolios in USD. The cost and risk examples start at $100,000 and exclude deposits and withdrawals.`,`Danh mục minh họa bằng USD. Ví dụ về chi phí và rủi ro bắt đầu từ $100.000, không tính nộp thêm hay rút ra.`)}</p>
   </section>`;
 }
 
 function chapters(){
   const items=[
-    ['Ingest','Start with the source.','Open an issuer’s filing and follow each figure back to the page it came from.','M4 4h16v16H4zM8 9h8m-8 4h8m-8 4h4','#sources','Browse filings'],
-    ['Normalize','Put figures on equal terms.','Compare the same reporting periods in one currency and unit. Separate nine-month results from a single quarter.','M3 6h18M3 12h18M3 18h18M7 4v4m10 2v4M9 16v4','#compare','Compare companies'],
-    ['Diagnose','Find what changed.','Check profit growth against cash flow and balance sheet movements before drawing a conclusion.','M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M6 10h2l1-2 2 4 1-2h2','#screener','Screen the VN30'],
-    ['Act','Test your assumptions.','Change the discount rate or growth estimate. Record what would change your mind before taking action.','M4 19V5m0 14h16M7 14l4-5 3 3 6-8m-5 0h5v5','#dcf/VNM','Try the DCF model']
+    [say('Ingest','Thu thập'),say('Start with the source.','Bắt đầu từ nguồn.'),say('Open an issuer’s filing and follow each figure back to the page it came from.','Mở báo cáo của doanh nghiệp và lần theo từng con số về đúng trang gốc.'),'M4 4h16v16H4zM8 9h8m-8 4h8m-8 4h4','#sources',say('Browse filings','Xem tài liệu')],
+    [say('Normalize','Chuẩn hóa'),say('Put figures on equal terms.','Đặt số liệu lên cùng mặt bằng.'),say('Compare the same reporting periods in one currency and unit. Separate nine-month results from a single quarter.','So sánh cùng kỳ báo cáo, cùng loại tiền và đơn vị. Tách kết quả chín tháng khỏi kết quả một quý.'),'M3 6h18M3 12h18M3 18h18M7 4v4m10 2v4M9 16v4','#compare',say('Compare companies','So sánh doanh nghiệp')],
+    [say('Diagnose','Chẩn đoán'),say('Find what changed.','Tìm điều đã thay đổi.'),say('Check profit growth against cash flow and balance sheet movements before drawing a conclusion.','Đối chiếu tăng trưởng lợi nhuận với dòng tiền và bảng cân đối trước khi kết luận.'),'M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M6 10h2l1-2 2 4 1-2h2','#screener',say('Screen the VN30','Lọc VN30')],
+    [say('Act','Hành động'),say('Test your assumptions.','Thử lại giả định.'),say('Change the discount rate or growth estimate. Record what would change your mind before taking action.','Đổi tỷ lệ chiết khấu hoặc mức tăng trưởng. Ghi lại điều gì sẽ khiến bạn đổi ý trước khi hành động.'),'M4 19V5m0 14h16M7 14l4-5 3 3 6-8m-5 0h5v5','#dcf/VNM',say('Try the DCF model','Thử mô hình DCF')]
   ];
   return `<section id="process" class="process"><div class="pin frame">
-    <div class="kicker">Methodology</div><h2>How FinSight <em>thinks.</em></h2>
+    <div class="kicker">${say('Methodology','Phương pháp')}</div><h2 class="pairline">${say(`<span>How FinSight</span> <em>thinks.</em>`,`<span>Cách FinSight</span> <em>tư duy.</em>`)}</h2>
     <div class="track">
-      <svg class="thread" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H1000" stroke="#10B981" stroke-width="2"/></svg>
+      <svg class="thread" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 1H1000" stroke="#ffd42a" stroke-width="2"/></svg>
       ${join(items,([title,lead,copy,d,href,link],i)=>`<article class="chapter">
-        <span class="micro">0${i+1} / ${title}</span>${lineIcon(d,38)}
+        <span class="step-name"><b>${i+1}</b>${title}</span>${lineIcon(d,38)}
         <svg class="engraving" aria-hidden="true" viewBox="-120 -120 240 240" fill="none" stroke="currentColor" stroke-width=".75">
           ${sequence(31,n=>[
             `<rect x="-70" y="${-100+3.7*n}" width="140" height="80" rx="10" transform="rotate(-32) skewX(20)"/>`,
@@ -620,55 +1464,56 @@ function chapters(){
         </svg>
         <h3>${lead}</h3><p>${copy}</p><a href="${href}">${link} ${forward}</a></article>`)}
     </div>
-    <div class="steps">${join(items,([title],i)=>`<button data-step="${i}">0${i+1} &nbsp; ${title}</button>`)}</div>
+    <div class="steps">${join(items,([title],i)=>`<button data-step="${i}"><span>${i+1}</span>${title}</button>`)}</div>
   </div></section>`;
 }
 
 function letter(){
   return `<section id="letter" class="paper"><div class="frame">
-    <div class="kicker">Founder's Note</div>
-    <div><h2>Wealth should give you <em>room to think.</em></h2>
-    <p>I want to open a financial app, answer a question and get on with my day. I’m building FinSight for anyone who wants the same.</p>
-    <p>A flash of red can make a day feel urgent. A small fee can quietly compound for decades. I want the second number to be as easy to see as the first.</p>
-    <p>I want you to be able to check the source, question an assumption and take your time. If you close FinSight feeling less anxious and more certain of what matters to you, I’ve done my job.</p>
+    <div class="kicker">${say("Founder's Note","Lời người sáng lập")}</div>
+    <div><h2 class="pairline">${say(`<span>Wealth should give you</span> <em>room to think.</em>`,`<span>Tài chính nên cho bạn</span> <em>khoảng lặng để nghĩ.</em>`)}</h2>
+    <p>${say(`I want to open a financial app, answer a question and get on with my day. I’m building FinSight for anyone who wants the same.`,`Tôi muốn mở một ứng dụng tài chính, tìm được câu trả lời rồi tiếp tục ngày của mình. Tôi làm FinSight cho những ai cũng muốn như vậy.`)}</p>
+    <p>${say(`A flash of red can make a day feel urgent. A small fee can quietly compound for decades. I want the second number to be as easy to see as the first.`,`Một mảng đỏ trên bảng giá có thể khiến cả ngày trở nên vội vã. Một khoản phí nhỏ lại âm thầm cộng dồn hàng chục năm. Tôi muốn con số thứ hai dễ thấy như con số thứ nhất.`)}</p>
+    <p>${say(`I want you to be able to check the source, question an assumption and take your time. If you close FinSight feeling less anxious and more certain of what matters to you, I’ve done my job.`,`Tôi muốn bạn kiểm tra được nguồn, đặt câu hỏi với giả định và không phải vội. Nếu bạn đóng FinSight với tâm trạng nhẹ hơn và rõ hơn về điều quan trọng với mình, tôi đã làm tốt việc của mình.`)}</p>
     <svg class="signature" viewBox="0 0 260 86" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M51 23C75-7 22 18 9 48S32 65 52 43C86 5 83-5 69 16L42 62Q68 30 61 47T77 44L72 56Q82 33 89 42Q81 47 96 43L89 55Q91 59 108 44C130 29 103 37 109 47Q118 57 101 56L127 45M98 32l2-2M119 66C152 46 192-12 167 12Q151 29 139 59Q163 51 188 56M196 40Q189 34 179 48T195 45Q208 30 194 53Q196 62 215 41L207 56Q230 30 221 54Q242 32 234 49Q231 60 255 44M39 74Q166 54 228 66"/></svg>
-    <strong>Chris Lam</strong><small>Founder of FinSight</small></div>
+    <strong>Chris Lam</strong><small>${say(`Founder of FinSight`,`Người sáng lập FinSight`)}</small></div>
   </div></section>`;
 }
 function simulator(){
   return `<section id="access" class="frame ledger-block">
-    <div class="kicker">Interactive simulator</div><h2>What could you <em>keep?</em></h2>
+    <div class="kicker">${say(`Interactive simulator`,`Mô phỏng tương tác`)}</div><h2 class="pairline">${say(`<span>What could you</span> <em>keep?</em>`,`<span>Bạn có thể</span> <em>giữ lại bao nhiêu?</em>`)}</h2>
     <article class="sim">
       <div>
-        <label>Starting capital <output for="capital"></output><input id="capital" type="range" min="10000" max="1000000" step="5000" value="100000" aria-label="Starting capital"></label>
-        <label>Time horizon <output for="years"></output><input id="years" type="range" min="1" max="40" value="20" aria-label="Time horizon"></label>
+        <label>${say('Starting capital','Vốn ban đầu')} <output for="capital"></output><input id="capital" type="range" min="10000" max="1000000" step="5000" value="100000" aria-label="${say('Starting capital','Vốn ban đầu')}"></label>
+        <label>${say('Time horizon','Thời gian')} <output for="years"></output><input id="years" type="range" min="1" max="40" value="20" aria-label="${say('Time horizon','Thời gian')}"></label>
       </div>
-      <div><small>Projected net clarity savings</small><b id="saving" aria-live="polite"></b>
+      <div><small>${say(`Projected net clarity savings`,`Số tiền giữ lại thêm (dự phóng)`)}</small><b id="saving" aria-live="polite"></b>
         <svg class="projection-lines" viewBox="0 0 400 92" aria-hidden="true" preserveAspectRatio="none">
           <path d="M0 15H400M0 45H400M0 75H400" stroke="#ffffff18"/>
-          <path class="band" fill="#27df9f22"/>
-          <path class="lower" stroke="#44e6b4" stroke-width="2.2" fill="none"/>
-          <path class="higher" stroke="#edc974" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+          <path class="band" fill="#ffd42a1f"/>
+          <path class="lower" stroke="#ffd42a" stroke-width="2.6" fill="none"/>
+          <path class="higher" stroke="#f3eddf" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
         </svg>
-        <div class="split-row">Lower costs <span id="lower"></span></div>
-        <div class="split-row">Baseline <span id="higher"></span></div>
+        <div class="split-row">${say('Lower costs','Chi phí thấp')} <span id="lower"></span></div>
+        <div class="split-row">${say('Baseline','Mức so sánh')} <span id="higher"></span></div>
       </div>
     </article>
-    <p class="fine">Hypothetical difference in ending wealth with annual costs of 0.40% versus 1.25%. Both assume a 6% annual return before costs, annual compounding and no additional deposits or withdrawals. Actual returns and taxes vary.</p>
-    <div id="briefing"><div class="kicker">Early access / Private briefing</div><h2>Request <em>access.</em></h2>
-      <p>Prepare a private message for Chris at <a href="https://www.instagram.com/finsight_ai_fsa/" target="_blank" rel="noopener">@finsight_ai_fsa</a>.</p>
-      <form id="request">
-        <input aria-label="First name (optional)" placeholder="First name (optional)" maxlength="40" name="first" autocomplete="given-name">
-        <select aria-label="Request type" name="interest"><option>Early access</option><option>Private briefing</option></select>
-        <button class="primary">Prepare message ${forward}</button>
+    <p class="fine">${say(`Hypothetical difference in ending wealth with annual costs of 0.40% versus 1.25%. Both assume a 6% annual return before costs, annual compounding and no additional deposits or withdrawals. Actual returns and taxes vary.`,`Chênh lệch giả định về tài sản cuối kỳ khi chi phí mỗi năm là 0,40% so với 1,25%. Cả hai giả định lợi nhuận 6% mỗi năm trước chi phí, lãi kép hằng năm và không nộp thêm hay rút ra. Lợi nhuận và thuế thực tế sẽ khác.`)}</p>
+  </section>
+  <section id="briefing" class="call"><div class="frame">
+    <div><h2 class="pairline">${say(`<span>Request</span> <em>access.</em>`,`<span>Đăng ký</span> <em>dùng thử.</em>`)}</h2>
+      <p>${say('Prepare a private message for Chris at','Soạn tin nhắn riêng cho Chris tại')} <a href="https://www.instagram.com/finsight_ai_fsa/" target="_blank" rel="noopener">@finsight_ai_fsa</a>.</p></div>
+      <div><form id="request">
+        <input aria-label="${say('First name (optional)','Tên (không bắt buộc)')}" placeholder="${say('First name (optional)','Tên (không bắt buộc)')}" maxlength="40" name="first" autocomplete="given-name">
+        <select aria-label="${say('Request type','Loại yêu cầu')}" name="interest"><option>${say('Early access','Dùng thử sớm')}</option><option>${say('Private briefing','Trao đổi riêng')}</option></select>
+        <button class="primary">${say('Prepare message','Soạn tin nhắn')} ${forward}</button>
       </form>
-      <div id="preview" hidden><textarea aria-label="Request message" rows="3" id="message" maxlength="500"></textarea>
-        <div class="links"><button id="copy-msg">Copy message</button><a class="primary" target="_blank" rel="noopener" href="https://ig.me/m/finsight_ai_fsa">Open Instagram ${upRight}</a></div>
+      <div id="preview" hidden><textarea aria-label="${say('Request message','Nội dung tin nhắn')}" rows="3" id="message" maxlength="500"></textarea>
+        <div class="links"><button id="copy-msg">${say('Copy message','Sao chép tin nhắn')}</button><a class="primary" target="_blank" rel="noopener" href="https://ig.me/m/finsight_ai_fsa">${say('Open Instagram','Mở Instagram')} ${upRight}</a></div>
         <p id="copy-status" role="status"></p>
       </div>
-      <small>Send the message in Instagram to complete your request. FinSight does not save this form.</small>
-    </div>
-  </section>`;
+      <small>${say(`Send the message in Instagram to complete your request. FinSight does not save this form.`,`Gửi tin nhắn trên Instagram để hoàn tất yêu cầu. FinSight không lưu biểu mẫu này.`)}</small></div>
+  </div></section>`;
 }
 // Statement showcase. The same identifiers are used in the terminal deep links.
 const reports=[
@@ -695,38 +1540,37 @@ function reportFace(report,i,lines){
   const max=Math.max(...keys.flatMap(k=>[Math.abs(lines[k].value),Math.abs(lines[k].prior)]));
   const change=growth(value,prior);
   return `<div class="folio" style="--bearing:${i*120}deg" aria-hidden="${i!==0}">
-    <div class="folio-top"><span><img src="./favicon.svg?v=6" alt=""> FinSight</span><span>HOSE &nbsp;/&nbsp; VNM</span><span>0${i+1} — 03</span></div>
-    <div class="folio-title">${title}</div>
-    <div class="folio-stat"><span>${titles[metric]}</span><b>${num(value)}</b><span>${change>0?'↑ ':'↓ '}${pct(Math.abs(change))}</span></div>
-    <div class="folio-row folio-head"><span>VND billion</span><span></span><span>${balance?'31 Dec 25':'9M 2025'}</span><span>${balance?'30 Sep 26':'9M 2026'}</span></div>
+    <div class="folio-top"><span><img src="./favicon.svg?v=7" alt=""> FinSight</span><span>HOSE &nbsp;/&nbsp; VNM</span><span>0${i+1} — 03</span></div>
+    <div class="folio-title">${tell(title)}</div>
+    <div class="folio-stat"><span>${tell(titles[metric])}</span><b>${num(value)}</b><span>${change>0?'↑ ':'↓ '}${pct(Math.abs(change))}</span></div>
+    <div class="folio-row folio-head"><span>${say('VND billion','Tỷ đồng')}</span><span></span><span>${when(balance?'31 Dec 25':'9M 2025')}</span><span>${when(balance?'30 Sep 26':'9M 2026')}</span></div>
     ${join(keys,(key,rowIndex)=>{
       const line=lines[key];
       const label=key==='capex'?'Asset purchases':key==='cashChange'?'Net flow before FX':titles[key];
-      return `<div style="--row:${rowIndex}" class="folio-row ${key===metric?'highlight':''}"><span>${label}</span>
+      return `<div style="--row:${rowIndex}" class="folio-row ${key===metric?'highlight':''}"><span>${tell(label)}</span>
         <span class="folio-bars" aria-hidden="true"><i style="width:${100*Math.abs(line.prior)/max}%"></i><i style="width:${100*Math.abs(line.value)/max}%" class="${line.value<0?'outflow':''}"></i></span>
         <span>${num(line.prior)}</span><span>${num(line.value)}</span></div>`;
     })}
-    <div class="folio-foot"><span>Vinamilk · Consolidated VAS</span><span>SEP 2026</span></div>
+    <div class="folio-foot"><span>Vinamilk · ${say('Consolidated VAS','VAS hợp nhất')}</span><span>${say('SEP 2026','THÁNG 9/2026')}</span></div>
   </div>`;
 }
 function statementReel(){
   const issuer=packagedData.companies.find(c=>c.ticker==='VNM');
   if(!isBuiltIn()||!issuer?.interim)return '';
-  return `<section id="statements" class="showcase" aria-label="Vinamilk statement preview">
+  return `<section id="statements" class="showcase" aria-label="${say('Vinamilk statement preview','Xem trước báo cáo của Vinamilk')}">
     <div class="reel-pin frame">
       <div class="reel-heading">
-        <div class="kicker">Inside the terminal</div>
-        <h2>One company.<br><em>Three statements.</em></h2>
-        <p>Follow Vinamilk’s earnings, assets and cash flows through its September 2026 filing.</p>
+        <div class="kicker">${say(`Inside the terminal`,`Bên trong ứng dụng`)}</div>
+        <h2 class="pairline">${say(`<span>One company.</span> <em>Three statements.</em>`,`<span>Một doanh nghiệp.</span> <em>Ba báo cáo.</em>`)}</h2>
+        <p>${say(`Follow Vinamilk’s earnings, assets and cash flows through its September 2026 filing.`,`Theo dõi lợi nhuận, tài sản và dòng tiền của Vinamilk qua báo cáo tháng 9/2026.`)}</p>
       </div>
       <div class="reel-scene">
         <div class="orbit" aria-hidden="true">
           <svg viewBox="0 0 600 600" fill="none">
-            <circle cx="300" cy="300" r="280" stroke="#72dcbd" stroke-opacity=".27"/>
-            <circle cx="300" cy="300" r="255" stroke="#afd2c8" stroke-dasharray="1 6" stroke-opacity=".28"/>
-            ${sequence(120,i=>`<path d="M300 -290v${i%10?5:13}" transform="translate(0 300) rotate(${i*3} 300 0)" stroke="#8ad6c0" opacity="${i%10 ? .3 : .8}"/>`)}
-            <path d="M20 300A280 280 0 0 1 300 20" stroke="#56ebbc" stroke-width="1.6"/>
-            <circle cx="300" cy="20" r="4" fill="#f9d86c"/><circle cx="20" cy="300" r="3" fill="#72ffcc"/>
+            <circle cx="300" cy="300" r="280" stroke="#ffd42a" stroke-opacity=".22"/>
+            ${sequence(120,i=>`<path d="M300 -290v${i%10?5:13}" transform="translate(0 300) rotate(${i*3} 300 0)" stroke="#f3eddf" opacity="${i%10 ? .16 : .6}"/>`)}
+            <path d="M20 300A280 280 0 0 1 300 20" stroke="#ffd42a" stroke-width="2"/>
+            <circle cx="300" cy="20" r="5" fill="#ffd42a"/>
           </svg>
         </div>
         <div class="reel-camera"><div class="reel-axis"><div class="reel-wheel">
@@ -734,10 +1578,10 @@ function statementReel(){
         </div></div></div>
       </div>
       <div class="reel-controls">
-        <div class="reel-tabs" role="group" aria-label="Choose a statement">
-          ${join(reports,(r,i)=>`<button data-face="${i}" aria-label="${r.title}" aria-pressed="${i===0}"><span>0${i+1}</span> ${r.label}</button>`)}
+        <div class="reel-tabs" role="group" aria-label="${say('Choose a statement','Chọn báo cáo')}">
+          ${join(reports,(r,i)=>`<button data-face="${i}" aria-label="${tell(r.title)}" aria-pressed="${i===0}"><span>0${i+1}</span> ${say(r.label,['Kết quả','Cân đối','Dòng tiền'][i])}</button>`)}
         </div>
-        <a class="reel-open" data-launch href="#financials/VNM/income">View in terminal ${forward}</a>
+        <a class="reel-open" data-launch href="#financials/VNM/income">${say('View in terminal','Mở trong ứng dụng')} ${forward}</a>
       </div>
     </div>
   </section>`;
@@ -784,39 +1628,79 @@ function reelController(section,on,glide){
 }
 
 
+// Real figures from the bundled filings: Q3 2026 net profit against Q3 2025.
+function quarterGrowth(){
+  return packagedData.companies.map(c=>({c,v:interimRows(c,true)[0].profitGrowth}))
+    .filter(({v})=>Number.isFinite(v)).sort((a,b)=>a.c.ticker.localeCompare(b.c.ticker));
+}
+const signedPercent=v=>(v>0?'+':'−')+num(Math.abs(v)*100,1)+'%';
+function resultTags(){return quarterGrowth().map(({c,v})=>c.ticker+' '+signedPercent(v));}
+function earningsTape(){
+  if(!isBuiltIn())return '';
+  const items=quarterGrowth();
+  const run=spare=>`<div class="tape-run" ${spare?'aria-hidden="true"':''}>${join(items,({c,v})=>
+    `<a data-launch ${spare?'tabindex="-1"':''} href="#financials/${c.ticker}/income/q3" title="${escapeHTML(tell(c.name))}"><b>${c.ticker}</b> ${signedPercent(v)}</a>`)}</div>`;
+  return `<section class="tape" aria-label="${say('VN30 net profit, third quarter of 2026 compared with 2025','Lợi nhuận sau thuế VN30, quý 3/2026 so với quý 3/2025')}">
+    <p>${say('Q3 2026 net profit,<br>year on year','LNST quý 3/2026,<br>so với cùng kỳ')}</p><div class="tape-window"><div class="tape-belt">${run(false)}${run(true)}</div></div></section>`;
+}
+
+function beats(){
+  const start=heroStart(), model=heroModel(start.wacc), first=model.forecast[0], fifth=model.forecast[4];
+  return `<div class="beats">
+    <div class="beat" data-beat="0"><h2 class="pairline">${say(`<span>Forecast</span> <em>the cash.</em>`,`<span>Dự báo</span> <em>dòng tiền.</em>`)}</h2>
+      <p>${say(`Five years of free cash flow for Vinamilk, starting at ${num(first.fcff)} and growing ${num(start.growthRate,1)}% a year. Every tower is drawn to scale.`,`Năm năm dòng tiền tự do của Vinamilk, bắt đầu từ ${num(first.fcff)} và tăng ${num(start.growthRate,1)}% mỗi năm. Mọi tòa tháp đều vẽ đúng tỷ lệ.`)}</p></div>
+    <div class="beat" data-beat="1"><h2 class="pairline">${say(`<span>Discount</span> <em>the wait.</em>`,`<span>Chiết khấu</span> <em>thời gian chờ.</em>`)}</h2>
+      <p>${say(`Money that arrives later is worth less now. At a cost of capital of ${num(start.wacc,1)}%, ${num(fifth.fcff)} in year five is worth ${num(fifth.pv)} today.`,`Tiền đến muộn thì hôm nay có giá trị thấp hơn. Với chi phí vốn ${num(start.wacc,1)}%, ${num(fifth.fcff)} ở năm thứ năm chỉ bằng ${num(fifth.pv)} hôm nay.`)}</p></div>
+    <div class="beat" data-beat="2"><h2 class="pairline">${say(`<span>Add what</span> <em>comes after.</em>`,`<span>Cộng thêm</span> <em>phần về sau.</em>`)}</h2>
+      <p>${say(`The tall tower holds every year beyond the fifth. It makes up <b id="hero-share"></b> of the estimate.`,`Tòa tháp cao chứa mọi năm sau năm thứ năm. Nó chiếm <b id="hero-share"></b> giá trị ước tính.`)}</p>
+      <div class="hero-value"><small>${say(`Enterprise value, VND billion`,`Giá trị doanh nghiệp, tỷ đồng`)}</small><strong id="hero-ev"></strong></div>
+      <label class="hero-rate">${say('Cost of capital','Chi phí vốn')} <output id="hero-rate"></output>
+        <input id="hero-wacc" type="range" min="8" max="16" step="0.25" value="${start.wacc}" aria-label="${say('Cost of capital in the Vinamilk example','Chi phí vốn trong ví dụ Vinamilk')}"></label>
+      <a class="text-link" data-launch href="#dcf/VNM">${say('Open the full model','Mở mô hình đầy đủ')} ${forward}</a></div>
+  </div>`;
+}
+
 function landing(){
   return `<div class="home" id="home">
     <div class="progress" aria-hidden="true"></div>
-    <header class="mast"><div class="frame">${brand}
-      <nav id="anchor-menu"><a href="#signal">The Signal</a><a href="#process">Methodology</a><a href="#letter">Founder's Note</a><a href="#access">Access</a></nav>
-      <a class="primary" href="#briefing">Request Access ${upRight}</a>
-      <button class="menu-button" aria-controls="anchor-menu" aria-label="Navigation" aria-expanded="false">${lineIcon('M3 8h18M3 16h18')}</button>
+    <header class="mast"><div class="frame"><a href="#home" class="brand">${logoImage}</a>
+      <nav id="anchor-menu"><a href="#signal">${say('The Signal','Tín hiệu')}</a><a href="#process">${say('Methodology','Phương pháp')}</a><a href="#letter">${say("Founder's Note","Lời ngỏ")}</a><a href="#access">${say('Access','Mô phỏng')}</a></nav>
+      ${languageSwitch()}
+      <a class="primary" href="#briefing">${say('Request Access','Đăng ký')} ${upRight}</a>
+      <button class="menu-button" aria-controls="anchor-menu" aria-label="${say('Navigation','Trình đơn')}" aria-expanded="false">${lineIcon('M3 8h18M3 16h18')}</button>
     </div></header>
-    <section class="stage"><div class="pin frame">
-      <div class="scene">
-        <div class="lead"><div class="kicker">Financial intelligence</div>
-          <h1><span>See the</span> <em>signal</em><br><span>beneath</span> <span>the noise.</span></h1>
-          <p>Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.</p>
-          <div class="links"><a class="primary" href="#briefing">Request Access ${upRight}</a>
-          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} Open terminal</a></div>
+    <section class="stage"><div class="pin">
+      <div class="sky"><canvas aria-hidden="true"></canvas>
+        <div class="marks" aria-hidden="true"><svg><polyline pathLength="1" fill="none"/></svg>
+          ${sequence(4,()=>'<div class="mark"><span></span></div>')}</div>
+        <div class="tower-labels" aria-hidden="true">
+          ${sequence(5,i=>`<div class="tower-label" data-year="${i}"><b></b><small>${when('Sep '+(2027+i))}</small></div>`)}
+          <div class="tower-label" data-early><b></b><small>${say('Years 1–5','Năm 1–5')}</small></div>
+          <div class="tower-label" data-terminal><b></b><small>${say(`All later years`,`Các năm sau`)}</small></div>
+        </div></div>
+      <div class="scene frame">
+        <div class="hud hud-open" aria-hidden="true"><b>VN30</b> ${say('Net profit, Q3 2026 <br>against Q3 2025','LNST quý 3/2026 <br>so với quý 3/2025')}</div>
+        <div class="hud hud-scale">${say(`<b>Scale</b> 1 block = <br>VND ${num(blockValue)} billion`,`<b>Tỷ lệ</b> 1 khối = <br>${num(blockValue)} tỷ đồng`)}</div>
+        <div class="lead">
+          <h1 class="pairline">${say(`<span>See the signal</span> <em>beneath the noise.</em>`,`<span>Thấy tín hiệu</span> <em>giữa những ồn ào.</em>`)}</h1>
+          <p>${say(`Explore Vietnam’s largest listed companies, read their financial statements and test portfolio scenarios.`,`Khám phá các doanh nghiệp niêm yết lớn nhất Việt Nam, đọc báo cáo tài chính và thử các kịch bản danh mục.`)}</p>
+          <div class="links"><a class="primary" href="#briefing">${say('Request Access','Đăng ký')} ${upRight}</a>
+          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} ${say('Open terminal','Mở ứng dụng')}</a></div>
         </div>
-        <div class="visual">
-          <div class="visual-head micro"><span><i></i>Live Wealth Horizon</span><span>Simulation · USD</span></div>
-          <canvas class="market-globe" width="1520" height="1000" aria-hidden="true"></canvas>
-          <button hidden class="orbit-toggle" aria-label="Pause globe animation"></button>
-          ${horizonArt()}
-          <div class="milestone" aria-hidden="true"><small></small><b></b></div>
-          <div class="score"><small>${lineIcon('M3 12h4l3-9 4 18 3-9h4',18)} Clarity Score</small><b>98.4</b><small>Illustrative</small></div>
-          <input id="horizon-year" type="range" aria-label="Simulated year at 9% annual growth on $100,000" min="0" max="10" value="10">
-        </div>
+        ${beats()}
       </div>
-      <div class="stage-foot">
-        <a href="${isBuiltIn()?'#statements':'#signal'}">${lineIcon('M12 3v18m-7-7 7 7 7-7',16)} Scroll to explore</a>
-        <div class="phases">${join(['Orbit','Signal','Clarity'],(label,i)=>`<button data-phase="${i}"><span>0${i+1}</span>${label}</button>`)}</div>
-      </div>
+      <div class="stage-foot"><div class="frame">
+        <a href="${isBuiltIn()?'#statements':'#signal'}">${lineIcon('M12 3v18m-7-7 7 7 7-7',16)} <span>${say(`Scroll to explore`,`Cuộn để khám phá`)}</span></a>
+        <small class="stage-note">${say(`Vinamilk example. Rates based on its filings, VND billion.`,`Ví dụ Vinamilk. Tỷ lệ tính từ báo cáo, đơn vị tỷ đồng.`)}</small>
+        <div class="phases">${join([say('Forecast','Dự báo'),say('Discount','Chiết khấu'),say('Value','Giá trị')],(label,i)=>`<button data-phase="${i}"><span>${i+1}</span>${label}</button>`)}</div>
+        <button class="orbit-toggle" aria-label="${say('Pause scene animation','Tạm dừng chuyển động')}"></button>
+      </div></div>
     </div></section>
-    ${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
-    <footer class="frame">${brand}<span>© 2026 FinSight. Founded by Chris Lam.</span><a data-launch href="#market/FPT">Terminal</a><a href="${repo}">GitHub ${upRight}</a><a href="#home">Back to top ↑</a></footer>
+    ${earningsTape()}${statementReel()}${deck()}${chapters()}${letter()}${simulator()}
+    <footer class="finale"><div class="dust"><canvas aria-hidden="true"></canvas></div><div class="frame">
+      <nav aria-label="${say('Explore FinSight','Khám phá FinSight')}"><a data-launch data-dust="candles" href="#market/FPT">${say('Terminal','Ứng dụng')}</a><a data-launch data-dust="towers" href="#dcf/VNM">${say('DCF model','Mô hình DCF')}</a><a data-dust="code" href="${repo}">GitHub</a><a data-dust="up" href="#home">${say('Back to top','Về đầu trang')}</a></nav>
+      <a href="#home" class="brand">${logoImage}</a>
+      <small>${say(`© 2026 FinSight. Founded by Chris Lam.`,`© 2026 FinSight. Sáng lập bởi Chris Lam.`)}</small></div></footer>
   </div>`;
 }
 
@@ -827,18 +1711,17 @@ function heroProgress(y,reduced,pinned,top,length,chartY){
   return pinned?bounded((y-top)/length):bounded(y/Math.max(125,chartY-90));
 }
 
-// Pause at the three milestones. The same timeline works in reverse.
-function horizonFrame(p){
-  const ease=(start,end)=>{
-    const t=bounded((p-start)/(end-start));
-    return t*t*(3-2*t);
-  };
-  const year=1+4*ease(.38,.51)+5*ease(.56,.70);
-  return {year,noise:1-ease(.24,.39),pins:1-ease(.19,.30),
-    readout:ease(.30,.38),clarity:ease(.71,.85)};
+// Three steps with a rest between them. The same timeline works in reverse.
+function storyFrame(p){
+  return {forecast:motionRamp(p,.05,.24),discount:motionRamp(p,.37,.50),value:motionRamp(p,.63,.86)};
 }
 
-// Each visit owns its listeners, observers and animation frame.
+// When each block of text is on screen: fade in, hold, fade out.
+function beatOpacity(index,p){
+  const [inA,inB,outA,outB]=[[.15,.23,.34,.40],[.42,.49,.60,.66],[.78,.88,2,3]][index];
+  return motionRamp(p,inA,inB)*(1-motionRamp(p,outA,outB));
+}
+
 function motionRamp(value,start,end){
   const t=bounded((value-start)/(end-start));
   return t*t*(3-2*t);
@@ -881,21 +1764,26 @@ function readingMotion(home){
   };
 }
 
+// Each visit owns its listeners, observers and animation frame.
 function startMotion(home){
   const get=s=>home.querySelector(s), all=s=>[...home.querySelectorAll(s)];
   const controller=new AbortController();
   const on=(target,event,callback)=>target.addEventListener(event,callback,{signal:controller.signal});
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   const compact=matchMedia('(max-width:767px), (max-height:560px)');
-  const stage=get('.stage'), process=get('.process'), track=get('.track'), visual=get('.visual');
+  const stage=get('.stage'), process=get('.process'), track=get('.track');
   const reel=reelController(get('#statements'),on,glide);
-  const range=get('#horizon-year'), tip=get('.milestone'), locator=get('.locator');
-  const globe=marketGlobe(get('.market-globe'),on);
   const reading=readingMotion(home);
-  const skyline=get('.stage .pin'),canvas=get('.market-globe');
   const phases=all('[data-phase]'), steps=all('[data-step]'), chapterCards=all('.chapter');
+  const lead=get('.lead'), beatNodes=all('.beat');
   const nav=get('.menu-button'), menu=get('#anchor-menu');
-  let pinned=false, frame, topY,stageLength,processY,processLength,distance,manual=null,previousY;
+  const wacc=get('#hero-wacc'), rate={now:Number(get('#hero-wacc').value)};
+  let model=heroModel(11);
+  const scene=blockStage(stage,on,{model:()=>model,still:()=>reduce.matches,tags:resultTags()});
+  const finale=dustStage(get('.finale'),on,{still:()=>reduce.matches});
+  const effects=homeEffects(home,{on,reduced:reduce.matches});
+  glideTo=y=>effects.glide(y);
+  let pinned=false,tall=false,frame,topY,stageLength,processY,processLength,distance;
   function menuOpen(open){
     nav.setAttribute('aria-expanded',String(open));
     menu.classList.toggle('open',open);
@@ -903,55 +1791,64 @@ function startMotion(home){
   on(nav,'click',()=>menuOpen(!menu.classList.contains('open')));
   on(home,'click',e=>{if(!nav.contains(e.target))menuOpen(false);});
   on(home,'keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){menuOpen(false);nav.focus();}});
-  let lastYearShown,chartY,scale,tipWidth,tipHeight;
-  function applyYear(yr){
-    if(lastYearShown===yr)return;
-    lastYearShown=yr;
-    const t=yr/10, val=dollars(100000*1.09**yr);
-    const label='Year '+Number(yr.toFixed(1));
-    range.value=Math.round(yr);
-    range.setAttribute('aria-valuetext',label+', '+val);
-    tip.querySelector('small').textContent=label;
-    tip.querySelector('b').textContent=val;
-    const x=28+t*700,y=horizonY(t);
-    locator.style.transform=`translate(${x}px,${y}px)`;
-    // Move the tooltip left gradually so it never flips across the point.
-    const dx=Math.max(0,x*scale-tipWidth/2-bounded((t-.60)/.40)*(tipWidth/2+14));
-    const dy=Math.max(6,y*scale-tipHeight-14);
-    tip.style.transform=`translate3d(${dx}px,${dy}px,0)`;
+
+  const yearLabels=all('.tower-label[data-year] b'), terminalLabel=get('.tower-label[data-terminal] b');
+  let discounted=null;
+  function showYears(discount){
+    if(discount===discounted)return;
+    discounted=discount;
+    model.forecast.forEach((r,i)=>{
+      yearLabels[i].innerHTML=discount?`<s>${num(r.fcff)}</s>${num(r.pv)}`:num(r.fcff);
+    });
   }
+  function showModel(value){
+    model=heroModel(value);
+    get('#hero-ev').textContent=num(model.enterprise);
+    get('#hero-share').textContent=num(100*model.terminalPV/model.enterprise,1)+'%';
+    get('#hero-rate').textContent=num(value,2)+'%';
+    terminalLabel.textContent=num(model.terminalPV);
+    get('.tower-label[data-early] b').textContent=num(model.explicitPV);
+    discounted=null;
+    scene.refresh();
+  }
+  on(wacc,'input',()=>{
+    fillTrack(wacc);
+    wacc.setAttribute('aria-valuetext',wacc.value+'%');
+    if(reduce.matches||!window.gsap)return showModel(wacc.valueAsNumber);
+    gsap.to(rate,{now:wacc.valueAsNumber,duration:.5,ease:'power2.out',overwrite:true,onUpdate(){showModel(rate.now);schedule();}});
+  });
+
   function paint(){
     frame=0;
     const y=scrollY;
     reel?.paint(y);
-    if(previousY!==y&&!range.matches(':focus-visible'))manual=null;
-    previousY=y;
     const progress=bounded(y/Math.max(1,document.documentElement.scrollHeight-innerHeight));
     get('.progress').style.transform='scaleX('+progress+')';
-    const p=heroProgress(y,reduce.matches,pinned,topY,stageLength,chartY);
-    const clock=manual===null?p:1;
-    globe.update(clock);
-    const zoom=reduce.matches?0:motionRamp(p,0,.69);
-    skyline.style.setProperty('--city-zoom',1+zoom*(pinned?.19:.08));
-    canvas.style.transform='scale('+(1+motionRamp(clock,.12,.39)**2*1.85)+')';
-    reading.paint(y,reduce.matches);
-    const state=horizonFrame(clock);
-    const yr=manual??state.year;
-    const lock=yr===10?state.clarity:0;
-    const index=p<.30?0:p<.7?1:2;
+    home.classList.toggle('at-stage',y<topY+stage.offsetHeight-innerHeight*.9);
+    const p=heroProgress(y,reduce.matches||!tall,tall,topY,stageLength,0);
+    const state=storyFrame(p);
+    scene.update(state);
+    showYears(state.discount>.5);
+    const away=tall?motionRamp(p,.03,.13):0;
+    home.style.setProperty('--away',away.toFixed(3));
+    home.style.setProperty('--told',tall?(motionRamp(p,.2,.27)*(innerWidth<768?1-motionRamp(p,.6,.66):1)).toFixed(3):'0');
+    lead.style.opacity=1-away;
+    lead.style.transform=`translate3d(0,${-46*away}px,0)`;
+    lead.style.visibility=away>.98?'hidden':'visible';
+    beatNodes.forEach((node,i)=>{
+      const shown=tall?beatOpacity(i,p):Number(i===2);
+      node.style.opacity=shown;
+      node.style.transform=`translate3d(0,${(1-shown)*30}px,0)`;
+      node.style.visibility=shown<.02?'hidden':'visible';
+    });
+    const index=p<.05?-1:p<.38?0:p<.64?1:2;
     phases.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-    visual.style.setProperty('--noise',state.noise);
-
-    visual.style.setProperty('--clarity',lock);
-    visual.style.setProperty('--cut',manual===null?(1-yr/10)*700+'px':'0px');
-    visual.style.setProperty('--readout',state.readout);
-    visual.style.setProperty('--lift',(1-lock)*16+'px');
-    applyYear(yr);
+    reading.paint(y,reduce.matches);
     const q=pinned?bounded((y-processY)/processLength):0;
     chapterCards.forEach((card,i)=>{
       const depth=pinned?Math.min(1,Math.abs(q*3-i)):0;
       card.style.transform=`translateY(${depth*15}px) scale(${1-.045*depth})`;
-      card.style.opacity=1-depth*.25;
+      card.style.opacity=1-depth*.35;
     });
     if(!pinned)track.style.removeProperty('transform');
     else track.style.transform=`translate3d(${-q*distance}px,0,0)`;
@@ -959,8 +1856,11 @@ function startMotion(home){
     steps.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===Math.round(q*3))));
   }
   function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
+  let measuredWidth=0;
   function measure(){
+    tall=!reduce.matches&&innerHeight>=560;
     pinned=!reduce.matches&&!compact.matches;
+    home.classList.toggle('telling',tall);
     home.classList.toggle('moving',pinned);
     reel?.measure(reduce.matches);
     topY=stage.getBoundingClientRect().top+scrollY;
@@ -969,51 +1869,37 @@ function startMotion(home){
     processLength=Math.max(1,process.offsetHeight-process.firstElementChild.offsetHeight);
     distance=chapterCards[3].offsetLeft+chapterCards[3].offsetWidth-track.offsetWidth;
     reading.measure();
-    chartY=visual.getBoundingClientRect().top+scrollY;
-    scale=visual.clientWidth/760;
-    tipWidth=tip.offsetWidth;
-    tipHeight=tip.offsetHeight;
-    lastYearShown=null;
-    manual=null;
+    scene.resize();finale.resize();
+    if(measuredWidth!==innerWidth){measuredWidth=innerWidth;effects.refresh();}
     schedule();
   }
-  function glide(y){window.scrollTo({top:y,behavior:reduce.matches?'instant':'smooth'});}
-  phases.forEach((b,i)=>on(b,'click',()=>{manual=null;glide(topY+stageLength*[0,.535,.9][i]);}));
+  function glide(y){effects.glide(y);}
+  phases.forEach((b,i)=>on(b,'click',()=>glide(topY+stageLength*[.29,.55,.95][i])));
   steps.forEach((b,i)=>on(b,'click',()=>glide(processY+processLength*i/3)));
   chapterCards.forEach((card,i)=>on(card,'focusin',e=>{
-    if(pinned&&e.target.matches(':focus-visible'))window.scrollTo(0,processY+processLength*i/3);
+    if(pinned&&e.target.matches(':focus-visible'))effects.jump(processY+processLength*i/3);
   }));
-  on(range,'focus',()=>{if(range.matches(':focus-visible')){manual=range.valueAsNumber;schedule();}});
-  on(range,'input',()=>{manual=range.valueAsNumber;schedule();});
-  on(range,'blur',()=>{manual=null;schedule();});
-  on(range,'pointermove',e=>{
-    if(reduce.matches||e.pointerType!=='mouse'||e.buttons||(manual===null&&heroProgress(scrollY,false,pinned,topY,stageLength,chartY)<.70))return;
-    const rect=range.getBoundingClientRect();
-    manual=Math.round(10*bounded((e.clientX-rect.left)/rect.width));
-    schedule();
-  });
-  on(range,'pointerleave',()=>{if(!range.matches(':focus-visible')){manual=null;schedule();}});
   on(window,'resize',measure);
   document.fonts.ready.then(()=>{if(!controller.signal.aborted)measure();});
   on(window,'scroll',()=>{if(!reduce.matches)schedule();});
   on(reduce,'change',measure);on(compact,'change',measure);
   const resize=new ResizeObserver(measure);
-  resize.observe(home);resize.observe(visual);
+  resize.observe(home);
   const reveal=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){
       entry.target.classList.add('seen');reveal.unobserve(entry.target);
     }
   },{threshold:.08});
-  for(const el of [...all('.bento article, .reel-scene, .chapter'),get('.signature')])reveal.observe(el);
+  for(const el of [...all('.bento article, .reel-scene, .chapter'),get('.signature'),get('.paper h2')])reveal.observe(el);
   const assets=all('[data-asset]'),arcs=all('.arc'),holding=get('.holdings div');
   const {total,segments}=allocationBreakdown();
   let selected=-1;
   function highlight(i){
     arcs.forEach((arc,j)=>arc.classList.toggle('muted',i!==-1&&i!==j));
     const segment=segments[i];
-    holding.firstElementChild.textContent=segment?.name??'Total assets';
+    holding.firstElementChild.textContent=segment?assetName(segment.name):tell('Total assets');
     holding.querySelector('b').textContent=dollars(segment?.value??total);
-    holding.lastElementChild.textContent=segment?segment.share+'% of total':'USD equivalent';
+    holding.lastElementChild.textContent=segment?segment.share+say('% of total','% tổng tài sản'):say('USD equivalent','quy đổi USD');
   }
   assets.forEach((button,i)=>{
     on(button,'pointerenter',e=>{if(e.pointerType==='mouse')highlight(i);});
@@ -1027,6 +1913,7 @@ function startMotion(home){
   function fillTrack(input){
     input.style.setProperty('--fill',100*(input.valueAsNumber-input.min)/(input.max-input.min)+'%');
   }
+  fillTrack(wacc);showModel(rate.now);
   const cost=get('#drag-rate');
   const toggle=get('.gross-toggle');
   let compare=false;
@@ -1034,7 +1921,7 @@ function startMotion(home){
     const drag=cost.valueAsNumber/10000, gross=100000*1.06**10, net=100000*(1.06-drag)**10;
     get('#cost-amount').textContent=dollars(compare?gross:net);
     get('.cost-bar i').style.transform='scaleX('+(compare?1:net/gross)+')';
-    get('#cost-label').textContent=compare?'before costs':'retained · '+dollars(gross-net)+' lost to costs';
+    get('#cost-label').textContent=compare?say('before costs','trước chi phí'):say('retained · '+dollars(gross-net)+' lost to costs','giữ lại · mất '+dollars(gross-net)+' vì chi phí');
     get('#cost-rate').textContent=pct(drag);
     fillTrack(cost);
     cost.setAttribute('aria-valuetext',pct(drag));
@@ -1042,7 +1929,7 @@ function startMotion(home){
   function compareGross(active){
     compare=active;
     toggle.setAttribute('aria-pressed',String(active));
-    toggle.textContent=active?'Show net wealth':'Compare before costs';
+    toggle.textContent=active?say('Show net wealth','Xem số tiền giữ lại'):say('Compare before costs','So với trước chi phí');
     showCost();
   }
   on(toggle,'click',()=>compareGross(!compare));
@@ -1054,11 +1941,12 @@ function startMotion(home){
   const strokes=all('.scenario-live path');
   function mode(i){
     modes.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+    get('.scenario-live').style.color=['#f3eddf','#ffd42a','#ff8a5c'][i];
     strokes.forEach((el,j)=>{
       const y=scenarioY(i,j/80),dy=scenarioY(i,(j+1)/80)-y;
       el.style.transform=`translate(${5*j}px,${y}px) skewY(${Math.atan(dy/5)}rad)`;
     });
-    get('#path-note').textContent=['6% annual growth','10% annual growth','6% growth with a 30% loss in year 5'][i]+' · '+dollars(100000*(i===1?1.10:1.06)**10*(i===2 ? .7:1))+' at year 10';
+    get('#path-note').textContent=[say('6% annual growth','Tăng 6% mỗi năm'),say('10% annual growth','Tăng 10% mỗi năm'),say('6% growth with a 30% loss in year 5','Tăng 6% mỗi năm, lỗ 30% ở năm 5')][i]+' · '+dollars(100000*(i===1?1.10:1.06)**10*(i===2 ? .7:1))+say(' at year 10',' ở năm 10');
   }
   modes.forEach((b,i)=>on(b,'click',()=>mode(i)));mode(0);
   const capital=get('#capital'), years=get('#years');
@@ -1067,7 +1955,7 @@ function startMotion(home){
     const c=capital.valueAsNumber,t=years.valueAsNumber;
     const {retained,baseline,savings}=savingsProjection(c,t);
     get('[for=capital]').textContent=dollars(c);
-    get('[for=years]').textContent=t+(t===1?' year':' years');
+    get('[for=years]').textContent=t+say(t===1?' year':' years',' năm');
     capital.setAttribute('aria-valuetext',dollars(c));years.setAttribute('aria-valuetext',get('[for=years]').textContent);
     get('#saving').textContent=dollars(savings);
     const y=value=>85-77*(value-c)/(retained-c);
@@ -1084,17 +1972,19 @@ function startMotion(home){
   on(form,'submit',e=>{
     e.preventDefault();
     const name=form.elements.first.value.trim();
-    msg.value='Hi Chris! '+(name?'I’m '+name+'. ':'')+'I’d like '+(form.elements.interest.selectedIndex?'a private briefing on FinSight.':'to join the FinSight early access list.')+' Thanks!';
+    const briefing=form.elements.interest.selectedIndex;
+    msg.value=say('Hi Chris! '+(name?'I’m '+name+'. ':'')+'I’d like '+(briefing?'a private briefing on FinSight.':'to join the FinSight early access list.')+' Thanks!',
+      'Chào Chris! '+(name?'Mình là '+name+'. ':'')+'Mình muốn '+(briefing?'trao đổi riêng về FinSight.':'đăng ký dùng thử sớm FinSight.')+' Cảm ơn bạn!');
     get('#preview').hidden=false;
-    status.textContent='Copy this message, then paste and send it on Instagram.';
+    status.textContent=say('Copy this message, then paste and send it on Instagram.','Sao chép tin nhắn này, rồi dán và gửi trên Instagram.');
     msg.focus();
   });
   on(get('#copy-msg'),'click',async()=>{
-    try{await navigator.clipboard.writeText(msg.value);status.textContent='Copied. Open Instagram, paste and send your message.';}
-    catch{msg.select();status.textContent='Copy the selected text, then paste and send it on Instagram.';}
+    try{await navigator.clipboard.writeText(msg.value);status.textContent=say('Copied. Open Instagram, paste and send your message.','Đã sao chép. Mở Instagram, dán và gửi tin nhắn.');}
+    catch{msg.select();status.textContent=say('Copy the selected text, then paste and send it on Instagram.','Sao chép phần đã chọn, rồi dán và gửi trên Instagram.');}
   });
   measure();
-  return ()=>{globe.stop();controller.abort();reveal.disconnect();resize.disconnect();cancelAnimationFrame(frame);};
+  return ()=>{scene.stop();finale.stop();effects.stop();controller.abort();reveal.disconnect();resize.disconnect();cancelAnimationFrame(frame);};
 }
 
 
@@ -1105,7 +1995,7 @@ const repo = 'https://github.com/definitelynotcrizoh-svg/fin-sight';
 const escapeHTML = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const external = (url, label) => `<a class="external" href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(label)} ↗</a>`;
 const join = (items, fn) => items.map(fn).join('');
-const num = (v, d=0) => Number.isFinite(v) ? v.toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}) : '—';
+const num = (v, d=0) => Number.isFinite(v) ? v.toLocaleString(inVietnamese()?'vi-VN':'en-US',{minimumFractionDigits:d, maximumFractionDigits:d}) : '—';
 const pct = v => Number.isFinite(v) ? num(v*100,2)+'%' : '—';
 const titles = {
   netInterest:'Net interest income', fees:'Net fee income', loans:'Net customer loans', deposits:'Customer deposits',
@@ -1147,7 +2037,6 @@ const icons = {
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
 };
 const icon = key => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[key]}"/></svg>`;
-const brand = '<a href="#home" class="brand"><img alt="" src="./favicon.svg?v=6">FinSight</a>';
 const labels = Object.keys(titles);
 let data = packagedData, company = data.companies[0], year = SNAPSHOT, quarter = false;
 let view, statement = 'Income Statement', metric = 'netProfit', unit = 'B', reverse = false, decimals = 0;
@@ -1162,7 +2051,7 @@ const interim = () => year===SNAPSHOT;
 const reportFor = c => interim() ? interimRows(c)[0] : analyze(c,year);
 const row = () => reportFor(company);
 const defaultPeriod = c => c.interim ? SNAPSHOT : latest(c).year;
-const scopeLabel = c => c.interim.scope==='issuer'?'Issuer-level':'Consolidated';
+const scopeLabel = c => c.interim.scope==='issuer'?say('Issuer-level','Riêng lẻ'):say('Consolidated','Hợp nhất');
 const archiveViews = ['estimates','ownership'];
 function available(k,c=company) {
   if(k==='updates')return isBuiltIn();
@@ -1176,7 +2065,7 @@ const availableKeys = (list,keys=labels) => {
   const rows=list.flatMap(c=>interim()?interimRows(c):annualRows(c).map(r=>analyze(c,r.year)));
   return keys.filter(k=>rows.some(r=>Number.isFinite(r[k])));
 };
-const unitLabel = () => 'VND '+({M:'million',B:'billion',T:'trillion'})[unit];
+const unitLabel = () => say('VND '+({M:'million',B:'billion',T:'trillion'})[unit],({M:'triệu',B:'tỷ',T:'nghìn tỷ'})[unit]+' đồng');
 const percentKey = k => /Growth|Margin|^roe$|^roa$/.test(k);
 const multiple = k => ['currentRatio','liabilitiesToEquity','cashConversion','custom'].includes(k);
 function fmt(key,v) {
@@ -1188,7 +2077,7 @@ function fmt(key,v) {
 function read(key) { try { return localStorage.getItem('fs:'+key)||''; } catch { return ''; } }
 function save(key,value) {
   try { localStorage.setItem('fs:'+key,value); return true; }
-  catch { notify('Browser storage is unavailable. Changes will only last in this tab.'); return false; }
+  catch { notify(say('Browser storage is unavailable. Changes will only last in this tab.','Trình duyệt không cho lưu. Thay đổi chỉ giữ trong thẻ này.')); return false; }
 }
 function notify(message) {
   const el=document.querySelector('#status');
@@ -1196,14 +2085,14 @@ function notify(message) {
   clearTimeout(notice); notice=setTimeout(()=>el.hidden=true,4000);
 }
 function select(id,items,value,label,names={}) {
-  return `<select id="${id}" aria-label="${label}">${join(items,k=>`<option value="${escapeHTML(k)}" ${k==value?'selected':''}>${escapeHTML(names[k]??k)}</option>`)}</select>`;
+  return `<select id="${id}" aria-label="${tell(label)}">${join(items,k=>`<option value="${escapeHTML(k)}" ${k==value?'selected':''}>${escapeHTML(tell(names[k]??k))}</option>`)}</select>`;
 }
 function logo(c) {
   return `<span class="logo ${isBuiltIn()?c.ticker:''}">${c.ticker.slice(0,3)}</span>`;
 }
 function route(key) { return '#'+key+'/'+company.ticker; }
 function companyLink(c,tab='financials') {
-  return `<a class="company-link" href="#${tab}/${c.ticker}">${logo(c)}<span>${escapeHTML(c.name)}<small>${c.ticker} · ${escapeHTML(c.sector)}</small></span></a>`;
+  return `<a class="company-link" href="#${tab}/${c.ticker}">${logo(c)}<span>${escapeHTML(tell(c.name))}<small>${c.ticker} · ${escapeHTML(tell(c.sector))}</small></span></a>`;
 }
 function delta(v) {
   return v==null?'—':`<span class="delta ${v<0?'red':''}">${v>0?'+':''}${pct(v)}</span>`;
@@ -1218,56 +2107,82 @@ function source(r,key) {
 }
 function annualLink(page,label) {
   const file=profile().annual || analyze(company,2024).sources[0].url;
-  return external(file.split('#')[0]+'#page='+page,label+' · p. '+page);
+  return external(file.split('#')[0]+'#page='+page,label+say(' · p. ',' · tr. ')+page);
 }
 function simpleTable(c,keys) {
   if(c.interim){
     const rows=interimRows(c);
     const income=INCOME[c.interim.kind];
     const fields=keys.startsWith('sales')?income:[income[0],'netProfit','operatingCashFlow','investing','financing','cashChange'];
-    return `<table><thead><tr><th>${c.ticker}</th><th>9M 2026</th><th>9M 2025</th></tr></thead><tbody>
-    ${join(fields,k=>`<tr><td>${titles[k]}</td>${join(rows,r=>`<td>${fmt(k,r[k])}</td>`)}</tr>`)}</tbody></table>`;
+    return `<table><thead><tr><th>${c.ticker}</th><th>${when('9M 2026')}</th><th>${when('9M 2025')}</th></tr></thead><tbody>
+    ${join(fields,k=>`<tr><td>${tell(titles[k])}</td>${join(rows,r=>`<td>${fmt(k,r[k])}</td>`)}</tr>`)}</tbody></table>`;
   }
   const rows=annualRows(c).slice(-3).reverse();
-  return `<table><thead><tr><th>Fiscal year</th>${join(rows,r=>`<th>${r.year}</th>`)}</tr></thead><tbody>
-  ${join(keys.split(' '),k=>`<tr><td>${titles[k]}</td>${join(rows,r=>`<td>${fmt(k,r[k])}</td>`)}</tr>`)}</tbody></table>`;
+  return `<table><thead><tr><th>${say(`Fiscal year`,`Năm tài chính`)}</th>${join(rows,r=>`<th>${r.year}</th>`)}</tr></thead><tbody>
+  ${join(keys.split(' '),k=>`<tr><td>${tell(titles[k])}</td>${join(rows,r=>`<td>${fmt(k,r[k])}</td>`)}</tr>`)}</tbody></table>`;
 }
 function bookmark(c) {
   const saved=watch.includes(c.ticker);
-  return `<button class="plain ${saved?'saved':''}" data-watch="${c.ticker}" aria-pressed="${saved}" title="${saved?'Remove from':'Add to'} watchlist" aria-label="Bookmark ${c.ticker}">${icon('watchlist')}</button>`;
+  return `<button class="plain ${saved?'saved':''}" data-watch="${c.ticker}" aria-pressed="${saved}" title="${saved?say('Remove from watchlist','Bỏ theo dõi'):say('Add to watchlist','Thêm vào theo dõi')}" aria-label="${say('Bookmark','Theo dõi')} ${c.ticker}">${icon('watchlist')}</button>`;
 }
 function shell() {
   const analysis=Object.hasOwn(companyViews,view);
   const isQuarter=interim()&&quarter&&view==='financials'&&statement==='Income Statement';
   const r=isQuarter?interimRows(company,true)[0]:row();
   const sideKey=analysis?'financials':view;
-  return `<div class="terminal"><nav class="rail" aria-label="Workspace"><a href="#home" aria-label="FinSight home"><img width="35" src="./favicon.svg?v=6" alt=""><small>v3.0</small></a>
-    ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${t}</a>`)}</nav>
-    <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?'Search VN30 or tools':'Search companies or tools'} <kbd>/</kbd></button>
-    <a title="How it works" aria-label="How it works" href="#methodology">${icon('methodology')}</a>
-    <a title="Watchlist" aria-label="My watchlist" href="#watchlist">${icon('watchlist')}</a>
-    ${view==='updates'||view==='market'?'':`<button class="green" data-export>${icon('download')} Export CSV</button>`}</header>
-    ${!isBuiltIn()?'<p class="notice">Custom data · This tab only <button data-reset>Restore bundled data</button></p>':''}
-    ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(company.name)}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
-    ${bookmark(company)}<a href="${route('research')}" title="Research notes" aria-label="Research notes">${icon('notes')}</a></div>
-    ${view==='updates'?'<div class="headline"><small>FireAnt · Provider updates</small></div>':`<div class="headline"><strong>${fmt('netProfit',r.netProfit)}</strong> ${delta(r.profitGrowth)} <small>${isQuarter?'Q3 2026':interim()?SNAPSHOT:'FY'+r.year} net profit · ${unitLabel()} · YoY</small></div>`}
-    <a class="report" href="${route('filings')}">${icon('financials')} ${interim()?'Q3 2026':'FY'+r.year} filings &nbsp;⌄</a></div>
-    <nav class="tabs" aria-label="Company research">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${t}</a>`)}</nav>`:''}
+  return `<div class="terminal"><nav class="rail" aria-label="${say('Workspace','Khu vực làm việc')}"><a href="#home" aria-label="${say('FinSight home','Trang chủ FinSight')}"><img width="36" height="45" src="./logo.svg?v=1" alt=""><small>v3.1</small></a>
+    ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${tell(t)}</a>`)}</nav>
+    <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?say('Search VN30 or tools','Tìm mã VN30 hoặc công cụ'):say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ')} <kbd>/</kbd></button>
+    <a title="${tell('How it works')}" aria-label="${tell('How it works')}" href="#methodology">${icon('methodology')}</a>
+    <a title="${tell('Watchlist')}" aria-label="${say('My watchlist','Danh sách theo dõi')}" href="#watchlist">${icon('watchlist')}</a>
+    ${languageSwitch()}
+    ${view==='updates'||view==='market'?'':`<button class="gold" data-export>${icon('download')} ${say('Export CSV','Xuất CSV')}</button>`}</header>
+    ${!isBuiltIn()?`<p class="notice">${say('Custom data · This tab only','Dữ liệu riêng · Chỉ trong thẻ này')} <button data-reset>${say('Restore bundled data','Khôi phục dữ liệu gốc')}</button></p>`:''}
+    ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(tell(company.name))}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
+    ${bookmark(company)}<a href="${route('research')}" title="${say('Research notes','Ghi chú')}" aria-label="${say('Research notes','Ghi chú')}">${icon('notes')}</a></div>
+    ${view==='updates'?`<div class="headline"><small>${say('FireAnt · Provider updates','FireAnt · Dữ liệu trực tiếp')}</small></div>`:`<div class="headline"><strong>${fmt('netProfit',r.netProfit)}</strong> ${delta(r.profitGrowth)} <small>${say('','LNST ')}${when(isQuarter?'Q3 2026':interim()?SNAPSHOT:'FY'+r.year)}${say(' net profit','')} · ${unitLabel()} · ${say('YoY','so với cùng kỳ')}</small></div>`}
+    <a class="report" href="${route('filings')}">${icon('financials')} ${say(`${interim()?'Q3 2026':'FY'+r.year} filings`,`Tài liệu ${when(interim()?'Q3 2026':'FY'+r.year).toLowerCase()}`)} &nbsp;⌄</a></div>
+    <nav class="tabs" aria-label="${say('Company research','Phân tích doanh nghiệp')}">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${tell(t)}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?'FireAnt · Units as displayed':`${isBuiltIn()?'Historical':'Imported'} VAS · ${unitLabel()}`} <a href="#sources">Data & sources ↗</a> <a href="#methodology">Methodology</a> Educational use only</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a> ${say('Educational use only','Chỉ dùng để học tập')}</footer>
     </main></div>`;
 }
+// Each language names itself, so it can be found from either side.
+function languageSwitch(){
+  return `<span class="languages" role="group" aria-label="${say('Language','Ngôn ngữ')}">${join(Object.entries(languages),([key,name])=>
+    `<button data-language="${key}" lang="${key}" title="${name}" aria-label="${name}" aria-pressed="${(key==='vi')===inVietnamese()}">${key.toUpperCase()}</button>`)}</span>`;
+}
+function useLanguage(next){
+  document.documentElement.lang=setLanguage(next);
+}
+function switchLanguage(next){
+  if((next==='vi')===inVietnamese())return;
+  // Notes being typed and the reader's place on the page survive the redraw. Sentences differ in
+  // length, so the place is kept as a point inside the current section rather than in pixels.
+  const draft=document.querySelector('#notes')?.value;
+  const parts=()=>[...root.querySelectorAll('.home section')], edge=part=>part.getBoundingClientRect();
+  const index=parts().findIndex(part=>edge(part).bottom>1), part=parts()[index];
+  const inside=part?-edge(part).top/edge(part).height:0, place=scrollY;
+  const scroll=top=>window.scrollTo({top,behavior:'instant'});
+  useLanguage(next);save('language',next);
+  // Scroll effects have to be created from the top of the page.
+  scroll(0);render();
+  if(draft!=null&&document.querySelector('#notes'))document.querySelector('#notes').value=draft;
+  const same=parts()[index];
+  scroll(same?scrollY+edge(same).top+inside*edge(same).height:place);
+  root.querySelector(`[data-language="${next}"]`)?.focus({preventScroll:true});
+}
 function units() {
-  return `<span class="toggle">VND ${join(['M','B','T'],u=>`<button data-unit="${u}" class="${u===unit?'on':''}">${u}</button>`)}</span>`;
+  return `<span class="toggle">VND ${join(['M','B','T'],u=>`<button data-unit="${u}" class="${u===unit?'on':''}">${say(u,({M:'Triệu',B:'Tỷ',T:'Nghìn tỷ'})[u])}</button>`)}</span>`;
 }
 function yearControl(all=false) {
   const options=(all?years():annualRows(company).map(r=>r.year)).reverse();
   if(company.interim)options.unshift(SNAPSHOT);
-  const names=Object.fromEntries(options.map(y=>[y,(y===SNAPSHOT?y:'FY'+y)+(all?' · '+data.companies.filter(c=>y===SNAPSHOT||analyze(c,y)).length+' companies':'')]));
-  return `<label>Period ${select('year',options,year,'Reporting period',names)}</label>`;
+  const names=Object.fromEntries(options.map(y=>[y,when(y===SNAPSHOT?y:'FY'+y)+(all?' · '+data.companies.filter(c=>y===SNAPSHOT||analyze(c,y)).length+say(' companies',' doanh nghiệp'):'')]));
+  return `<label>${say('Period','Kỳ')} ${select('year',options,year,'Reporting period',names)}</label>`;
 }
 function heading(title,controls='') {
-  return `<div class="wrap"><h2>${title}</h2>${controls}</div>`;
+  return `<div class="wrap"><h2>${tell(title)}</h2>${controls}</div>`;
 }
 function statementsPanel() {
   if(interim())return interimPanel();
@@ -1275,66 +2190,66 @@ function statementsPanel() {
   const rows=dates.filter(y=>y>=firstYear&&y<=lastYear).map(y=>analyze(company,y));
   if(!reverse) rows.reverse();
   const findYear=(y,offset)=>dates.indexOf(y)/(dates.length-1||1)*100+offset;
-  return `${company.interim?`<div class="tools"><button data-period="interim">← 9M 2026</button><span class="tag">Annual archive</span></div>`:''}<div class="timeline" ${statement==='Segments & KPIs'?'hidden':''}>${select('from',dates,Math.min(...rows.map(r=>r.year)),'First year')}
+  return `${company.interim?`<div class="tools"><button data-period="interim">← ${when('9M 2026')}</button><span class="tag">${say('Annual archive','Dữ liệu năm')}</span></div>`:''}<div class="timeline" ${statement==='Segments & KPIs'?'hidden':''}>${select('from',dates,Math.min(...rows.map(r=>r.year)),'First year')}
     <div class="line"><div style="left:${findYear(Math.max(dates[0],firstYear),0)}%;right:${100-findYear(Math.min(dates.at(-1),lastYear),0)}%"></div>
-    ${join(dates,y=>`<button style="left:${findYear(y,0)}%" data-date="${y}" class="${y>=firstYear&&y<=lastYear?'in':''}" title="Show FY${y} only"><i></i>${dates.length<9?y:''}</button>`)}</div>
-    ${select('to',dates,Math.max(...rows.map(r=>r.year)),'Last year')}<button data-all>All years</button></div>
-    <div class="tools" ${statement==='Segments & KPIs'?'hidden':''}><input ${statement==='Custom Metrics'?'hidden':''} id="filter" placeholder="Search metrics" aria-label="Search metrics" value="${escapeHTML(filter)}">
-    <span class="toggle">${join([0,1,2],d=>`<button class="${d===decimals?'on':''}" data-precision="${d}">${['0','.0','.00'][d]}</button>`)}</span>
-    ${units()} <span class="tag">Annual</span> <span class="tag">Consolidated VAS</span>
-    <label><input id="reverse" type="checkbox" ${reverse?'checked':''}> Reverse dates</label>
-    <button data-export title="Download all company years" aria-label="Download company CSV">${icon('download')}</button></div>
-    <nav class="tabs subtabs">${join(Object.keys(statements),s=>`<button data-tab="${s}" class="${s===statement?'active':''}">${s}</button>`)}</nav>
+    ${join(dates,y=>`<button style="left:${findYear(y,0)}%" data-date="${y}" class="${y>=firstYear&&y<=lastYear?'in':''}" title="${say(`Show FY${y} only`,`Chỉ xem năm ${y}`)}"><i></i>${dates.length<9?y:''}</button>`)}</div>
+    ${select('to',dates,Math.max(...rows.map(r=>r.year)),'Last year')}<button data-all>${say('All years','Mọi năm')}</button></div>
+    <div class="tools" ${statement==='Segments & KPIs'?'hidden':''}><input ${statement==='Custom Metrics'?'hidden':''} id="filter" placeholder="${say('Search metrics','Tìm chỉ tiêu')}" aria-label="${say('Search metrics','Tìm chỉ tiêu')}" value="${escapeHTML(filter)}">
+    <span class="toggle">${join([0,1,2],d=>`<button class="${d===decimals?'on':''}" data-precision="${d}">${['0',say('.0',',0'),say('.00',',00')][d]}</button>`)}</span>
+    ${units()} <span class="tag">${say('Annual','Theo năm')}</span> <span class="tag">${say('Consolidated VAS','VAS hợp nhất')}</span>
+    <label><input id="reverse" type="checkbox" ${reverse?'checked':''}> ${say(`Reverse dates`,`Đảo thứ tự năm`)}</label>
+    <button data-export title="${say('Download all company years','Tải mọi năm của doanh nghiệp')}" aria-label="${say('Download company CSV','Tải CSV doanh nghiệp')}">${icon('download')}</button></div>
+    <nav class="tabs subtabs">${join(Object.keys(statements),s=>`<button data-tab="${s}" class="${s===statement?'active':''}">${tell(s)}</button>`)}</nav>
     ${statement==='Segments & KPIs'?breakdown(false):statement==='Custom Metrics'?custom(rows):grid(rows, statements[statement].split(' '))}`;
 }
 function grid(rows,keys) {
   const money = k=>!multiple(k)&&!percentKey(k);
-  return `<div class="scroll"><table class="sheet"><thead><tr><th>${unitLabel()}</th>${join(rows,r=>`<th>Dec ’${String(r.year).slice(-2)}</th>`)}<th>Trend</th></tr></thead><tbody>
+  return `<div class="scroll"><table class="sheet"><thead><tr><th>${unitLabel()}</th>${join(rows,r=>`<th>${say(`Dec ’${String(r.year).slice(-2)}`,`12/${r.year}`)}</th>`)}<th>${say('Trend','Xu hướng')}</th></tr></thead><tbody>
   ${join(keys,k=>{
     const values=rows.map(r=>r[k]);
     const scale=Math.max(...values.map(v=>Math.abs(v||0)),1e-9);
-    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button></td>
-    ${join(rows,r=>`<td>${Number.isFinite(r[k])?`<button class="plain" data-audit="${k}" data-y="${r.year}" title="View source or calculation">${fmt(k,r[k])}</button>`:'—'}</td>`)}
-    <td><div class="spark">${join([...rows].sort((a,b)=>a.year-b.year),r=>`<i title="${r.year} · ${fmt(k,r[k])}" style="height:${r[k]==null?0:Math.max(2,Math.abs(r[k])/scale*100)}%;background:${r[k]<0?'#fc8981':'#72ceab'}"></i>`)}</div></td></tr>`;
-  })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
-  <p class="hint">Select a value to see its source or formula. Select a metric to chart it. Trends run oldest to newest. A dash means unavailable.</p>`;
+    return `<tr data-metric="${k}" class="${money(k)?'':'calculated'}"><td><button class="plain" data-chart="${k}">${tell(titles[k])} ${icon('charts')}</button></td>
+    ${join(rows,r=>`<td>${Number.isFinite(r[k])?`<button class="plain" data-audit="${k}" data-y="${r.year}" title="${say(`View source or calculation`,`Xem nguồn hoặc cách tính`)}">${fmt(k,r[k])}</button>`:'—'}</td>`)}
+    <td><div class="spark">${join([...rows].sort((a,b)=>a.year-b.year),r=>`<i title="${r.year} · ${fmt(k,r[k])}" style="height:${r[k]==null?0:Math.max(2,Math.abs(r[k])/scale*100)}%;background:${r[k]<0?'var(--loss)':'var(--gold)'}"></i>`)}</div></td></tr>`;
+  })}</tbody></table></div><p id="no-metrics" hidden>${say(`No matching metrics in this statement.`,`Không có chỉ tiêu phù hợp trong báo cáo này.`)}</p>
+  <p class="hint">${say(`Select a value to see its source or formula. Select a metric to chart it. Trends run oldest to newest. A dash means unavailable.`,`Chọn một con số để xem nguồn hoặc công thức. Chọn chỉ tiêu để vẽ biểu đồ. Xu hướng đi từ cũ đến mới. Dấu gạch ngang nghĩa là chưa có số liệu.`)}</p>`;
 }
 function custom(rows) {
   const keys=labels.filter(k=>!multiple(k)&&!percentKey(k)&&rows.some(r=>Number.isFinite(r[k])));
   if(!keys.includes(numerator))numerator='netProfit';
   if(!keys.includes(denominator))denominator='assets';
   return `<div class="tools">${select('numerator',keys,numerator,'Numerator',titles)} ÷ ${select('denominator',keys,denominator,'Denominator',titles)}</div>
-    <div class="cards">${join(rows,r=>`<article>${interim()?'9M ':'FY'}${r.year}<strong>${fmt('custom',ratio(r[numerator],r[denominator]))}</strong>${fmt(numerator,r[numerator])} ÷ ${fmt(denominator,r[denominator])}</article>`)}</div><p>Only positive denominators produce a ratio.</p>`;
+    <div class="cards">${join(rows,r=>`<article>${when((interim()?'9M ':'FY')+r.year)}<strong>${fmt('custom',ratio(r[numerator],r[denominator]))}</strong>${fmt(numerator,r[numerator])} ÷ ${fmt(denominator,r[denominator])}</article>`)}</div><p>${say(`Only positive denominators produce a ratio.`,`Tỷ lệ chỉ tính được khi mẫu số lớn hơn 0.`)}</p>`;
 }
 function chart(cList,k) {
   const entries=interim()?cList.flatMap(c=>interimRows(c).map((r,i)=>({name:c.ticker,year:periods(k)[i],value:r[k]}))
     .filter((e,i)=>Number.isFinite(e.value)&&(cList.length===1||i===0)))
     :cList.flatMap(c=>annualRows(c).map(r=>({name:c.ticker, year:r.year, value:analyze(c,r.year)[k]})));
-  if(!entries.length)return '<p>No figures available for this selection.</p>';
+  if(!entries.length)return `<p>${say('No figures available for this selection.','Chưa có số liệu cho lựa chọn này.')}</p>`;
   const max=Math.max(...entries.map(e=>Math.abs(e.value||0)),1e-9);
-  return `<div class="chart">${join(entries,e=>`<div><span>${e.name} · ${e.year}</span><div><i class="${e.value<0?'loss':''}" style="width:${100*Math.abs(e.value||0)/max}%"></i></div><b>${fmt(k,e.value)}</b></div>`)}</div>
-    <p class="hint">Bar length shows magnitude. Negative values appear in red. ${!multiple(k)&&!percentKey(k)?unitLabel():''}</p>`;
+  return `<div class="chart">${join(entries,e=>`<div><span>${e.name} · ${when(e.year)}</span><div><i class="${e.value<0?'loss':''}" style="width:${100*Math.abs(e.value||0)/max}%"></i></div><b>${fmt(k,e.value)}</b></div>`)}</div>
+    <p class="hint">${say(`Bar length shows magnitude. Negative values appear in coral.`,`Thanh càng dài, giá trị càng lớn. Số âm có màu cam.`)} ${!multiple(k)&&!percentKey(k)?unitLabel():''}</p>`;
 }
 function breakdown(owners) {
   const p=profile();
-  if(!p) return '<p>Segment details are available for the bundled companies.</p>'+documents();
+  if(!p) return `<p>${say('Segment details are available for the bundled companies.','Mảng kinh doanh chỉ có cho các doanh nghiệp kèm sẵn.')}</p>`+documents();
   const entries=Object.entries(owners?p.owners:p.segments);
-  return `${heading(owners?'Ownership · '+p.asOf:'Revenue breakdown · FY2024')}
-  <div class="chart">${join(entries,([key,v])=>`<div><span>${key}</span><div><i class="${v<0?'loss':''}" style="width:${owners?v:100*Math.abs(v)/analyze(company,2024).revenue}%"></i></div><b>${owners?num(v,2)+'%':fmt('revenue',v)}</b></div>`)}</div>
-  <p>${owners?'Reported ownership snapshot. Categories vary by issuer.':unitLabel()+'. Figures are rounded individually. Eliminations remove sales within the group.'}</p>
-  ${annualLink(owners?p.ownershipPage:p.segmentPage,'2024 annual report')}`;
+  return `${heading(owners?tell('Ownership')+' · '+tell(p.asOf):say('Revenue breakdown · FY2024','Cơ cấu doanh thu · Năm 2024'))}
+  <div class="chart">${join(entries,([key,v])=>`<div><span>${tell(key)}</span><div><i class="${v<0?'loss':''}" style="width:${owners?v:100*Math.abs(v)/analyze(company,2024).revenue}%"></i></div><b>${owners?num(v,2)+'%':fmt('revenue',v)}</b></div>`)}</div>
+  <p>${owners?say('Reported ownership snapshot. Categories vary by issuer.','Cơ cấu cổ đông theo báo cáo. Cách phân nhóm khác nhau giữa các doanh nghiệp.'):unitLabel()+say('. Figures are rounded individually. Eliminations remove sales within the group.','. Từng số được làm tròn riêng. Loại trừ nội bộ là doanh thu giữa các công ty trong tập đoàn.')}</p>
+  ${annualLink(owners?p.ownershipPage:p.segmentPage,say('2024 annual report','Báo cáo thường niên 2024'))}`;
 }
 function overview() {
   if(interim())return interimOverview();
   const r=row();
-  return `${heading('Company overview',yearControl()+units())}<p>${escapeHTML(company.sector)} · FY${r.year} · ${unitLabel()}</p>
-  <div class="cards">${join(['revenue','netProfit','netMargin','roe'],k=>`<article>${titles[k]}<strong>${fmt(k,r[k])}</strong>${k==='revenue'?delta(r.revenueGrowth):k==='netProfit'?delta(r.profitGrowth):formulas[k]}</article>`)}</div>
+  return `${heading('Company overview',yearControl()+units())}<p>${escapeHTML(tell(company.sector))} · ${when('FY'+r.year)} · ${unitLabel()}</p>
+  <div class="cards">${join(['revenue','netProfit','netMargin','roe'],k=>`<article>${tell(titles[k])}<strong>${fmt(k,r[k])}</strong>${k==='revenue'?delta(r.revenueGrowth):k==='netProfit'?delta(r.profitGrowth):tell(formulas[k])}</article>`)}</div>
   <div class="pair"><article>${heading('Net revenue')}${chart([company],'revenue')}</article><article>${heading('Operating cash flow')}${chart([company],'operatingCashFlow')}</article></div>
   ${grid([r],['assets','liabilities','equity','roa','currentRatio','cashConversion'])}`;
 }
 function comparePanel() {
   const screen=view==='screener', saved=view==='watchlist', industry=view==='industry';
-  const headingText=industry?'Industry · '+escapeHTML(company.sector):side[view];
+  const headingText=industry?tell('Industry')+' · '+escapeHTML(tell(company.sector)):side[view];
   const base=interim()?['netProfit','profitGrowth','pretax','assets','equity','roe']:['revenue','revenueGrowth','netProfit','netMargin','roe','currentRatio'];
   const keys=availableKeys(data.companies);
   if(!keys.includes(testKey))testKey='netProfit';
@@ -1344,16 +2259,16 @@ function comparePanel() {
   return `${heading(headingText,yearControl(true)+units())}
   ${screen?`<form class="tools" id="criteria">${select('sector',['All sectors',...sectors],sector,'Sector')}
   ${select('testKey',keys,testKey,'Screen metric',titles)}
-  <label>Minimum (${percentKey(testKey)?'%':multiple(testKey)?'×':'VND billion'}) <input id="threshold" type="number" step="any" placeholder="${percentKey(testKey)?'%':multiple(testKey)?'×':'VND billion'}" value="${threshold}"></label>
-  <button class="green">Apply</button><button type="button" data-clear>Reset</button></form>`:''}
-  ${interim()?`<p class="hint">January–September 2026 · Growth vs. 9M 2025 · Assets and equity at 30 September · Returns are unannualized.${isBuiltIn()?' LPB and TCX report at issuer level. FPT changed its consolidation scope.':''}</p>`:''}
-  <p>${industry?'Only companies in this sector are shown.':saved?'Use the bookmark beside a company name to manage your list.':'Compare companies across sectors with care. Select a column to sort.'}</p>
-  <div class="scroll"><table class="peers"><thead><tr><th>Company</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${titles[k]} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
+  <label>${say('Minimum','Tối thiểu')} (${percentKey(testKey)?'%':multiple(testKey)?'×':say('VND billion','tỷ đồng')}) <input id="threshold" type="number" step="any" placeholder="${percentKey(testKey)?'%':multiple(testKey)?'×':say('VND billion','tỷ đồng')}" value="${threshold}"></label>
+  <button class="gold">${say('Apply','Áp dụng')}</button><button type="button" data-clear>${say('Reset','Đặt lại')}</button></form>`:''}
+  ${interim()?`<p class="hint">${say(`January–September 2026 · Growth vs. 9M 2025 · Assets and equity at 30 September · Returns are unannualized.`,`Tháng 1–9/2026 · Tăng trưởng so với 9T 2025 · Tài sản và vốn tại 30/9 · ROE, ROA chưa quy đổi theo năm.`)}${isBuiltIn()?say(' LPB and TCX report at issuer level. FPT changed its consolidation scope.',' LPB và TCX dùng báo cáo riêng lẻ. FPT đã thay đổi phạm vi hợp nhất.'):''}</p>`:''}
+  <p>${industry?say('Only companies in this sector are shown.','Chỉ hiển thị doanh nghiệp cùng ngành.'):saved?say('Use the bookmark beside a company name to manage your list.','Dùng dấu trang cạnh tên doanh nghiệp để quản lý danh sách.'):say('Compare companies across sectors with care. Select a column to sort.','Cẩn thận khi so sánh khác ngành. Chọn một cột để sắp xếp.')}</p>
+  <div class="scroll"><table class="peers"><thead><tr><th>${say('Company','Doanh nghiệp')}</th>${join(col,k=>`<th><button class="plain" data-sort="${k}">${tell(titles[k])} ${k===sortKey?ascending?'↑':'↓':'↕'}</button></th>`)}</tr></thead><tbody>
   ${join(data.companies.filter(c=>(!industry||company.sector===c.sector)&&(!saved||watch.includes(c.ticker))&&(!screen||sector==='All sectors'||sector===c.sector))
     .map(c=>({c,r:reportFor(c)})).filter(({r})=>r&&(!screen||threshold===''||(r[testKey]!=null&&r[testKey]>=Number(threshold)/(percentKey(testKey)?100:1))))
     .sort((a,b)=>a.r[sortKey]==null?1:b.r[sortKey]==null?-1:(ascending?1:-1)*(a.r[sortKey]-b.r[sortKey])),
     ({c,r})=>`<tr><td><div class="wrap">${companyLink(c,'overview')}${bookmark(c)}</div></td>${join(col,k=>`<td>${k.endsWith('Growth')?delta(r[k]):fmt(k,r[k])}</td>`)}</tr>`)}
-  </tbody></table></div><p class="empty">No matching companies for this period. <a href="#compare">Browse companies ↗</a></p>
+  </tbody></table></div><p class="empty">${say('No matching companies for this period.','Không có doanh nghiệp phù hợp trong kỳ này.')} <a href="#compare">${say('Browse companies','Xem doanh nghiệp')} ↗</a></p>
   ${industry&&profile()?breakdown(false):''}`;
 }
 let sector='All sectors';
@@ -1361,56 +2276,56 @@ let sector='All sectors';
 function documents(companies=[company]) {
   return join(companies,c=>{
     const docs = new Map();
-    if(c.interim)docs.set(c.interim.url,'Q3 and 9M 2026 · '+scopeLabel(c)+' financial statements');
-    for(const r of annualRows(c).reverse()) for(const s of r.sources) docs.set(s.url,s.label);
+    if(c.interim)docs.set(c.interim.url,say('Q3 and 9M 2026 · '+scopeLabel(c)+' financial statements','BCTC '+scopeLabel(c).toLowerCase()+' · Quý 3 và 9T 2026'));
+    for(const r of annualRows(c).reverse()) for(const s of r.sources) docs.set(s.url,tell(s.label));
     return `<article class="document">${companyLink(c)}${join([...docs],([url,label])=>external(url,label))}</article>`;
   });
 }
 function eventCard(c) {
   const p=profiles[c.ticker];
-  return `<article><small>${p.date} · ${c.ticker} · Annual general meeting</small><h3>${p.event}</h3>
-  <p>Management target for FY2025 · ${p.guidance} of ${num(p.target)}${p.growth?'%':' VND billion'}</p>${external(p.article,'Company announcement')}</article>`;
+  return `<article><small>${say(p.date,p.date.split('-').reverse().map(Number).join('/'))} · ${c.ticker} · ${say('Annual general meeting','Đại hội cổ đông thường niên')}</small><h3>${tell(p.event)}</h3>
+  <p>${say('Management target for FY2025','Kế hoạch năm 2025')} · ${tell(p.guidance)}${say(' of ',': ')}${num(p.target)}${p.growth?'%':say(' VND billion',' tỷ đồng')}</p>${external(p.article,say('Company announcement','Công bố của doanh nghiệp'))}</article>`;
 }
 function resultsCard(c) {
   if(c.interim){
     const [r]=interimRows(c);
-    return `<article><small>${c.ticker} · 9M 2026 · ${scopeLabel(c)} results</small><h3>${escapeHTML(c.name)} reports ${fmt('netProfit',r.netProfit)} ${unitLabel()} in net profit</h3>
-      <p>Profit growth vs. 9M 2025 ${delta(r.profitGrowth)}</p>
-      ${external(pageURL(c,'netProfit'),'Read the income statement')}</article>${fptNote()}`;
+    return `<article><small>${c.ticker} · ${when('9M 2026')} · ${say(scopeLabel(c)+' results','Kết quả '+scopeLabel(c).toLowerCase())}</small><h3>${say(`${escapeHTML(c.name)} reports ${fmt('netProfit',r.netProfit)} ${unitLabel()} in net profit`,`${escapeHTML(tell(c.name))} ghi nhận lợi nhuận sau thuế ${fmt('netProfit',r.netProfit)} ${unitLabel()}`)}</h3>
+      <p>${say('Profit growth vs. 9M 2025','Tăng trưởng lợi nhuận so với 9T 2025')} ${delta(r.profitGrowth)}</p>
+      ${external(pageURL(c,'netProfit'),say('Read the income statement','Đọc báo cáo kết quả kinh doanh'))}</article>${fptNote()}`;
   }
   const r=latest(c);
-  return `<article><small>${c.ticker} · FY${r.year} · Annual results</small><h3>${escapeHTML(c.name)} reports ${fmt('netProfit',r.netProfit)} ${unitLabel()} in net profit</h3>
-    <p>Annual revenue growth ${delta(r.revenueGrowth)} &nbsp; Profit growth ${delta(r.profitGrowth)}</p>
-    ${external(source(r,'netProfit'),'Read the income statement')}</article>`;
+  return `<article><small>${c.ticker} · ${when('FY'+r.year)} · ${say('Annual results','Kết quả cả năm')}</small><h3>${say(`${escapeHTML(c.name)} reports ${fmt('netProfit',r.netProfit)} ${unitLabel()} in net profit`,`${escapeHTML(tell(c.name))} ghi nhận lợi nhuận sau thuế ${fmt('netProfit',r.netProfit)} ${unitLabel()}`)}</h3>
+    <p>${say('Annual revenue growth','Tăng trưởng doanh thu')} ${delta(r.revenueGrowth)} &nbsp; ${say('Profit growth','Tăng trưởng lợi nhuận')} ${delta(r.profitGrowth)}</p>
+    ${external(source(r,'netProfit'),say('Read the income statement','Đọc báo cáo kết quả kinh doanh'))}</article>`;
 }
 function guidance() {
   const p=profile(), r=latest(company);
   const value=p.growth?growth(r[p.measure],analyze(company,2024)[p.measure])*100:r[p.measure];
-  const format=v=>num(v,p.growth?2:0)+(p.growth?'%':' bn');
-  return `${heading('FY2025 estimates vs. actuals')}<p>${p.guidance} · Company guidance from the annual meeting, compared with the consolidated filing.</p>
-  <div class="cards"><article>Management target<strong>${format(p.target)}</strong></article>
-  <article>Actual<strong>${format(value)}</strong>${external(source(r,p.measure),'Open filing')}</article>
-  <article>Difference<strong>${p.growth?num(value-p.target,2)+' pp':format(value-p.target)}</strong></article></div>
-  ${eventCard(company)}<p>These targets came from management. For your own assumptions, <a href="${route('modeling')}">open Modeling ↗</a></p>`;
+  const format=v=>num(v,p.growth?2:0)+(p.growth?'%':say(' bn',' tỷ'));
+  return `${heading('FY2025 estimates vs. actuals')}<p>${tell(p.guidance)} · ${say('Company guidance from the annual meeting, compared with the consolidated filing.','Kế hoạch tại đại hội cổ đông, so với báo cáo hợp nhất.')}</p>
+  <div class="cards"><article>${say('Management target','Kế hoạch')}<strong>${format(p.target)}</strong></article>
+  <article>${say('Actual','Thực tế')}<strong>${format(value)}</strong>${external(source(r,p.measure),say('Open filing','Mở báo cáo'))}</article>
+  <article>${say('Difference','Chênh lệch')}<strong>${p.growth?num(value-p.target,2)+say(' pp',' điểm %'):format(value-p.target)}</strong></article></div>
+  ${eventCard(company)}<p>${say('These targets came from management. For your own assumptions,','Đây là kế hoạch của ban lãnh đạo. Để thử giả định riêng,')} <a href="${route('modeling')}">${say('open Modeling','mở Kịch bản')} ↗</a></p>`;
 }
 function projection() {
-  return `${heading('Three-year scenario')}<p>Start from FY${latest(company).year} actuals and change the assumptions. This illustration assumes constant revenue growth and net margin.</p>
-    <div class="tools"><label>Annual growth (%) <input id="rate" type="number" min="-100" max="100" step="any" value="5"></label>
-    <label>Net margin (%) <input id="margin" type="number" min="-100" max="100" step="any" value="${Math.round((latest(company).netMargin??0)*1000)/10}"></label></div>
-    <div id="projection"></div><p>Figures are hypothetical. Revenue compounds each year. Projected profit equals projected revenue times the margin.</p>`;
+  return `${heading('Three-year scenario')}<p>${say(`Start from FY${latest(company).year} actuals and change the assumptions. This illustration assumes constant revenue growth and net margin.`,`Bắt đầu từ số liệu thực tế năm ${latest(company).year} rồi thay đổi giả định. Ví dụ này giữ nguyên tăng trưởng doanh thu và biên lợi nhuận ròng.`)}</p>
+    <div class="tools"><label>${say('Annual growth (%)','Tăng trưởng mỗi năm (%)')} <input id="rate" type="number" min="-100" max="100" step="any" value="5"></label>
+    <label>${say('Net margin (%)','Biên lợi nhuận ròng (%)')} <input id="margin" type="number" min="-100" max="100" step="any" value="${Math.round((latest(company).netMargin??0)*1000)/10}"></label></div>
+    <div id="projection"></div><p>${say(`Figures are hypothetical. Revenue compounds each year. Projected profit equals projected revenue times the margin.`,`Số liệu giả định. Doanh thu tăng lũy kế mỗi năm. Lợi nhuận dự phóng bằng doanh thu dự phóng nhân với biên lợi nhuận.`)}</p>`;
 }
 function project() {
   const rate=document.querySelector('#rate').valueAsNumber, margin=document.querySelector('#margin').valueAsNumber;
   const el=document.querySelector('#projection'), base=latest(company);
-  if(![rate,margin].every(x=>Number.isFinite(x)&&Math.abs(x)<=100)) {el.textContent='Enter two percentages between −100 and 100.';return;}
-  el.innerHTML=`<div class="scroll"><table><thead><tr><th>${unitLabel()}</th><th>Net revenue</th><th>Net profit</th></tr></thead><tbody>
-    ${join([base,...scenario(base,rate,margin)],(r,i)=>`<tr><td>${r.year} · ${i?'Scenario':'Actual'}</td><td>${fmt('revenue',r.revenue)}</td><td>${fmt('netProfit',r.netProfit)}</td></tr>`)}
+  if(![rate,margin].every(x=>Number.isFinite(x)&&Math.abs(x)<=100)) {el.textContent=say('Enter two percentages between −100 and 100.','Nhập hai tỷ lệ từ −100 đến 100.');return;}
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th>${unitLabel()}</th><th>${tell('Net revenue')}</th><th>${tell('Net profit')}</th></tr></thead><tbody>
+    ${join([base,...scenario(base,rate,margin)],(r,i)=>`<tr><td>${r.year} · ${i?say('Scenario','Kịch bản'):say('Actual','Thực tế')}</td><td>${fmt('revenue',r.revenue)}</td><td>${fmt('netProfit',r.netProfit)}</td></tr>`)}
     </tbody></table></div>`;
 }
 const noteKey=()=>'notes:'+(isBuiltIn()?'reviewed:':'imported:')+company.ticker;
 // Public, provider-hosted widgets. Only bundled tickers may leave this page.
 function feedURL(widget,options={}){
-  return 'https://fireant.vn/embed?'+new URLSearchParams({widget,theme:'dark',locale:'en',...options});
+  return 'https://fireant.vn/embed?'+new URLSearchParams({widget,theme:'dark',locale:say('en','vi'),...options});
 }
 
 function marketFrame(widget,title,options={},lazy=false){
@@ -1421,15 +2336,15 @@ function earningsMap(){
   const cells=[...data.companies].sort((a,b)=>a.ticker.localeCompare(b.ticker));
   return `<div class="earn-grid">${join(cells,c=>{
     const v=interimRows(c,true)[0].profitGrowth;
-    const label=Number.isFinite(v)?(v>0?'+':'')+(100*v).toFixed(1)+'%':'—';
+    const label=Number.isFinite(v)?(v>0?'+':'')+num(100*v,1)+'%':'—';
     const tone=!v?'flat':v>0?'gain':'loss';
     const level=Math.min(1,Math.sqrt(Math.abs(v||0)));
-    return `<a class="${tone}" style="--strength:${Math.round(18+level*65)}%" href="#financials/${c.ticker}/income/q3" title="${escapeHTML(c.name)} · Q3 net profit YoY"><b>${c.ticker}</b>${label}</a>`;
+    return `<a class="${tone} ${level>.54?'strong':''}" style="--strength:${Math.round(18+level*65)}%" href="#financials/${c.ticker}/income/q3" title="${escapeHTML(tell(c.name))} · ${say('Q3 net profit YoY','LNST quý 3 so với cùng kỳ')}"><b>${c.ticker}</b>${label}</a>`;
   })}</div>`;
 }
 
 function mapCaption(key){
-  return key==='earnings'?'Q3 2026 · Net profit vs Q3 2025 · Select a company for statements':'Sector change · Tile size shows traded value';
+  return key==='earnings'?say('Q3 2026 · Net profit vs Q3 2025 · Select a company for statements','Quý 3/2026 · LNST so với quý 3/2025 · Chọn doanh nghiệp để xem báo cáo'):say('Sector change · Tile size shows traded value','Biến động ngành · Ô lớn là giá trị giao dịch lớn');
 }
 
 function deskPanel(key){
@@ -1437,12 +2352,12 @@ function deskPanel(key){
   switch(key){
     case 'watch': {
       const symbols=[...new Set([symbol,'FPT','VCB','HPG','VNM','MWG','TCB','VIC','SSI','GAS','MBB'])].slice(0,10).join(',');
-      return marketFrame('watchlist','Watchlist',{symbols,showHeader:0});
+      return marketFrame('watchlist',tell('Watchlist'),{symbols,showHeader:0});
     }
-    case 'gainers':case 'losers':return marketFrame('top-movers','HOSE '+key,{top:key,showHeader:0});
-    case 'sectors':return marketFrame('sector-heatmap','Sector heatmap',{level:1,height:600,showHeader:0},true);
-    case 'table':return marketFrame('sector-table','Sector detail');
-    case 'members':return marketFrame('index-constituents','VN30 members');
+    case 'gainers':case 'losers':return marketFrame('top-movers','HOSE '+(key==='gainers'?say('gainers','tăng giá'):say('losers','giảm giá')),{top:key,showHeader:0});
+    case 'sectors':return marketFrame('sector-heatmap',say('Sector heatmap','Bản đồ nhiệt ngành'),{level:1,height:600,showHeader:0},true);
+    case 'table':return marketFrame('sector-table',say('Sector detail','Chi tiết ngành'));
+    case 'members':return marketFrame('index-constituents',say('VN30 members','Danh sách VN30'));
     case 'earnings':return earningsMap();
   }
 }
@@ -1455,65 +2370,65 @@ function marketBoard(){
   const switches=(choices,active)=>`<div class="desk-switch">${join(Object.entries(choices),([k,t])=>`<button data-panel="${k}" aria-pressed="${k===active}">${t}</button>`)}</div>`;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   return `<div class="desk">
-    <div class="desk-title"><div><small>VIETNAM &nbsp; / &nbsp; HOSE</small><h2>Live Market</h2></div>
-      <div class="desk-credit">${external('https://fireant.vn/thi-truong','FireAnt')} · Quotes may be delayed</div>
-      <button data-feed-refresh>↻ &nbsp; Refresh</button></div>
-    ${reduced?'':marketFrame('ticker-tape','Market ticker')}
+    <div class="desk-title"><div><small>${say('VIETNAM','VIỆT NAM')} &nbsp; / &nbsp; HOSE</small><h2>${say('Live Market','Thị trường trực tiếp')}</h2></div>
+      <div class="desk-credit">${external('https://fireant.vn/thi-truong','FireAnt')} · ${say('Quotes may be delayed','Giá có thể trễ')}</div>
+      <button data-feed-refresh>↻ &nbsp; ${say('Refresh','Làm mới')}</button></div>
+    ${reduced?'':marketFrame('ticker-tape',say('Market ticker','Bảng giá chạy'))}
     <div class="desk-grid">
       <article class="desk-chart">
         <div class="desk-head">${select('desk-company',tickers,symbol,'Chart ticker')}${bookmark(company)}
-          <a href="${route('updates')}">Price & quarters →</a><button data-expand>Expand</button></div>
-        <div class="desk-scroll">${marketFrame('technical-chart',symbol+' chart',{symbol})}</div>
+          <a href="${route('updates')}">${tell('Price & quarters')} →</a><button data-expand>${say('Expand','Mở rộng')}</button></div>
+        <div class="desk-scroll">${marketFrame('technical-chart',say(symbol+' chart','Biểu đồ '+symbol),{symbol})}</div>
       </article>
       <article class="desk-list" data-view="watch">
-        <div class="desk-head">${switches({watch:'Watchlist',gainers:'Gainers',losers:'Losers'},'watch')}<button data-saved>Use bookmarks</button></div>
+        <div class="desk-head">${switches({watch:tell('Watchlist'),gainers:say('Gainers','Tăng giá'),losers:say('Losers','Giảm giá')},'watch')}<button data-saved>${say(say('Use bookmarks','Dùng dấu trang'),'Dùng dấu trang')}</button></div>
         <div class="desk-scroll">${deskPanel('watch')}</div>
       </article>
     </div>
     <article class="desk-map" data-view="${initialMap}">
-      <div class="desk-head"><h3>Market breadth</h3>
-        ${switches({sectors:'Heatmap',table:'Sector detail',members:'VN30 members',earnings:'VN30 earnings'},initialMap)}
-        <a class="mobile-map" href="${escapeHTML(feedURL('sector-heatmap',{level:1,height:600}))}" target="_blank" rel="noopener noreferrer">Sector map ↗</a>
-        <button data-expand>Expand</button></div>
-      <div class="desk-key"><span>${mapCaption(initialMap)}</span><b>− Decline</b><b>+ Gain</b></div>
+      <div class="desk-head"><h3>${say(`Market breadth`,`Độ rộng thị trường`)}</h3>
+        ${switches({sectors:say('Heatmap','Bản đồ nhiệt'),table:say('Sector detail','Chi tiết ngành'),members:say('VN30 members','Danh sách VN30'),earnings:say('VN30 earnings','Lợi nhuận VN30')},initialMap)}
+        <a class="mobile-map" href="${escapeHTML(feedURL('sector-heatmap',{level:1,height:600}))}" target="_blank" rel="noopener noreferrer">${say('Sector map','Bản đồ ngành')} ↗</a>
+        <button data-expand>${say('Expand','Mở rộng')}</button></div>
+      <div class="desk-key"><span>${mapCaption(initialMap)}</span><b>− ${say('Decline','Giảm')}</b><b>+ ${say('Gain','Tăng')}</b></div>
       <div class="desk-scroll">${deskPanel(initialMap)}</div>
     </article>
-    ${marketFrame('market-status','HOSE session',{},true)}
-    <p class="hint">Missing quotes? ${external('https://fireant.vn/thi-truong','Check FireAnt')} or <a href="${route('financials')}">open saved financial statements →</a></p>
+    ${marketFrame('market-status',say('HOSE session','Phiên HOSE'),{},true)}
+    <p class="hint">${say('Missing quotes?','Không thấy giá?')} ${external('https://fireant.vn/thi-truong',say('Check FireAnt','Xem trên FireAnt'))} ${say('or','hoặc')} <a href="${route('financials')}">${say('open saved financial statements','mở báo cáo tài chính đã lưu')} →</a></p>
   </div>`;
 }
 
 function marketUpdates(){
-  if(!isBuiltIn())return '<p>Market updates require the bundled VN30 list.</p>';
+  if(!isBuiltIn())return `<p>${say('Market updates require the bundled VN30 list.','Dữ liệu trực tiếp chỉ có cho danh sách VN30 kèm sẵn.')}</p>`;
   const ticker=company.ticker;
   const page='https://fireant.vn/ma-chung-khoan/'+ticker;
   const issuers=[...packagedData.companies].sort((a,b)=>a.ticker.localeCompare(b.ticker));
   const widget=(id,title,balance=false)=>{
     const src=feedURL(id,{symbol:ticker,...(balance?{report:'BS'}:{})});
-    return `<article class="feed-card"><div class="feed-head"><h3>${title}</h3>${external(src,'Expand')}</div>
-      <div class="feed-frame"><iframe src="${escapeHTML(src)}" title="${ticker} · ${title} from FireAnt" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>`;
+    return `<article class="feed-card"><div class="feed-head"><h3>${title}</h3>${external(src,say('Expand','Mở rộng'))}</div>
+      <div class="feed-frame"><iframe src="${escapeHTML(src)}" title="${ticker} · ${title} · FireAnt" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></article>`;
   };
   return `<div class="feed">
-    ${heading('Price & quarters',select('feed-company',issuers.map(c=>c.ticker),ticker,'Company ticker')+'<button data-feed-refresh>Refresh</button>')}
-    <p class="feed-info">Provided by FireAnt · Quotes may be delayed. The headline price is in thousands of đồng per share. Quarterly panels show the latest periods available from FireAnt.</p>
+    ${heading('Price & quarters',select('feed-company',issuers.map(c=>c.ticker),ticker,'Company ticker')+`<button data-feed-refresh>${say('Refresh','Làm mới')}</button>`)}
+    <p class="feed-info">${say(`Provided by FireAnt · Quotes may be delayed. The headline price is in thousands of đồng per share. Quarterly panels show the latest periods available from FireAnt.`,`Dữ liệu từ FireAnt · Giá có thể trễ. Giá hiển thị tính bằng nghìn đồng mỗi cổ phiếu. Các bảng quý là những kỳ mới nhất có trên FireAnt.`)}</p>
     <div class="feed-grid">
-      ${widget('symbol-overview','Price · ₫1,000/share')}
-      ${widget('financial-summary','Quarterly income')}
-      ${widget('financial-summary','Quarterly balance sheet',true)}
+      ${widget('symbol-overview',say('Price · ₫1,000/share','Giá · nghìn đồng/cổ phiếu'))}
+      ${widget('financial-summary',say('Quarterly income','Kết quả theo quý'))}
+      ${widget('financial-summary',say('Quarterly balance sheet','Cân đối kế toán theo quý'),true)}
     </div>
-    <details class="feed-guide"><summary>How to read prices and quarterly results</summary>
-      <p>A displayed share price of 50.00 means ₫50,000. In the financial tables, M means million, B billion and T trillion VND. On small screens, swipe the table sideways for the latest quarter.</p>
-      <p>DT thuần means net revenue, LN gộp means gross profit and LNST means profit after tax. Tài sản means assets, Tổng nợ means liabilities and Nguồn VCSH means equity. Banks use different line items.</p>
-      <p>Q3 is July through September. FinSight’s 9M view combines the first three quarters. Balance sheet figures are measured at the end of the period.</p>
-      ${external('https://help.fireant.vn/fireant-web/cong-cu/bang-gia/doc-bang-gia/','FireAnt price guide')}
+    <details class="feed-guide"><summary>${say(`How to read prices and quarterly results`,`Cách đọc giá và kết quả quý`)}</summary>
+      <p>${say(`A displayed share price of 50.00 means ₫50,000. In the financial tables, M means million, B billion and T trillion VND. On small screens, swipe the table sideways for the latest quarter.`,`Giá hiển thị 50,00 nghĩa là 50.000 đồng. Trong các bảng của FireAnt, N là nghìn, Tr là triệu, T là tỷ và NT là nghìn tỷ đồng. Trên màn hình nhỏ, vuốt ngang bảng để xem quý mới nhất.`)}</p>
+      <p>${say(`DT thuần means net revenue, LN gộp means gross profit and LNST means profit after tax. Tài sản means assets, Tổng nợ means liabilities and Nguồn VCSH means equity. Banks use different line items.`,`DT thuần là doanh thu thuần, LN gộp là lợi nhuận gộp, LNST là lợi nhuận sau thuế và Nguồn VCSH là vốn chủ sở hữu. Ngân hàng dùng các chỉ tiêu khác.`)}</p>
+      <p>${say(`Q3 is July through September. FinSight’s 9M view combines the first three quarters. Balance sheet figures are measured at the end of the period.`,`Quý 3 là tháng 7 đến tháng 9. Mục 9T của FinSight cộng ba quý đầu năm. Số liệu cân đối kế toán tính tại cuối kỳ.`)}</p>
+      ${external('https://help.fireant.vn/fireant-web/cong-cu/bang-gia/doc-bang-gia/',say('FireAnt price guide','Hướng dẫn đọc bảng giá FireAnt'))}
     </details>
-    <p class="hint">FireAnt supplies these panels directly. Its updates do not change FinSight’s saved figures, exports or DCF inputs. <a href="${route('filings')}">Check original filings ↗</a></p>
-    <p class="hint">Missing data? ${external(page,'Open '+ticker+' on FireAnt')} · ${external(marketUrl(company),'Check price history on TradingView')}</p>
+    <p class="hint">${say('FireAnt supplies these panels directly. Its updates do not change FinSight’s saved figures, exports or DCF inputs.','FireAnt cung cấp trực tiếp các bảng này. Chúng không làm thay đổi số liệu đã lưu, tệp xuất hay mô hình DCF của FinSight.')} <a href="${route('filings')}">${say('Check original filings','Xem báo cáo gốc')} ↗</a></p>
+    <p class="hint">${say('Missing data?','Thiếu dữ liệu?')} ${external(page,say('Open '+ticker+' on FireAnt','Mở '+ticker+' trên FireAnt'))} · ${external(marketUrl(company),say('Check price history on TradingView','Xem lịch sử giá trên TradingView'))}</p>
   </div>`;
 }
 
 function content() {
-  if(!isBuiltIn() && ['news','calendar','ownership','estimates'].includes(view)) return heading('Imported dataset')+'<p>Supplemental research is only available with the bundled companies.</p>'+documents();
+  if(!isBuiltIn() && ['news','calendar','ownership','estimates'].includes(view)) return heading('Imported dataset')+`<p>${say('Supplemental research is only available with the bundled companies.','Phần nghiên cứu bổ sung chỉ có cho các doanh nghiệp kèm sẵn.')}</p>`+documents();
   switch(view) {
     case 'updates':return marketUpdates();
     case 'financials':return statementsPanel();
@@ -1522,38 +2437,42 @@ function content() {
     case 'industry':case 'dashboard':case 'compare':case 'screener':case 'watchlist':
       return comparePanel()+(view==='dashboard'?heading('Net profit by company')+chart(data.companies,'netProfit'):'');
     case 'estimates':return guidance();
-    case 'news':return heading('Company results')+resultsCard(company)+(profile()?eventCard(company):'')+`<p>${external(marketUrl(company),'More company updates on TradingView')}</p>`;
+    case 'news':return heading('Company results')+resultsCard(company)+(profile()?eventCard(company):'')+`<p>${external(marketUrl(company),say('More company updates on TradingView','Thêm tin doanh nghiệp trên TradingView'))}</p>`;
     case 'calendar':return heading('Events calendar · 2025 archive')+join(data.companies.filter(c=>profiles[c.ticker]).sort((a,b)=>profiles[a.ticker].date.localeCompare(profiles[b.ticker].date)),eventCard);
-    case 'ir':return heading('Investor relations')+(profile()?eventCard(company)+`<p>${annualLink(1,'Annual report 2024')}</p>`:'')+documents();
-    case 'filings':return heading('Filings','<input type="search" id="docs" placeholder="Find reports" aria-label="Find reports">')+documents()+'<p hidden id="no-docs">No matching reports.</p>';
+    case 'ir':return heading('Investor relations')+(profile()?eventCard(company)+`<p>${annualLink(1,say('Annual report 2024','Báo cáo thường niên 2024'))}</p>`:'')+documents();
+    case 'filings':return heading('Filings',`<input type="search" id="docs" placeholder="${say('Find reports','Tìm báo cáo')}" aria-label="${say('Find reports','Tìm báo cáo')}">`)+documents()+`<p hidden id="no-docs">${say('No matching reports.','Không có báo cáo phù hợp.')}</p>`;
     case 'ownership':return breakdown(true);
-    case 'research':return heading('Research notes · '+company.ticker)+
-      `<p>Saved only in this browser. Use this space to record questions and observations.</p>
-      <textarea id="notes" aria-label="Research notes" placeholder="Which line in the report helps explain the change in profit?">${escapeHTML(read(noteKey()))}</textarea>
-      <div class="tools"><button class="green" data-save>Save notes</button><button data-text>Download notes</button></div>${documents()}`;
+    case 'research':return heading(say('Research notes','Ghi chú')+' · '+company.ticker)+
+      `<p>${say(`Saved only in this browser. Use this space to record questions and observations.`,`Chỉ lưu trong trình duyệt này. Dùng khung này để ghi câu hỏi và nhận xét.`)}</p>
+      <textarea id="notes" aria-label="${say('Research notes','Ghi chú')}" placeholder="${say('Which line in the report helps explain the change in profit?','Dòng nào trong báo cáo giải thích được thay đổi của lợi nhuận?')}">${escapeHTML(read(noteKey()))}</textarea>
+      <div class="tools"><button class="gold" data-save>${say('Save notes','Lưu ghi chú')}</button><button data-text>${say('Download notes','Tải ghi chú')}</button></div>${documents()}`;
     case 'dcf':return valuationPanel();
     case 'modeling':return projection();
-    case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+'<p>Cash paid is shown as an outflow. Figures are totals for the reporting entity.</p>';
-      return heading('Dividends and distributions')+`<p>Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.</p>`+
+    case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+`<p>${say('Cash paid is shown as an outflow. Figures are totals for the reporting entity.','Tiền đã trả là dòng tiền ra. Số liệu là tổng của đơn vị báo cáo.')}</p>`;
+      return heading('Dividends and distributions')+`<p>${say(`Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.`,`Dòng tiền tài chính hợp nhất, gồm cả phần chia cho cổ đông không kiểm soát. Số âm là tiền ra. Đây là tổng của cả tập đoàn, đơn vị ${unitLabel()}.`)}</p>`+
       grid(annualRows(company).reverse(),['dividends','financing'])+chart([company],'dividends');
-    case 'market':return marketBoard()+'<details class="desk-more"><summary>Macro data, funds &amp; price history</summary>'+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${t}<strong>${v}</strong>${external(u,'View source')}</article>`)}</div>`+
-      (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),c.name+' on TradingView')}</article>`):'')+'</details>';
-    case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?packagedData.coverageNote:'Custom dataset loaded in this tab.'} Imports replace the current view until reload. Files stay on your device.</p>
-      ${isBuiltIn()?`<p>${external(packagedData.membershipUrl,'HOSE · VN30 constituents')} · 28 consolidated reports and two issuer-level filings (LPB and TCX). Figures were transcribed from PDFs, including scans. Check the linked pages before relying on them.</p>`:''}
+    case 'market':return marketBoard()+`<details class="desk-more"><summary>${say('Macro data, funds &amp; price history','Số liệu vĩ mô, quỹ &amp; lịch sử giá')}</summary>`+heading('Vietnam · Macro data & funds')+`<div class="cards">${join(resources,([t,v,u])=>`<article>${tell(t)}<strong>${v.endsWith('%')?say(v,v.replace('.',',')):tell(v)}</strong>${external(u,say('View source','Xem nguồn'))}</article>`)}</div>`+
+      (isBuiltIn()?heading('Quotes & price history')+join(data.companies,c=>`<article>${external(marketUrl(c),say(c.name+' on TradingView',tell(c.name)+' trên TradingView'))}</article>`):'')+'</details>';
+    case 'sources':return heading('Data & sources')+`<p>${isBuiltIn()?tell(packagedData.coverageNote):say('Custom dataset loaded in this tab.','Đang dùng dữ liệu riêng trong thẻ này.')} ${say('Imports replace the current view until reload. Files stay on your device.','Dữ liệu nhập thay thế màn hình hiện tại đến khi tải lại trang. Tệp không rời khỏi máy của bạn.')}</p>
+      ${isBuiltIn()?`<p>${external(packagedData.membershipUrl,say('HOSE · VN30 constituents','HOSE · Danh sách VN30'))} · ${say('28 consolidated reports and two issuer-level filings (LPB and TCX). Figures were transcribed from PDFs, including scans. Check the linked pages before relying on them.','28 báo cáo hợp nhất và hai báo cáo riêng lẻ (LPB và TCX). Số liệu được chép từ PDF, gồm cả bản quét. Hãy xem trang gốc trước khi dùng.')}</p>`:''}
       ${yearControl(true)}
-      <div class="tools"><button data-json>Download JSON</button><button data-import>Import JSON</button><input hidden type="file" accept=".json" id="file"><button data-export>Export CSV</button></div>
-      ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md','Data dictionary and review notes')}</p>`;
-    case 'methodology':return heading('How it works')+`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
+      <div class="tools"><button data-json>${say('Download JSON','Tải JSON')}</button><button data-import>${say('Import JSON','Nhập JSON')}</button><input hidden type="file" accept=".json" id="file"><button data-export>${say('Export CSV','Xuất CSV')}</button></div>
+      ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md',say('Data dictionary and review notes','Giải thích dữ liệu và ghi chú kiểm tra'))}</p>`;
+    case 'methodology':return heading('How it works')+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
       Annual rows follow consolidated Vietnamese Accounting Standards. Profit and equity include non-controlling interests.</p>
       <p>For 9M 2026, income and cash flow cover January through September. Q3 covers July through September. Each is compared with the same period in 2025. Balance sheets compare 30 September 2026 with 31 December 2025. Nine-month returns use the average of those balances and are unannualized. Banks show net interest income, brokers show operating revenue and other issuers show net sales. Compare like businesses when interpreting these figures.</p>
-      <p>Annual returns use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>
-      ${join(Object.entries(formulas),([k,f])=>`<article><b>${titles[k]}</b> &nbsp; ${f}</article>`)}
-      <p>Use the figures for historical analysis. Compare sectors with care. ${external(repo,'Project source')}</p>`;
+      <p>Annual returns use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>`,`<p>Nhấn / để tìm kiếm. Chọn doanh nghiệp, chọn báo cáo, rồi chọn một con số để xem nguồn.
+      Số liệu năm theo chuẩn mực kế toán Việt Nam, báo cáo hợp nhất. Lợi nhuận và vốn gồm cả phần của cổ đông không kiểm soát.</p>
+      <p>Với 9T 2026, kết quả kinh doanh và dòng tiền tính từ tháng 1 đến tháng 9. Quý 3 tính từ tháng 7 đến tháng 9. Cả hai được so với cùng kỳ 2025. Bảng cân đối so 30/9/2026 với 31/12/2025. ROE và ROA chín tháng dùng số bình quân của hai mốc đó và chưa quy đổi theo năm. Ngân hàng dùng thu nhập lãi thuần, công ty chứng khoán dùng doanh thu hoạt động, các doanh nghiệp khác dùng doanh thu thuần. Nên so sánh những doanh nghiệp giống nhau.</p>
+      <p>ROE và ROA cả năm dùng số dư cuối hai năm liên tiếp. Thiếu số gốc hoặc mẫu số không dương sẽ hiện dấu gạch ngang. Đơn vị hiển thị chỉ thay đổi cách viết số. Số đầu vào làm tròn đến tỷ đồng.</p>`)}
+      ${join(Object.entries(formulas),([k,f])=>`<article><b>${tell(titles[k])}</b> &nbsp; ${tell(f)}</article>`)}
+      <p>${say('Use the figures for historical analysis. Compare sectors with care.','Dùng số liệu để phân tích quá khứ. Cẩn thận khi so sánh khác ngành.')} ${external(repo,say('Project source','Mã nguồn dự án'))}</p>`;
   }
 }
 function modal(html) {
-  dialog.innerHTML='<button class="close" aria-label="Close" data-close>×</button>'+html;
+  dialog.innerHTML='<button class="close" aria-label="'+say('Close','Đóng')+'" data-close>×</button>'+html;
   dialog.showModal();
+  dialogMotion(dialog);
 }
 function audit(k,y) {
   const r=analyze(company,y), calc=formulas[k];
@@ -1565,21 +2484,22 @@ function audit(k,y) {
     liabilitiesToEquity:['liabilities','equity']
   };
   const links=calc?[r,...(/Growth|^ro[ae]$/.test(k)?[analyze(company,y-1)]:[])].filter(Boolean).map(item=>join(inputs[k].filter(key=>item===r||key!=='netProfit'||k==='profitGrowth'),key=>
-    `<p>${external(source(item,key),'FY'+item.year+' · '+titles[key]+' · '+fmt(key,item[key])+' '+unitLabel())}</p>`)).join(''):external(source(r,k),'Open filing · '+r.sources[0].label);
-  modal(`<small>${company.ticker} / FY${y}</small><h2>${titles[k]}</h2><h3>${fmt(k,r[k])} ${multiple(k)||percentKey(k)?'':unitLabel()}</h3>
-    <p>${calc||'Consolidated VAS figure, rounded to whole VND billions.'}</p>${links}<p><button data-chart="${k}">Chart metric ↗</button></p>`);
+    `<p>${external(source(item,key),when('FY'+item.year)+' · '+tell(titles[key])+' · '+fmt(key,item[key])+' '+unitLabel())}</p>`)).join(''):external(source(r,k),say('Open filing','Mở báo cáo')+' · '+tell(r.sources[0].label));
+  modal(`<small>${company.ticker} / ${when('FY'+y)}</small><h2>${tell(titles[k])}</h2><h3>${fmt(k,r[k])} ${multiple(k)||percentKey(k)?'':unitLabel()}</h3>
+    <p>${calc?tell(calc):say('Consolidated VAS figure, rounded to whole VND billions.','Số liệu hợp nhất theo VAS, làm tròn đến tỷ đồng.')}</p>${links}<p><button data-chart="${k}">${say(`Chart metric`,`Vẽ biểu đồ`)} ↗</button></p>`);
 }
 const normalized=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
 function results(value='') {
   const match=s=>normalized(s).includes(normalized(value.trim()));
-  document.querySelector('#results').innerHTML=(join(data.companies.filter(c=>match(c.name+' '+c.ticker+' '+c.sector)),c=>companyLink(c, Object.hasOwn(companyViews,view)&&available(view,c)?view:'financials'))+
-    join(Object.entries({...side,...companyViews}).filter(([k,t])=>available(k)&&match(t)),([k,t])=>`<a href="${route(k)}">${t} ↗</a>`))||'<p>No matching companies or tools.</p>';
+  document.querySelector('#results').innerHTML=(join(data.companies.filter(c=>match([c.name,tell(c.name),c.ticker,c.sector,tell(c.sector)].join(' '))),c=>companyLink(c, Object.hasOwn(companyViews,view)&&available(view,c)?view:'financials'))+
+    join(Object.entries({...side,...companyViews}).filter(([k,t])=>available(k)&&match(t+' '+tell(t))),([k,t])=>`<a href="${route(k)}">${tell(t)} ↗</a>`))||`<p>${say('No matching companies or tools.','Không tìm thấy doanh nghiệp hoặc công cụ.')}</p>`;
 }
 function search() {
-  modal('<input id="query" placeholder="Search companies or tools" aria-label="Search companies or tools"><div id="results"></div>');
+  const hint=say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ');
+  modal(`<input id="query" placeholder="${hint}" aria-label="${hint}"><div id="results"></div>`);
   results(); document.querySelector('#query').focus();
 }
-let stopMotion=()=>{};
+let stopMotion=()=>{}, glideTo=y=>window.scrollTo(0,y);
 document.addEventListener('keydown',event=>{
   if(event.key==='Escape')root.querySelector('.expanded [data-expand]')?.click();
 });
@@ -1590,8 +2510,10 @@ function render() {
   document.body.classList.remove('chart-open');
   if(dialog.open) dialog.close();
   stopMotion();
+  rememberNav();
+  stopMotion=()=>{};
   root.innerHTML=view==='home'?landing():shell();
-  document.title=(view==='home'?'Financial intelligence & portfolio clarity':(companyViews[view]||side[view])+' · '+company.ticker)+' | FinSight';
+  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view])+' · '+company.ticker)+' | FinSight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   if(view==='dcf')updateDCF();
   if(view==='modeling') project();
@@ -1600,6 +2522,7 @@ function render() {
     const nav=active.parentElement;
     if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
   }
+  workspaceMotion(root,view==='home'?'home|':[view,company.ticker,statement,metric,year,quarter,comparison].join('|'));
 }
 function navigate() {
   let [key,ticker,reportSlug,period]=location.hash.slice(1).split('/');
@@ -1627,7 +2550,7 @@ function navigate() {
 function filterRows() {
   let count=0;
   for(const tr of document.querySelectorAll('[data-metric]')) {
-    tr.hidden=!titles[tr.dataset.metric].toLowerCase().includes(filter.toLowerCase());
+    tr.hidden=!normalized(titles[tr.dataset.metric]+' '+tell(titles[tr.dataset.metric])).includes(normalized(filter));
     if(!tr.hidden)count++;
   }
   const empty=document.querySelector('#no-metrics');
@@ -1660,7 +2583,8 @@ document.addEventListener('click',e=>{
     e.preventDefault();
     if(el.hash!==location.hash)history.pushState(null,'',el.hash);
     const dest=el.hash==='#home'?root:document.getElementById(el.hash.slice(1));
-    dest.scrollIntoView({behavior:!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'});
+    const offset=dest.matches('.showcase,.stage')||dest===root?0:parseFloat(getComputedStyle(dest).scrollMarginTop)||0;
+    glideTo(dest===root?0:dest.getBoundingClientRect().top+scrollY-offset);
     return;
   }
   if(el.tagName==='A') {if(dialog.open)dialog.close();if(el.hash===location.hash&&el.getAttribute('href').startsWith('#'))navigate();return;}
@@ -1668,7 +2592,7 @@ document.addEventListener('click',e=>{
   if(view==='market'&&isBuiltIn()){
     if('expand'in d){
       const wide=el.closest('article').classList.toggle('expanded');
-      el.textContent=wide?'Close':'Expand';
+      el.textContent=wide?say('Close','Đóng'):say('Expand','Mở rộng');
       document.body.classList.toggle('chart-open',wide);
       return;
     }
@@ -1683,23 +2607,24 @@ document.addEventListener('click',e=>{
       const legend=card.querySelector('.desk-key span');
       if(legend)legend.textContent=mapCaption(key);
       const saved=card.querySelector('[data-saved]');
-      if(saved)saved.textContent='Use bookmarks';
+      if(saved)saved.textContent=say('Use bookmarks','Dùng dấu trang');
       return;
     }
     if('saved'in d){
       const symbols=data.companies.map(c=>c.ticker).filter(t=>watch.includes(t));
-      if(!symbols.length)return notify('Bookmark a ticker next to the chart first.');
-      if(!confirm('Show bookmarked tickers on FireAnt? This sends '+symbols.join(', ')+' to FireAnt for quotes.'))return;
+      if(!symbols.length)return notify(say('Bookmark a ticker next to the chart first.','Hãy đánh dấu một mã cạnh biểu đồ trước.'));
+      if(!confirm(say('Show bookmarked tickers on FireAnt? This sends '+symbols.join(', ')+' to FireAnt for quotes.','Hiển thị các mã đã đánh dấu trên FireAnt? Thao tác này gửi '+symbols.join(', ')+' tới FireAnt để lấy giá.')))return;
       el.closest('article').querySelector('iframe').src=feedURL('watchlist',{symbols:symbols.join(','),showHeader:0});
-      el.textContent='Bookmarks ✓';
+      el.textContent=say('Bookmarks ✓','Dấu trang ✓');
       return;
     }
   }
   if('feedRefresh'in d){
     for(const frame of root.querySelectorAll('.feed iframe,.desk iframe'))frame.src=frame.src;
-    notify('Requesting the latest panels from FireAnt…');
+    notify(say('Requesting the latest panels from FireAnt…','Đang lấy dữ liệu mới nhất từ FireAnt…'));
     return;
   }
+  if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
@@ -1716,12 +2641,12 @@ document.addEventListener('click',e=>{
   }
   if('export'in d) {
     if(view==='dcf'){
-      if(document.querySelector('#dcf-result [role=alert]'))return notify('Check the valuation inputs before exporting.');
-      return download(company.ticker+'-DCF.csv',valuationCSV(company,dcfDrafts.get(company.ticker)),'text/csv;charset=utf-8');
+      if(document.querySelector('#dcf-result [role=alert]'))return notify(say('Check the valuation inputs before exporting.','Kiểm tra lại số liệu định giá trước khi xuất.'));
+      return download(company.ticker+'-DCF.csv',valuationCSV(company,dcfDrafts.get(company.ticker),valuationRow(company)),'text/csv;charset=utf-8');
     }
     if(['screener','watchlist','industry','compare','dashboard'].includes(view)){
       const list=[...document.querySelectorAll('.panel tbody [data-watch]')].map(el=>data.companies.find(c=>c.ticker===el.dataset.watch));
-      if(!list.length)return notify('There are no companies in this selection.');
+      if(!list.length)return notify(say('There are no companies in this selection.','Lựa chọn này không có doanh nghiệp nào.'));
       return download(view+'-'+year+'.csv',interim()?interimCSV(list):toCSV(list,year),'text/csv;charset=utf-8');
     }
     const one=Object.hasOwn(companyViews,view);
@@ -1731,7 +2656,7 @@ document.addEventListener('click',e=>{
   if('json'in d)return download('financials.json',JSON.stringify(data,null,2),'application/json');
   if('import'in d)return document.querySelector('#file').click();
   if('reset'in d)return changeData(packagedData);
-  if('save'in d) {if(save(noteKey(),document.querySelector('#notes').value))notify('Notes saved in this browser.');return;}
+  if('save'in d) {if(save(noteKey(),document.querySelector('#notes').value))notify(say('Notes saved in this browser.','Đã lưu ghi chú trong trình duyệt này.'));return;}
   if('text'in d)return download(company.ticker+'.txt',document.querySelector('#notes').value,'text/plain');
   if('watch'in d) {
     watch=watch.includes(d.watch)?watch.filter(t=>t!==d.watch):[...watch,d.watch];
@@ -1753,6 +2678,7 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('input',({target:el})=>{
+  if(el.dataset.dcfRange){document.querySelector(`[data-dcf="${el.dataset.dcfRange}"]`).value=el.value;return updateDCF();}
   if(el.dataset.dcf)return updateDCF();
   if(el.id==='query')results(el.value);
   if(el.id==='filter'){filter=el.value;filterRows();}
@@ -1774,7 +2700,7 @@ document.addEventListener('change',async({target:el})=>{
       const file=el.files[0];if(!file)return;
       if(file.size>5000000)throw new Error('Maximum file size is 5 MB.');
       return changeData(validateDataset(JSON.parse(await file.text())));
-    } catch(err){el.value='';notify(err.message);return;}
+    } catch(err){el.value='';notify(say(err.message,Object.hasOwn(words,err.message)?words[err.message]:'Không đọc được tệp. Chi tiết: '+err.message));return;}
     case 'desk-company':location.hash='#market/'+value;return;
     case 'feed-company':location.hash='#updates/'+value;return;
     case 'dcf-company':location.hash='#dcf/'+value;return;
@@ -1813,33 +2739,33 @@ function marketUrl(c) {
 }
 function fptNote() {
   if(!isBuiltIn()||company.ticker!=='FPT')return '';
-  return `<p class="scope-note">FPT changed how it accounts for FPT Telecom in 2026. Reported figures use different consolidation scopes in 2025 and 2026. ${external('https://fpt.com/en/news/fpt-s-9-months-2026-revenue-and-pbt-increase-12-4-and-17-0','FPT’s explanation')}</p>`;
+  return `<p class="scope-note">${say(`FPT changed how it accounts for FPT Telecom in 2026. Reported figures use different consolidation scopes in 2025 and 2026.`,`FPT thay đổi cách hạch toán FPT Telecom từ 2026. Số liệu 2025 và 2026 có phạm vi hợp nhất khác nhau.`)} ${external('https://fpt.com/en/news/fpt-s-9-months-2026-revenue-and-pbt-increase-12-4-and-17-0',say('FPT’s explanation','Giải thích của FPT'))}</p>`;
 }
 function interimGrid(keys,q3=false) {
   const rows=interimRows(company,q3);
   const fields=keys.filter(k=>rows.some(r=>Number.isFinite(r[k])));
-  if(!fields.length)return '<p>No figures are available in this statement.</p>';
+  if(!fields.length)return `<p>${say('No figures are available in this statement.','Báo cáo này chưa có số liệu.')}</p>`;
   // On money-only statements, compare both periods on one magnitude scale.
   const money=fields.every(k=>!multiple(k)&&!percentKey(k));
   const max=money?Math.max(...fields.flatMap(k=>rows.map(r=>Math.abs(r[k]||0)))):0;
   const dates=periods(fields[0],q3);
   const mixed=fields.some(k=>periods(k,q3)[0]!==dates[0]);
-  const [now,then]=mixed?['Current','Comparative']:dates;
+  const [now,then]=mixed?[say('Current','Kỳ này'),say('Comparative','Kỳ so sánh')]:dates.map(when);
   return `<div class="scroll"><table class="sheet interim">${max?'<colgroup><col class="metric-col"><col span="2"><col class="change-col"><col class="source-col"></colgroup>':''}<thead><tr><th>${unitLabel()}</th>
-    <th>${now}</th><th>${then}</th><th>Change</th><th>Source</th></tr></thead><tbody>
+    <th>${now}</th><th>${then}</th><th>${say('Change','Thay đổi')}</th><th>${say('Source','Nguồn')}</th></tr></thead><tbody>
     ${join(fields,k=>{
       const line=company.interim.lines[k];
       const [current,prior]=rows.map(r=>r[k]);
       const diff=Number.isFinite(prior)&&Number.isFinite(current)?current-prior:null;
-      const change=diff===null?'—':(diff>0?'+':'')+(percentKey(k)?num(diff*100,2)+' pp':fmt(k,diff));
-      const label=q3?titles[k]:`<button class="plain" data-chart="${k}">${titles[k]} ${icon('charts')}</button>`;
-      const note=line?.derived?'Assets less equity':formulas[k];
+      const change=diff===null?'—':(diff>0?'+':'')+(percentKey(k)?num(diff*100,2)+say(' pp',' điểm %'):fmt(k,diff));
+      const label=q3?tell(titles[k]):`<button class="plain" data-chart="${k}">${tell(titles[k])} ${icon('charts')}</button>`;
+      const note=line?.derived?say('Assets less equity','Tài sản trừ vốn chủ sở hữu'):tell(formulas[k]);
       return `<tr data-metric="${k}" class="${line?'':'calculated'}"><td>${label}
-        ${mixed?`<small>${periods(k).join(' / ')}</small>`:''}${note?`<small>${note}</small>`:''}</td>
+        ${mixed?`<small>${periods(k).map(when).join(' / ')}</small>`:''}${note?`<small>${note}</small>`:''}</td>
         ${join(rows,r=>`<td>${max&&Number.isFinite(r[k])?`<i aria-hidden="true" class="amount-line" style="--size:${Math.abs(r[k])/max*100}%"></i>`:''}${line?`<a class="amount" href="${escapeHTML(pageURL(company,k))}" target="_blank" rel="noopener noreferrer">${fmt(k,r[k])}</a>`:fmt(k,r[k])}</td>`)}
-        <td class="${diff>0?'rise':diff<0?'fall':''}">${change}</td><td>${line?external(pageURL(company,k),'p. '+line.page):'<a class="external" href="#methodology">Formula</a>'}</td></tr>`;
-    })}</tbody></table></div><p id="no-metrics" hidden>No matching metrics in this statement.</p>
-    <p class="hint">${max?"Bars show absolute amounts on a shared scale. ":""}Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable. ${q3?'':'Select a metric to chart it. '}PDF links open the source pages.</p>`;
+        <td class="${diff>0?'rise':diff<0?'fall':''}">${change}</td><td>${line?external(pageURL(company,k),say('p. ','tr. ')+line.page):`<a class="external" href="#methodology">${say('Formula','Công thức')}</a>`}</td></tr>`;
+    })}</tbody></table></div><p id="no-metrics" hidden>${say(`No matching metrics in this statement.`,`Không có chỉ tiêu phù hợp trong báo cáo này.`)}</p>
+    <p class="hint">${max?say('Bars show absolute amounts on a shared scale. ','Các thanh thể hiện giá trị tuyệt đối trên cùng một thang. '):''}${say('Change equals current less comparative. Percentages change in percentage points (pp). A dash means unavailable.','Thay đổi bằng kỳ này trừ kỳ so sánh. Tỷ lệ thay đổi tính bằng điểm phần trăm. Dấu gạch ngang nghĩa là chưa có số liệu.')} ${q3?'':say('Select a metric to chart it. ','Chọn chỉ tiêu để vẽ biểu đồ. ')}${say('PDF links open the source pages.','Liên kết PDF mở đúng trang nguồn.')}</p>`;
 }
 function interimPanel() {
   const report=company.interim;
@@ -1854,106 +2780,255 @@ function interimPanel() {
   const isSegment=statement==='Segments & KPIs', isCustom=statement==='Custom Metrics';
   const tabs=Object.keys(statements).filter(s=>s!=='Segments & KPIs'||profile());
   return `<div class="tools period-tools">
-    <div class="toggle"><button data-flow="nine" class="${!q3?'on':''}">9M 2026</button>
-    ${income?`<button data-flow="quarter" class="${q3?'on':''}">Q3 2026</button>`:''}</div>
-    ${company.financials.length?'<button data-period="annual">Annual archive ↗</button>':''}
-    <span class="tag">${scopeLabel(company)} VAS</span>
-    ${external(report.url,'Open filing')}${units()}
-    ${!isCustom&&!isSegment?`<input id="filter" placeholder="Search metrics" aria-label="Search metrics" value="${escapeHTML(filter)}">`:''}</div>
-    <nav class="tabs subtabs">${join(tabs,s=>`<button data-tab="${s}" class="${s===statement?'active':''}">${s}</button>`)}</nav>
+    <div class="toggle"><button data-flow="nine" class="${!q3?'on':''}">${when('9M 2026')}</button>
+    ${income?`<button data-flow="quarter" class="${q3?'on':''}">${when('Q3 2026')}</button>`:''}</div>
+    ${company.financials.length?`<button data-period="annual">${say('Annual archive','Dữ liệu năm')} ↗</button>`:''}
+    <span class="tag">${say(scopeLabel(company)+' VAS','VAS '+scopeLabel(company).toLowerCase())}</span>
+    ${external(report.url,say('Open filing','Mở báo cáo'))}${units()}
+    ${!isCustom&&!isSegment?`<input id="filter" placeholder="${say('Search metrics','Tìm chỉ tiêu')}" aria-label="${say('Search metrics','Tìm chỉ tiêu')}" value="${escapeHTML(filter)}">`:''}</div>
+    <nav class="tabs subtabs">${join(tabs,s=>`<button data-tab="${s}" class="${s===statement?'active':''}">${tell(s)}</button>`)}</nav>
     ${isSegment?breakdown(false):`${fptNote()}
-    ${statement==='Ratios'?'<p class="hint">Nine-month returns use average December and September balances and are unannualized.</p>':''}
+    ${statement==='Ratios'?`<p class="hint">${say('Nine-month returns use average December and September balances and are unannualized.','ROE và ROA chín tháng dùng bình quân số dư tháng 12 và tháng 9, chưa quy đổi theo năm.')}</p>`:''}
     ${isCustom?custom(interimRows(company).slice(0,1)):interimGrid(groups[statement],q3)}`}`;
 }
 function interimOverview() {
   const r=row(), key=INCOME[company.interim.kind][0];
   return `${heading('Company overview',yearControl()+units())}
-  <p>${escapeHTML(company.sector)} · ${scopeLabel(company)} · January–September 2026 · ${unitLabel()} · ${external(company.interim.url,'Open filing')}</p>
+  <p>${escapeHTML(tell(company.sector))} · ${scopeLabel(company)} · ${say('January–September 2026','Tháng 1–9/2026')} · ${unitLabel()} · ${external(company.interim.url,say('Open filing','Mở báo cáo'))}</p>
   ${fptNote()}
-  <div class="cards">${join([key,'netProfit','assets','roe'],k=>`<article>${titles[k]}<strong>${fmt(k,r[k])}</strong>
-    ${k==='roe'?'9 months · unannualized':k==='assets'?'30 September 2026':`${delta(growth(r[k],company.interim.lines[k].prior))} vs. 9M 2025`}</article>`)}</div>
+  <div class="cards">${join([key,'netProfit','assets','roe'],k=>`<article>${tell(titles[k])}<strong>${fmt(k,r[k])}</strong>
+    ${k==='roe'?say('9 months · unannualized','9 tháng · chưa quy đổi theo năm'):k==='assets'?say('30 September 2026','30/9/2026'):`${delta(growth(r[k],company.interim.lines[k].prior))} ${say('vs. 9M 2025','so với 9T 2025')}`}</article>`)}</div>
   <div class="pair"><article>${heading(titles[key])}${chart([company],key)}</article><article>${heading('Operating cash flow')}${chart([company],'operatingCashFlow')}</article></div>
   ${interimGrid(BALANCES)}
-  <div class="tools"><a class="external" href="${route('financials')}">View all statements ↗</a></div>`;
+  <div class="tools"><a class="external" href="${route('financials')}">${say(`View all statements`,`Xem mọi báo cáo`)} ↗</a></div>`;
 }
 function chartPanel(){
   const list=comparison?data.companies:[company];
   const keys=availableKeys(list);
   if(!keys.includes(metric))metric='netProfit';
   const mode=company.interim&&(comparison?years().length:company.financials.length)
-    ?`<button data-period="${interim()?'annual':'interim'}">${interim()?'Annual archive':'9M 2026'}</button>`:'';
+    ?`<button data-period="${interim()?'annual':'interim'}">${interim()?say('Annual archive','Dữ liệu năm'):when('9M 2026')}</button>`:'';
   return heading('Charting',mode+select('metric',keys,metric,'Chart metric',titles)+units())+
-    `<label><input type="checkbox" id="comparison" ${comparison?'checked':''}> Compare all companies</label>
-    <p class="hint">${interim()?'September 2026 · Only reported or calculable figures appear. Returns are unannualized.':'Annual history · Available years only.'}</p>
-    ${interim()&&list.some(c=>c.ticker==='FPT')&&isBuiltIn()?'<p class="hint">FPT changed its consolidation scope in 2026.</p>':''}
-    ${chart(list,metric)}${companyLink(company)}<p>${isBuiltIn()?external(marketUrl(company),'Stock price & chart on TradingView'):''}</p>`;
+    `<label><input type="checkbox" id="comparison" ${comparison?'checked':''}> ${say(`Compare all companies`,`So sánh mọi doanh nghiệp`)}</label>
+    <p class="hint">${interim()?say('September 2026 · Only reported or calculable figures appear. Returns are unannualized.','Tháng 9/2026 · Chỉ hiện số liệu có trong báo cáo hoặc tính được. ROE, ROA chưa quy đổi theo năm.'):say('Annual history · Available years only.','Số liệu theo năm · Chỉ các năm đã có.')}</p>
+    ${interim()&&list.some(c=>c.ticker==='FPT')&&isBuiltIn()?`<p class="hint">${say('FPT changed its consolidation scope in 2026.','FPT thay đổi phạm vi hợp nhất từ 2026.')}</p>`:''}
+    ${chart(list,metric)}${companyLink(company)}<p>${isBuiltIn()?external(marketUrl(company),say('Stock price & chart on TradingView','Giá & biểu đồ trên TradingView')):''}</p>`;
 }
 
 
 const dcfDrafts=new Map();
-function dcfStart(){
-  return {sales:Math.round(company.interim.lines.revenue.value*4/3),growthRate:6,margin:8,wacc:11,terminal:3,claims:null,shares:null};
+const valuationRow=c=>isBuiltIn()?packagedValuation.companies[c.ticker]:null;
+const dcfBasis=c=>{const row=valuationRow(c);return row&&{row,...startingPoint(c,row,packagedValuation.market)};};
+// Imported data has no valuation record, so it starts from general example rates.
+function dcfStart(c=company){
+  const start=dcfBasis(c);
+  if(!start)return {sales:Math.round(c.interim.lines.revenue.value*4/3),growthRate:6,margin:8,terminalMargin:8,wacc:11,terminal:3,
+    debt:null,cash:null,minority:null,investments:null,claims:null,shares:null,price:null};
+  const {debt,cash,minority,investments}=start.basis;
+  return {...start.inputs,debt,cash,minority,investments,price:start.row.price};
 }
+// Slider ranges cover common inputs. The number box accepts anything the model allows.
+const dcfRanges={growthRate:[-10,25,.5],margin:[.5,40,.1],terminalMargin:[.5,40,.1],wacc:[5,20,.25],terminal:[0,6,.25]};
+const priceDay=()=>new Date(packagedValuation.priceDate+'T00:00Z').toLocaleDateString(say('en-GB','vi-VN'),{day:'numeric',month:say('short','numeric'),year:'numeric',timeZone:'UTC'});
 function valuationPanel(){
-  const values=dcfDrafts.get(company.ticker)??dcfStart();
-  const field=(key,label)=>`<label>${label}<input type="number" step="any" data-dcf="${key}" value="${values[key]??''}" placeholder="Optional"></label>`;
+  const values=dcfDrafts.get(company.ticker)??dcfStart(), start=dcfBasis(company), row=start?.row;
+  const box=(key,label)=>`<input type="number" step="any" data-dcf="${key}" value="${values[key]??''}" placeholder="${say('Optional','Tùy chọn')}"${label?` aria-label="${label}"`:''}>`;
+  const field=(key,label)=>{
+    const range=dcfRanges[key];
+    return `<div class="dcf-field"><label>${label}${box(key)}</label>
+      ${range?`<input type="range" data-dcf-range="${key}" aria-label="${label}, ${say('slider','thanh trượt')}" min="${range[0]}" max="${range[1]}" step="${range[2]}" value="${values[key]}">`:''}</div>`;
+  };
+  // Links to every filing page behind a figure, without repeating a page.
+  const pages=keys=>row?join([...new Set(keys.map(k=>(k==='shares'?row.shares:row.bridge[k]).page))],p=>external(company.interim.url+'#page='+p,say('p. ','tr. ')+p)+' '):'';
+  const line=(sign,label,key,keys)=>`<tr><td><i>${sign}</i>${label}</td><td>${box(key,label)}</td><td>${pages(keys)}</td></tr>`;
   const tickers=data.companies.filter(c=>available('dcf',c)).map(c=>c.ticker).sort();
   return `<div class="dcf">
-    ${heading('Discounted cash flow',select('dcf-company',tickers,company.ticker,'Valuation company')+'<button data-dcf-reset>Reset example</button>')}
-    <p>30 Sep 2026 · VND billion · Illustrative assumptions for non-financial companies</p>
+    ${heading('Discounted cash flow',select('dcf-company',tickers,company.ticker,'Valuation company')+`<button data-dcf-reset>${row?say('Reset to filings','Đặt lại theo báo cáo'):say('Reset to example','Đặt lại ví dụ')}</button>`)}
+    <p>${say(`30 Sep 2026 · VND billion · Non-financial companies`,`30/9/2026 · tỷ đồng · Doanh nghiệp phi tài chính`)}</p>
     <div class="dcf-layout"><article class="dcf-inputs">
-      <h3>Assumptions</h3>
-      ${field('sales','Year 1 sales · VND bn')}
-      <p class="hint">Starting estimate = ${external(pageURL(company,'revenue'),num(company.interim.lines.revenue.value)+' reported for 9M')} × 4/3. Adjust for seasonality or business changes.</p>
-      ${field('growthRate','Sales growth · years 2–5 (%)')}
-      ${field('margin','Free cash flow margin (%)')}
-      ${field('wacc','Cost of capital · WACC (%)')}
-      ${field('terminal','Terminal growth (%)')}
-      <details id="bridge" ${values.claims!=null||values.shares!=null?'open':''}><summary>Equity & per-share value</summary>
-      <p class="hint">Enter debt, minority interests and other senior claims less excess cash and non-operating assets. Use a negative amount for net surplus assets.</p>
-      ${field('claims','Net claims · VND bn') }
-      ${field('shares','Diluted shares · millions')}</details>
+      <h3>${say('Assumptions','Giả định')}</h3>
+      <p class="hint">${row?say(`Worked out from ${escapeHTML(company.name)}’s filings. Change any of them.`,`Tính từ báo cáo của ${escapeHTML(tell(company.name))}. Bạn có thể thay đổi từng mục.`):say('Example rates. Replace them with your own.','Tỷ lệ ví dụ. Hãy thay bằng số của bạn.')}</p>
+      ${field('sales',say('Year 1 sales · VND bn','Doanh thu năm 1 · tỷ đồng'))}
+      ${field('growthRate',say('Sales growth · years 2–5 (%)','Tăng trưởng doanh thu · năm 2–5 (%)'))}
+      ${field('margin',say('Cash flow margin · years 1–5 (%)','Biên dòng tiền · năm 1–5 (%)'))}
+      ${field('terminalMargin',say('Cash flow margin · later years (%)','Biên dòng tiền · các năm sau (%)'))}
+      ${field('wacc',say('Cost of capital · WACC (%)','Chi phí vốn · WACC (%)'))}
+      ${field('terminal',say('Growth in later years (%)','Tăng trưởng các năm sau (%)'))}
     </article>
-    <div id="dcf-result" aria-live="polite"></div></div>
-    <details class="dcf-guide"><summary>How the valuation works</summary>
-      <p>Every forecast covers 12 months ending in September. Only the starting nine-month sales figure comes from the filing. All rates are editable examples shared across companies. The model ignores seasonal changes unless you adjust the sales estimate.</p>
-      <p>Free cash flow to the firm (FCFF) is cash available to lenders and owners after operating taxes and reinvestment. Here you estimate it as a constant percentage of sales. Each year’s cash flow is discounted at the weighted average cost of capital (WACC) using year-end timing.</p>
-      <p>Terminal value = year 5 FCFF × (1 + terminal growth) ÷ (WACC − terminal growth). Discount that value back five years and add the present value of the five cash flows. Small changes in the spread can have a large effect.</p>
-      <p>Subtract net claims from enterprise value to get common equity. Divide by diluted shares and multiply by 1,000 to convert VND billions per million shares to VND per share. Check the filing for inputs. Total liabilities include operating obligations and should not be used as debt.</p>
-      ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html','NYU Stern · Firm valuation')}
+    <div id="dcf-result"><div id="dcf-error"></div>
+      <p id="dcf-spoken" class="spoken" aria-live="polite"></p>
+      <div id="dcf-live">
+        <article class="dcf-total"><div class="dcf-heads">
+            <div><small><span class="dcf-who">${company.ticker} &nbsp; / &nbsp; </span>${say('Enterprise value · VND bn','Giá trị doanh nghiệp · tỷ đồng')}</small><strong id="dcf-value"></strong></div>
+            <div><small>${say('Value per share · VND','Giá trị mỗi cổ phiếu · đồng')}</small><strong id="dcf-share"></strong><span id="dcf-versus"></span></div></div>
+          <div class="dcf-split"><i></i></div>
+          <div class="dcf-legend"><span></span><span></span></div></article>
+        ${start?cautionNote(start):''}
+        <article class="value-bridge"><h3>${say(`From company value to share value`,`Từ giá trị doanh nghiệp đến giá trị cổ phiếu`)}</h3>
+          <div class="scroll"><table class="stacked"><tbody>
+            <tr><td><i></i>${say('Enterprise value','Giá trị doanh nghiệp')}</td><td data-bridge="enterprise"></td><td></td></tr>
+            ${line('−',say('Debt','Nợ vay'),'debt',['shortDebt','longDebt'])}
+            ${line('+',say('Cash and deposits','Tiền và tiền gửi'),'cash',['cash','deposits'])}
+            ${line('−',say('Minority interests','Cổ đông không kiểm soát'),'minority',['minority'])}
+            ${line('+',say('Long-term investments','Đầu tư dài hạn'),'investments',['investments'])}
+            <tr class="sum"><td><i>=</i>${say('Equity value','Giá trị vốn chủ sở hữu')}</td><td data-bridge="equity"></td><td></td></tr>
+            ${line('÷',say('Shares · millions','Số cổ phiếu · triệu'),'shares',['shares'])}
+            <tr class="sum"><td><i>=</i>${say('Value per share · VND','Giá trị mỗi cổ phiếu · đồng')}</td><td data-bridge="share"></td><td></td></tr>
+            <tr><td><i></i>${say('Share price','Giá cổ phiếu')}${row?' · '+priceDay():''} · ${say('VND','đồng')}</td><td>${box('price',say('Share price','Giá cổ phiếu'))}</td><td>${row?external('https://simplize.vn/co-phieu/'+company.ticker,'Simplize'):''}</td></tr>
+          </tbody></table></div>
+          <p class="hint">${say('Net debt is debt less cash and deposits:','Nợ ròng bằng nợ vay trừ tiền và tiền gửi:')} <b data-bridge="net"></b>. ${escapeHTML(tell(row?.notes?.shares??''))}</p></article>
+        <article class="value-steps"><h3>${say('Where the value comes from','Giá trị đến từ đâu')}</h3>
+          <div class="step-plot">${join([1,2,3,4,5,6,7],n=>`<div class="step ${n===6?'after':n===7?'whole':''}" data-step-bar="${n-1}" tabindex="0"><div class="step-lane"><b></b><i></i></div><span>${n<6?when('Sep '+(2026+n)):n===6?say('Terminal','Về sau'):say('Total','Tổng')}</span></div>`)}</div>
+          <p class="hint" id="step-note"></p></article>
+        <div id="dcf-tables"></div>
+      </div></div></div>
+    ${start?basisTables(start):''}
+    <details class="dcf-guide"><summary>${say('How the valuation works','Cách định giá')}</summary>
+      <p>${say(`Every forecast covers 12 months ending in September. The model ignores seasonal changes.`,`Mỗi dự báo gồm 12 tháng, kết thúc vào tháng 9. Mô hình bỏ qua yếu tố mùa vụ.`)}</p>
+      <p>${say(`Free cash flow to the firm (FCFF) is cash available to lenders and owners after operating taxes and reinvestment. Here it is a percentage of sales. Each year’s cash flow is discounted at the weighted average cost of capital (WACC) using year-end timing.`,`Dòng tiền tự do của doanh nghiệp (FCFF) là tiền còn lại cho chủ nợ và chủ sở hữu sau thuế và tái đầu tư. Ở đây FCFF tính theo phần trăm doanh thu. Dòng tiền mỗi năm được chiết khấu theo chi phí vốn bình quân (WACC), tính tại cuối năm.`)}</p>
+      <p>${say(`Terminal value = year 5 sales × later-year margin × (1 + later growth) ÷ (WACC − later growth). Discount that value back five years and add the present value of the five cash flows. Small changes in the spread can have a large effect.`,`Giá trị về sau = doanh thu năm 5 × biên dòng tiền về sau × (1 + tăng trưởng về sau) ÷ (WACC − tăng trưởng về sau). Chiết khấu số đó về năm năm rồi cộng với giá trị hiện tại của năm dòng tiền đầu. Khoảng cách này thay đổi nhỏ cũng có thể ảnh hưởng lớn.`)}</p>
+      <p>${say(`Enterprise value belongs to lenders, minority holders and shareholders together. Subtract debt and minority interests, then add cash, deposits and long-term investments at their value in the filing. Divide by shares to get value per share.`,`Giá trị doanh nghiệp thuộc về chủ nợ, cổ đông không kiểm soát và cổ đông. Trừ nợ vay và phần của cổ đông không kiểm soát, rồi cộng tiền, tiền gửi và đầu tư dài hạn theo giá trị trong báo cáo. Chia cho số cổ phiếu để ra giá trị mỗi cổ phiếu.`)}</p>
+      <p>${say(`The result depends on the assumptions. It is a calculation to test, and it does not tell you to buy or sell.`,`Kết quả phụ thuộc vào giả định. Đây là một phép tính để thử, và nó không khuyên bạn mua hay bán.`)}</p>
+      ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html',say('NYU Stern · Firm valuation','NYU Stern · Định giá doanh nghiệp'))}
     </details></div>`;
 }
+const share=n=>num(n,1)+'%';
+// Says so when past results give the starting values little to stand on.
+function cautionNote({inputs,basis:b}){
+  const reasons=[];
+  if(b.uneven)reasons.push(say(`Sales in the last 12 months were ${num(b.recentSales/b.averageSales,1)} times the average year, so year 1 starts from the average.`,`Doanh thu 12 tháng qua gấp ${num(b.recentSales/b.averageSales,1)} lần năm bình quân, nên năm 1 tính từ mức bình quân.`));
+  if(b.swings)reasons.push(say(`Operating margin ranged from ${share(b.lowest)} to ${share(b.highest)}, and the forecast uses the average.`,`Biên lợi nhuận kinh doanh dao động từ ${share(b.lowest)} đến ${share(b.highest)}, dự báo dùng mức bình quân.`));
+  if(Math.abs(b.actual-inputs.margin)>5)reasons.push(say(`Cash flow statements show a margin of ${share(b.actual)} for the months used here, compared with ${share(inputs.margin)} in this forecast.`,`Báo cáo lưu chuyển tiền tệ cho biên dòng tiền ${share(b.actual)} trong các tháng này, so với ${share(inputs.margin)} trong dự báo.`));
+  return reasons.length?`<p class="scope-note"><b>${say(`Rough starting point.`,`Điểm khởi đầu còn thô.`)}</b> ${reasons.join(' ')}</p>`:'';
+}
+function basisTables({row,inputs,basis}){
+  const {market}=packagedValuation, tax=market.taxRate/100, b=basis;
+  const was=share(b.recentGrowth), like=row.notes?.growth;
+  const recent=b.recentGrowth>15?say(`recent growth, limited to 15% (it was ${was})`,`tăng trưởng gần đây, tối đa 15% (thực tế ${was})`)
+    :b.recentGrowth<3?say(`recent growth, raised to 3% (it was ${was})`,`tăng trưởng gần đây, tối thiểu 3% (thực tế ${was})`)
+    :say(`recent ${like?'like-for-like ':''}growth of ${was} a year`,`tăng trưởng ${like?'so sánh tương đương ':'gần đây '}${was} mỗi năm`);
+  const cost=g=>g/b.returns>.8?say('less 80%, the most this rule sets aside for growth','trừ 80%, mức tối đa dành cho tăng trưởng')
+    :say(`less the ${num(100*g/b.returns)}% of profit that ${num(g,1)}% growth needs at a ${share(b.returns)} return on capital`,`trừ ${num(100*g/b.returns)}% lợi nhuận cần tái đầu tư để tăng ${num(g,1)}% khi lợi nhuận trên vốn là ${share(b.returns)}`);
+  const pageOf=n=>say('p. ','tr. ')+n;
+  const rules=[
+    [say('Year 1 sales','Doanh thu năm 1'),num(inputs.sales),say(`${b.uneven?'Average year':'Last 12 months'} of ${num(b.baseSales)}, plus ${share(inputs.growthRate)} growth`,`${b.uneven?'Năm bình quân':'12 tháng gần nhất'} ${num(b.baseSales)}, cộng tăng trưởng ${share(inputs.growthRate)}`)],
+    [say('Sales growth','Tăng trưởng doanh thu'),share(inputs.growthRate),say(`Halfway between ${recent} and ${market.longRunGrowth}%`,`Trung bình của ${recent} và ${market.longRunGrowth}%`)+(like?' '+external(company.interim.url+'#page='+like[1],pageOf(like[1])):'')],
+    [say('Cash flow margin, years 1–5','Biên dòng tiền, năm 1–5'),share(inputs.margin),say(`Operating margin after ${market.taxRate}% tax of ${share(b.afterTax)}, ${cost(inputs.growthRate)}`,`Biên lợi nhuận kinh doanh sau thuế ${market.taxRate}% là ${share(b.afterTax)}, ${cost(inputs.growthRate)}`)],
+    [say('Cash flow margin, later years','Biên dòng tiền, các năm sau'),share(inputs.terminalMargin),say(`The same margin, ${cost(market.longRunGrowth)}`,`Cùng biên lợi nhuận đó, ${cost(market.longRunGrowth)}`)],
+    [say('Cost of capital','Chi phí vốn'),share(inputs.wacc),say(`Equity at ${share(b.equityCost)}: ${market.governmentYield}% government bond + ${num(b.beta,2)} × ${market.equityPremium}% market premium. Debt at ${share(b.debtCost)} after tax. Weighted ${num(100*b.equityShare)}% equity, ${num(100-100*b.equityShare)}% debt`,
+      `Vốn cổ phần ${share(b.equityCost)}: trái phiếu chính phủ ${num(market.governmentYield,2)}% + ${num(b.beta,2)} × phần bù rủi ro ${num(market.equityPremium,2)}%. Nợ vay ${share(b.debtCost)} sau thuế. Tỷ trọng ${num(100*b.equityShare)}% vốn cổ phần, ${num(100-100*b.equityShare)}% nợ`)],
+    [say('Growth in later years','Tăng trưởng các năm sau'),share(market.longRunGrowth),say('The same for every company','Giống nhau cho mọi doanh nghiệp')]];
+  const profit=p=>p.gross-p.selling-p.admin, cashFlow=p=>p.operatingCash-p.securities+p.capex+p.interest*(1-tax);
+  const figures=[[say('Sales','Doanh thu'),p=>num(p.revenue)],[say('Operating profit','Lợi nhuận kinh doanh'),p=>num(profit(p))],[say('Operating margin after tax','Biên lợi nhuận kinh doanh sau thuế'),p=>share(100*profit(p)*(1-tax)/p.revenue)],
+    [say('Free cash flow to the firm','Dòng tiền tự do của doanh nghiệp'),p=>num(cashFlow(p))],[say('Cash flow margin','Biên dòng tiền'),p=>share(100*cashFlow(p)/p.revenue)]];
+  return `<section class="dcf-basis"><h3>${say('Where the starting values come from','Các giá trị ban đầu đến từ đâu')}</h3>
+    <p>${say('Every company goes through the same rules.','Mọi doanh nghiệp dùng chung một bộ quy tắc.')} ${escapeHTML(tell(row.notes?.text??''))}</p>
+    <div class="scroll"><table class="stacked"><thead><tr><th>${say('Assumption','Giả định')}</th><th>${say('Start','Ban đầu')}</th><th>${say('How it is worked out','Cách tính')}</th></tr></thead>
+      <tbody>${join(rules,([label,value,how])=>`<tr><td>${label}</td><td>${value}</td><td>${how}</td></tr>`)}</tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>${say('VND billion','Tỷ đồng')}</th>${join(row.periods,p=>`<th>${when(p.period)}</th>`)}</tr></thead>
+      <tbody>${join(figures,([label,draw])=>`<tr><td>${label}</td>${join(row.periods,p=>`<td>${draw(p)}</td>`)}</tr>`)}</tbody></table></div>
+    <p class="hint">${say(`Operating profit is gross profit less selling and administration costs. It leaves out interest and investment income. Free cash flow is operating cash less purchases of long-term assets, with after-tax interest added back and trading in securities left out.`,`Lợi nhuận kinh doanh bằng lợi nhuận gộp trừ chi phí bán hàng và quản lý, không gồm lãi vay và thu nhập đầu tư. Dòng tiền tự do bằng dòng tiền kinh doanh trừ chi mua tài sản dài hạn, cộng lại lãi vay sau thuế và bỏ phần mua bán chứng khoán.`)}</p>
+    <p class="hint">${external(pageURL(company,'revenue'),say('9M 2026 filing, p. ','Báo cáo 9T 2026, tr. ')+company.interim.lines.revenue.page)} ${row.annual?external(row.annual.url+'#page='+row.annual.income,say('2025 report, p. ','Báo cáo 2025, tr. ')+row.annual.income):''}
+      ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html',say('Market premium, Damodaran, Jan 2026','Phần bù rủi ro, Damodaran, 1/2026'))} ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html',say('Industry risk, ','Rủi ro ngành: ')+tell(row.industry))}
+      ${external('https://thoibaotaichinhvietnam.vn/thi-truong-trai-phieu-chinh-phu-duy-tri-suc-hut-o-ky-han-10-nam-208122.html',say('10-year bond auction, Dec 2026','Đấu thầu trái phiếu 10 năm, 12/2026'))}</p></section>${pastResults()}`;
+}
+// The same rules run on older filings. Built by scripts/backtest.mjs.
+function pastResults(){
+  const record=packagedRecord, rows=record.companies[company.ticker]??[];
+  if(!rows.length)return '';
+  const day=text=>new Date(text+'T00:00:00').toLocaleDateString(say('en-GB','vi-VN'),{day:'numeric',month:say('short','numeric'),year:'numeric'});
+  const change=v=>(v>0?'+':'')+num(v)+'%';
+  return `<section class="dcf-basis"><h3>${say('How the rules did on past filings','Bộ quy tắc này từng cho kết quả ra sao')}</h3>
+    <p>${say(`Across ${record.valuations} past valuations of these 15 companies, the typical value was ${record.miss}% away from the price that day, and ${record.close} came close. A value above the price did not reliably lead to a better result: ${record.aboveBeat} of ${record.above} beat the VN-Index a year later.`,
+      `Trong ${record.valuations} lần định giá quá khứ của 15 doanh nghiệp này, giá trị thường lệch ${record.miss}% so với giá ngày đó, và ${record.close} lần cho kết quả gần giá. Giá trị cao hơn giá không đồng nghĩa với kết quả tốt hơn: chỉ ${record.aboveBeat} trong ${record.above} lần vượt VN-Index sau một năm.`)}</p>
+    <div class="scroll"><table><thead><tr><th>${say('Date','Ngày')}</th><th>${say('Value · VND','Giá trị · đồng')}</th><th>${say('Price · VND','Giá · đồng')}</th><th>${say('Change to','Thay đổi đến')} ${day(record.end)}</th><th>VN-Index</th></tr></thead>
+      <tbody>${join(rows,r=>`<tr><td>${day(r.date)}</td><td>${r.value==null?say('Below zero','Dưới 0'):num(r.value)}</td><td>${num(r.price)}</td><td>${change(r.change)}</td><td>${change(r.index)}</td></tr>`)}</tbody></table></div>
+    <p class="hint">${say('Each value uses only annual figures published by that date. Prices are from CafeF, and changes are adjusted for dividends and share issues. “Close” means neither figure is more than 1.5 times the other. The sample is small and covers only companies that are in the VN30 today.','Mỗi giá trị chỉ dùng số liệu năm đã công bố trước ngày đó. Giá lấy từ CafeF, mức thay đổi đã điều chỉnh cổ tức và phát hành cổ phiếu. “Gần giá” nghĩa là số lớn không quá 1,5 lần số nhỏ. Mẫu còn nhỏ và chỉ gồm các doanh nghiệp đang thuộc VN30.')}</p></section>`;
+}
+const stepHelp=()=>say('Each bar starts where the previous one ends. Select a bar for its calculation.','Mỗi cột bắt đầu từ chỗ cột trước kết thúc. Chọn một cột để xem cách tính.');
+let stepNotes=[], spokenTimer;
+function showStep(el){
+  const note=document.querySelector('#step-note');
+  if(note)note.textContent=el?stepNotes[Number(el.dataset.stepBar)]:stepHelp();
+}
+document.addEventListener('pointerover',e=>{if(view==='dcf')showStep(e.target.closest?.('[data-step-bar]'));});
+document.addEventListener('focusin',e=>{if(view==='dcf')showStep(e.target.closest?.('[data-step-bar]'));});
+
 function updateDCF(){
   const inputs=Object.fromEntries([...document.querySelectorAll('[data-dcf]')].map(el=>
     [el.dataset.dcf,el.validity.badInput?NaN:el.value===''?null:el.valueAsNumber]));
-  const out=document.querySelector('#dcf-result');
+  for(const slider of document.querySelectorAll('[data-dcf-range]')){
+    if(Number.isFinite(inputs[slider.dataset.dcfRange]))slider.value=inputs[slider.dataset.dcfRange];
+    slider.style.setProperty('--fill',100*(slider.valueAsNumber-slider.min)/(slider.max-slider.min)+'%');
+  }
+  const get=s=>document.querySelector(s), live=get('#dcf-live');
+  const known=['debt','cash','minority','investments'].every(k=>inputs[k]!=null);
+  inputs.claims=known?inputs.debt-inputs.cash+inputs.minority-inputs.investments:null;
   let model;
-  try { model=discountedCashFlow(inputs); }
-  catch(error){out.innerHTML=`<p role="alert" class="scope-note">${escapeHTML(error.message)}</p>`;return;}
+  try { model=discountedCashFlow({...inputs,shares:known?inputs.shares:null}); }
+  catch(error){get('#dcf-error').innerHTML=`<p role="alert" class="scope-note">${escapeHTML(tell(error.message))}</p>`;live.hidden=true;return;}
+  get('#dcf-error').innerHTML='';live.hidden=false;
   dcfDrafts.set(company.ticker,inputs);
   const {forecast,enterprise,explicitPV,terminalPV,equity,perShare}=model;
   const weight=100*terminalPV/enterprise;
   const {growths,rows}=sensitivity(inputs);
-  const rate=n=>Number(n.toFixed(5))+'%';
+  const rate=n=>Number(n.toFixed(5)).toLocaleString(inVietnamese()?'vi-VN':'en-US')+'%';
   const peak=Math.max(...forecast.map(r=>r.fcff));
-  out.innerHTML=`<article class="dcf-total"><small>${company.ticker} &nbsp; / &nbsp; Enterprise value · VND bn</small>
-    <strong>${num(enterprise)}</strong>
-    <div class="dcf-split"><i style="width:${100-weight}%"></i></div>
-    <div class="dcf-legend"><span>Years 1–5 · ${num(explicitPV)}</span><span>Terminal · ${num(terminalPV)} (${num(weight,1)}%)</span></div>
-    ${equity!=null?`<p>Equity · ${num(equity)} bn &nbsp; ${perShare!=null?'Value per share · '+num(perShare)+' VND':equity<0?'Net claims exceed enterprise value.':''}</p>`:''}
-    </article>
-    <h3>Cash flow forecast</h3>
-    <div class="scroll"><table><thead><tr><th>Year end</th><th>Sales</th><th>FCFF</th><th>PV factor</th><th>PV of FCFF</th></tr></thead>
-    <tbody>${join(forecast,r=>`<tr><td>Sep ${2026+r.year}</td><td>${num(r.revenue)}</td>
+
+  const total=get('#dcf-value'), shown=Number(total.textContent.replace(/[.,]/g,'')||0);
+  countTotal(total,shown,enterprise);
+  get('.dcf-split i').style.width=100-weight+'%';
+  const legend=document.querySelectorAll('.dcf-legend span');
+  legend[0].textContent=say('Years 1–5','Năm 1–5')+' · '+num(explicitPV);
+  legend[1].textContent=`${say('Terminal','Về sau')} · ${num(terminalPV)} (${num(weight,1)}%)`;
+  const owned=equity==null||inputs.shares==null?say('Not set','Chưa nhập'):equity<0?say('Below zero','Dưới 0'):num(perShare);
+  get('#dcf-share').textContent=owned;
+  const gap=perShare!=null&&inputs.price>0?100*(perShare/inputs.price-1):null;
+  get('#dcf-versus').textContent=equity<0?say('Debt and minority interests are larger than the business, cash and investments together.','Nợ vay và phần của cổ đông không kiểm soát lớn hơn tổng giá trị kinh doanh, tiền và đầu tư.')
+    :gap==null?'':Math.abs(gap)<.5?say(`In line with the price of ${num(inputs.price)}`,`Bằng giá thị trường ${num(inputs.price)}`):say(`${num(Math.abs(gap))}% ${gap>0?'above':'below'} the price of ${num(inputs.price)}`,`${gap>0?'Cao':'Thấp'} hơn giá ${num(inputs.price)} là ${num(Math.abs(gap))}%`);
+  const steps={enterprise:num(enterprise),equity:equity==null?say('Not set','Chưa nhập'):num(equity),share:owned,
+    net:inputs.debt==null||inputs.cash==null?say('not set','chưa nhập'):num(inputs.debt-inputs.cash)+say(' bn',' tỷ đồng')+(inputs.debt<inputs.cash?say(' (net cash)',' (tiền ròng)'):'')};
+  for(const cell of document.querySelectorAll('[data-bridge]'))cell.textContent=steps[cell.dataset.bridge];
+  clearTimeout(spokenTimer);
+  spokenTimer=setTimeout(()=>{const el=get('#dcf-spoken');if(el)el.textContent=say(`Enterprise value ${num(enterprise)} billion VND. Value per share ${owned}`,`Giá trị doanh nghiệp ${num(enterprise)} tỷ đồng. Giá trị mỗi cổ phiếu ${owned}`);},700);
+
+  let base=0;
+  const parts=[...forecast.map(r=>r.pv),terminalPV,enterprise];
+  document.querySelectorAll('[data-step-bar]').forEach((el,i)=>{
+    const from=i===6?0:base;
+    if(i<6)base+=parts[i];
+    el.style.setProperty('--from',100*from/enterprise+'%');
+    el.style.setProperty('--size',100*parts[i]/enterprise+'%');
+    el.querySelector('b').textContent=num(parts[i]);
+    if(i===6)el.style.setProperty('--early',100-weight+'%');
+  });
+  stepNotes=[...forecast.map(r=>say(`Sep ${2026+r.year}: ${num(r.fcff)} of free cash flow × ${num(r.factor,4)} = ${num(r.pv)} today.`,`9/${2026+r.year}: dòng tiền tự do ${num(r.fcff)} × ${num(r.factor,4)} = ${num(r.pv)} theo giá hôm nay.`)),
+    say(`Terminal value discounted to today: ${num(terminalPV)}, or ${num(weight,1)}% of the total.`,`Giá trị về sau quy về hôm nay: ${num(terminalPV)}, bằng ${num(weight,1)}% tổng giá trị.`),
+    say(`Enterprise value: ${num(explicitPV)} from years 1–5 plus ${num(terminalPV)} from later years.`,`Giá trị doanh nghiệp: ${num(explicitPV)} từ năm 1–5 cộng ${num(terminalPV)} từ các năm sau.`)];
+  showStep(document.activeElement?.closest?.('[data-step-bar]'));
+
+  get('#dcf-tables').innerHTML=`<h3>${say('Cash flow forecast','Dự báo dòng tiền')}</h3>
+    <div class="scroll"><table><thead><tr><th>${say('Year end','Kỳ kết thúc')}</th><th>${say('Sales','Doanh thu')}</th><th>FCFF</th><th>${say('PV factor','Hệ số chiết khấu')}</th><th>${say('PV of FCFF','Giá trị hiện tại')}</th></tr></thead>
+    <tbody>${join(forecast,r=>`<tr><td>${when('Sep '+(2026+r.year))}</td><td>${num(r.revenue)}</td>
     <td class="dcf-bar" style="--bar:${r.fcff/peak*100}%">${num(r.fcff)}</td>
     <td>${num(r.factor,4)}</td><td>${num(r.pv)}</td></tr>`)}</tbody></table></div>
-    <h3>Enterprise value sensitivity</h3>
-    <div class="scroll"><table class="heat"><thead><tr><th>WACC ↓ &nbsp; Growth →</th>${join(growths,g=>`<th>${rate(g)}</th>`)}</tr></thead>
+    <h3>${perShare!=null?say('Value per share sensitivity · VND','Độ nhạy giá trị mỗi cổ phiếu · đồng'):say('Enterprise value sensitivity · VND billion','Độ nhạy giá trị doanh nghiệp · tỷ đồng')}</h3>
+    <div class="scroll"><table class="heat"><thead><tr><th>WACC ↓ &nbsp; ${say('Later growth','Tăng trưởng về sau')} →</th>${join(growths,g=>`<th>${rate(g)}</th>`)}</tr></thead>
     <tbody>${join(rows,({wacc,values},i)=>`<tr><td>${rate(wacc)}</td>${join(values,(v,j)=>`<td class="${i===2&&j===2?'center':''}">
-      ${v==null?'—':`<button data-cell="${i},${j}" title="WACC ${rate(wacc)} · terminal growth ${rate(growths[j])}" style="background:rgba(${v>=enterprise?'51,190,144':'247,132,81'},${Math.min(.48,.09+Math.abs(v/enterprise-1))})">${num(v)}</button>`}</td>`)}</tr>`)}</tbody></table></div>
-    <p class="hint">Select a cell to try its rates. The outlined cell uses your inputs. A dash marks an invalid combination. Export CSV saves this model and grid.</p>`;
+      ${v==null?'—':`<button data-cell="${i},${j}" title="WACC ${rate(wacc)} · ${say('terminal growth','tăng trưởng về sau')} ${rate(growths[j])}" style="background:rgba(${v>=enterprise?'255,212,42':'243,237,223'},${Math.min(.5,.06+Math.abs(v/enterprise-1)*.8)})">${perShare==null?num(v):v<inputs.claims?say('Below 0','Dưới 0'):num((v-inputs.claims)*1000/inputs.shares)}</button>`}</td>`)}</tr>`)}</tbody></table></div>
+    <p class="hint">${say(`Gold cells are above your estimate and grey cells are below it. Select a cell to try its rates. The outlined cell uses your inputs. A dash marks an invalid combination. Export CSV saves this model and grid.`,`Ô vàng cao hơn ước tính của bạn, ô xám thấp hơn. Chọn một ô để thử tỷ lệ đó. Ô có viền dùng số bạn nhập. Dấu gạch ngang là kết hợp không hợp lệ. Xuất CSV lưu cả mô hình và bảng này.`)}</p>`;
+}
+let totalTween;
+function countTotal(el,from,to){
+  totalTween?.kill();
+  if(calm()){el.textContent=num(to);return;}
+  const state={n:from};
+  totalTween=gsap.to(state,{n:to,duration:from?.45:1,ease:'power3.out',onUpdate(){el.textContent=num(state.n);},onComplete(){el.textContent=num(to);}});
 }
 
+// A link ending in ?lang=en or ?lang=vi opens in that language.
+const linked=new URLSearchParams(location.search).get('lang');
+useLanguage(Object.hasOwn(languages,linked)?linked:read('language')||'vi');
 navigate();
 
 })();

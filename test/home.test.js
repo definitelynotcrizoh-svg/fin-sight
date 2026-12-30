@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {reports,reportPose,heroProgress,horizonFrame,savingsProjection,scenarioY,allocationBreakdown} from '../src/motion.js';
+import {reports,reportPose,heroProgress,storyFrame,beatOpacity,savingsProjection,scenarioY,allocationBreakdown} from '../src/motion.js';
+import {towerHeights,blockFill,towerCapacity,blockValue} from '../src/blocks.js';
+import {discountedCashFlow} from '../src/finance.js';
+import {startingPoint} from '../src/valuation.js';
+
+const load=name=>JSON.parse(readFileSync(new URL('../data/'+name,import.meta.url)));
+const assumptions=load('valuation.json');
+const vinamilk=startingPoint(load('financials.json').companies.find(c=>c.ticker==='VNM'),assumptions.companies.VNM,assumptions.market).inputs;
 
 test('the simulator compounds the two net returns separately',()=>{
   const one=savingsProjection(100000,1);
@@ -69,15 +76,47 @@ test('the allocation legend and ring cover the same portfolio without fractional
   for(const s of segments)assert.equal(s.share*total/100,s.value);
 });
 
-test('the horizon advances continuously and holds each milestone',()=>{
-  assert.deepEqual([.38,.535,.70].map(p=>horizonFrame(p).year),[1,5,10]);
-  let last=1;
-  for(let i=0;i<=1000;i++){
-    const {year,pins,readout,clarity}=horizonFrame(i/1000);
-    assert.ok(year>=last&&year-last<.06);
-    assert.ok(!pins||!readout);
-    if(clarity)assert.equal(year,10);
-    last=year;
+test('the opening story moves one step at a time and rests on each',()=>{
+  assert.deepEqual(storyFrame(0),{forecast:0,discount:0,value:0});
+  assert.deepEqual(storyFrame(.29),{forecast:1,discount:0,value:0});
+  assert.deepEqual(storyFrame(.55),{forecast:1,discount:1,value:0});
+  assert.deepEqual(storyFrame(1),{forecast:1,discount:1,value:1});
+  let last=storyFrame(0);
+  for(let i=1;i<=1000;i++){
+    const now=storyFrame(i/1000);
+    for(const k of ['forecast','discount','value'])assert.ok(now[k]>=last[k]&&now[k]-last[k]<.02);
+    // Two blocks of text are never on screen together.
+    const shown=[0,1,2].filter(n=>beatOpacity(n,i/1000)>0);
+    assert.ok(shown.length<=1);
+    last=now;
+  }
+  assert.deepEqual([.29,.55,.95].map((p,i)=>beatOpacity(i,p)),[1,1,1]);
+});
+
+test('labelled towers stand at the model values on one scale',()=>{
+  const model=discountedCashFlow(vinamilk);
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+  const forecast=towerHeights(model,storyFrame(.29)), discounted=towerHeights(model,storyFrame(.55)), value=towerHeights(model,storyFrame(1));
+  model.forecast.forEach((r,i)=>{
+    near(forecast.years[i],r.fcff/blockValue);
+    near(discounted.years[i],r.pv/blockValue);
+    near(discounted.ghosts[i],r.fcff/blockValue);
+    near(value.years[i],r.pv/blockValue);
+  });
+  assert.equal(forecast.terminal,0);
+  near(value.terminal,model.terminalPV/blockValue);
+  near(value.years.reduce((a,b)=>a+b,0)+value.terminal,model.enterprise/blockValue);
+});
+
+test('stacked blocks add up to every tower, across the whole slider',()=>{
+  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9);
+  const stack=(height,count)=>Array.from({length:count},(_,k)=>blockFill(height,k)).reduce((a,b)=>a+b,0);
+  for(let wacc=8;wacc<=16;wacc+=.25){
+    const model=discountedCashFlow({...vinamilk,wacc});
+    const h=towerHeights(model,storyFrame(1));
+    h.ghosts.forEach(y=>near(stack(y,towerCapacity.year),y));
+    h.years.forEach(y=>near(stack(y,towerCapacity.year),y));
+    near(stack(h.terminal,towerCapacity.terminal),h.terminal);
   }
 });
 

@@ -2,11 +2,11 @@
 
 [Launch the terminal](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT) · [Explore the homepage](https://definitelynotcrizoh-svg.github.io/fin-sight/)
 
-FinSight is an independent financial intelligence project founded by Chris Lam. The homepage features an interactive portfolio demonstration. The terminal lets you research Vietnamese listed companies.
+FinSight is an independent financial intelligence project founded by Chris Lam. The homepage builds a Vinamilk valuation in 3D as you scroll. The terminal lets you research Vietnamese listed companies.
 
 [Compare all 30 VN30 companies](https://definitelynotcrizoh-svg.github.io/fin-sight/#compare) using September 2026 filings. Switch between nine-month and Q3 earnings, read the balance sheet and cash flows, and follow links to the corresponding PDF pages.
 
-Built as a first-year university fintech project using **HTML, CSS, and plain JavaScript**. No API keys, database, paid data feed, or npm dependencies are needed.
+Built as a first-year university fintech project using **HTML, CSS, and plain JavaScript**. The site is in Vietnamese and English. No API keys, database, paid data feed or `npm install` are needed. The animation libraries are saved in `vendor/`.
 
 ## What it does
 
@@ -26,6 +26,12 @@ The [September 2026 snapshot](docs/VN30.md) covers 30 companies in the July HOSE
 
 The **annual archive** contains nine company-year records for FPT, Vinamilk (VNM) and Hòa Phát (HPG) from FY2023 through FY2025. Amounts are rounded to whole **VND billions**. The archive is a fixed snapshot. For current provider data, use **Price & quarters**. Check the [data notes](docs/DATA.md) and original PDFs before relying on a transcription.
 
+## Vietnamese and English
+
+The site opens in Vietnamese. **VI | EN** in the header switches every screen without reloading, and the browser remembers the choice. Add `?lang=en` or `?lang=vi` before the `#` to share a link in one language. Numbers follow the language: 157.976 in Vietnamese is 157,976 in English. CSV and JSON files stay in English so they open the same way everywhere. The FireAnt panels are asked for the same language, and FireAnt decides what it shows.
+
+Sentences sit beside each other in the code as `say('English','Tiếng Việt')`. Repeated labels and text from the data files are in the word list in `src/language.js`. A test fails if a label has no Vietnamese.
+
 ## Price & quarters
 
 **Open terminal** launches [Live Market](https://definitelynotcrizoh-svg.github.io/fin-sight/#market/FPT). Select a ticker for its candlestick chart, use **Expand** for the full window, or open **Price & quarters** for filings summaries. Scroll sideways inside wide panels on phones. **Market breadth** shows broad sectors by traded value with **Sector detail** for the industry table. On small screens **Sector map** opens FireAnt directly. **VN30 members** shows the index table. **VN30 earnings** displays Q3 2026 net profit growth versus Q3 2025 for all 30 bundled issuers, with equal tile sizes and stronger color up to ±100%. These are historical earnings, separate from daily price moves. Select a tile to open the issuer’s income statement. **Gainers** and **Losers** share the watchlist panel. FireAnt supplies session status and updates. Reduced motion hides the moving tape.
@@ -40,20 +46,38 @@ The [FireAnt Widget Builder](https://fireant.vn/widgets/builder) supplies the if
 
 [Open the Vinamilk example](https://definitelynotcrizoh-svg.github.io/fin-sight/?v=5#dcf/VNM). Select any of the 15 non-financial issuers in the September snapshot. Banks and securities firms require different valuation assumptions.
 
-1. Start at 30 September 2026. The first 12 months of sales default to nine-month reported sales multiplied by 4/3, rounded to VND billion. Replace this rough estimate if sales are seasonal or the business has changed.
-2. Set sales growth for years 2–5, the free cash flow to the firm (FCFF) margin, the weighted average cost of capital (WACC) and terminal growth. The example rates of 6%, 8%, 11% and 3% are hypothetical across all companies. They are neither historical measurements nor management forecasts.
-3. Each September cash flow equals projected sales times the assumed positive FCFF margin. Discount each at WACC, starting one year ahead. Add the discounted terminal value, calculated at year 5 as year 6 FCFF divided by WACC less perpetual growth. See [NYU Stern’s valuation notes](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html).
-4. Try a cell in the sensitivity grid. Rows vary WACC by one percentage point per step. Columns vary terminal growth by half a point. A blank result means the inputs violate the model assumptions.
-5. To estimate equity value, enter net claims in VND billion. Include debt, minority interests and other senior claims less excess cash and non-operating assets. Supply diluted shares in millions for an amount per share in VND. A negative equity residual suppresses the per-share result.
-6. Export CSV from the DCF tab to save the inputs, source, five forecasts, valuation and matrix. The app keeps each company’s last valid inputs until reload, dataset change or reset.
+Drag a slider or type in its box. The total stays in view, and **Where the value comes from** shows how each year and the terminal value add up. Select a bar for its calculation.
+
+The tab opens with starting values worked out from each company's own filings. Every value can be changed, and **Reset to filings** brings the starting values back.
+
+1. **Year 1 sales** are the last 12 months to 30 September 2026 plus one year of growth. If the last 12 months are more than 1.5 times the average year since 2024, the average year is used.
+2. **Sales growth** for years 2–5 is halfway between recent growth, kept between 3% and 15%, and 3%.
+3. **Cash flow margin** is operating profit after 20% tax since January 2024, less the profit that growth has to be paid for with (growth divided by return on capital, 80% at most). Later years have their own margin because growth is slower then.
+4. **Cost of capital** (WACC) uses the Vietnamese 10-year bond yield, Damodaran's January 2026 equity risk premium for Vietnam and the US industry beta, adjusted for the company's own debt. **Growth in later years** is 3% for every company.
+5. **Enterprise value** is five discounted September cash flows plus the terminal value. See [NYU Stern’s valuation notes](https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/fcff.html).
+6. **Value per share** subtracts debt and minority interests, adds cash, deposits and long-term investments, and divides by shares. Each figure links to its PDF page. If the result is negative the tab says "Below zero".
+7. The share price is a dated snapshot for comparison. It affects the starting cost of capital through the weight of debt and equity, and nothing else. No rule was adjusted to match a price.
+8. The sensitivity grid varies WACC by one percentage point per row and later growth by half a point per column. Select a cell to try it. **Export CSV** saves the inputs, the filed figures with their pages, the forecast and both grids.
+
+The rules were also run on filings from 2023 to 2026 and compared with later prices. The typical value was 43% away from the price that day, and a value above the price did not reliably lead to a better return. Each company's own results are at the bottom of its DCF tab. See [the backtest](docs/BACKTEST.md).
+
+A note marks companies whose past sales, profit or cash flow swing too much for these rules to be reliable. Treat those as a place to start. The results are calculations for study, not advice to buy or sell. The rules are in `src/valuation.js`, the figures in `data/valuation.json` and the sources in the [data notes](docs/DATA.md).
 
 ## Opening page
 
-[Explore Vinamilk’s three statements](https://definitelynotcrizoh-svg.github.io/fin-sight/#statements) by scrolling or selecting a statement button. The 3D preview draws selected figures from the terminal’s bundled September 2026 filing. It is hidden when a custom dataset is active. Select **View in terminal** to open the corresponding statement with page-level source links. The bars compare absolute amounts within each statement. Gold bars indicate current-period outflows.
+The opening scene shows a pill of stone blocks with gold light behind the seams. The labels on it are real Q3 2026 net profit growth figures. Scrolling breaks the stone, and the blocks land as the DCF model in three steps. One block stands for VND 2,000 billion. Scroll, or select **Forecast**, **Discount** or **Value**.
 
-The homepage uses an SVG wealth horizon, a portfolio breakdown, a cost comparison, scenario curves and a compounding simulator. The methodology slides horizontally on desktop and stacks on small screens. The operating system’s reduced-motion setting disables pinning and scroll animation.
+1. **Forecast:** five stacks of gold blocks show Vinamilk's projected free cash flow.
+2. **Discount:** each tower shrinks to its present value. A thin outline keeps the original height.
+3. **Value:** a sixth tower adds the terminal value. Move the cost of capital slider to redraw the scene.
 
-All portfolio amounts, rates and the example clarity score are illustrative. The horizon starts with $100,000 at 9% annual growth. The simulator compares 6% gross growth less 0.40 or 1.25 percentage points in annual costs. Neither uses personal holdings or live market data.
+The figures come from the same functions and starting values as the DCF tab. Towers are drawn to scale within each labelled step. The stone pill on the first screen is decorative. The yellow band lists Q3 2026 net profit growth for the bundled VN30 companies.
+
+[Explore Vinamilk’s three statements](https://definitelynotcrizoh-svg.github.io/fin-sight/#statements) by scrolling or selecting a statement button. The 3D preview draws selected figures from the terminal’s bundled September 2026 filing. It is hidden when a custom dataset is active. Select **View in terminal** to open the corresponding statement with page-level source links. The bars compare absolute amounts within each statement. Orange bars indicate current-period outflows.
+
+The homepage also has a portfolio breakdown, a cost comparison, scenario curves and a compounding simulator. The methodology slides horizontally on desktop and stacks on small screens. The operating system’s reduced-motion setting disables pinning and scroll animation.
+
+All portfolio amounts and rates are illustrative. The simulator compares 6% gross growth less 0.40 or 1.25 percentage points in annual costs. Neither uses personal holdings or live market data.
 
 The [access form](https://definitelynotcrizoh-svg.github.io/fin-sight/#briefing) prepares an editable Instagram message in the browser. Visitors must copy it and send it to @finsight_ai_fsa themselves. The site stores no signups and sends no automatic messages.
 
@@ -75,7 +99,7 @@ Open **http://localhost:4173**. No `npm install` is required.
 npm test
 ```
 
-After editing `src/` or `data/financials.json`, regenerate the browser bundle:
+After editing `src/` or `data/`, regenerate the browser bundle:
 
 ```sh
 node scripts/build.mjs
@@ -95,14 +119,24 @@ python3 -m http.server 4173 --bind 127.0.0.1
 index.html             Page shell and local bundle loader
 garden.jpg             Legacy artwork, unused by the homepage
 src/research.js        Filing page map and supplemental issuer research
-src/motion.js          Editorial sections, charts, simulator and scroll behavior
-styles.css             Responsive visual design
+src/motion.js          Homepage sections, valuation story, charts and simulator
+src/blocks.js          Opening 3D scene: stone pill, DCF block towers, frost effect
+src/particles.js       Closing scene: gold dust that changes shape for each link
+src/effects.js         Shared motion: headings, counting numbers, menus and dialogs
+styles.css             Shared colours and terminal design
+home.css               Homepage design
+logo.svg, favicon.svg  Brand marks
+skyline.svg            Still skyline shown when 3D is unavailable
+fonts/                 Inter Tight and JetBrains Mono, with Vietnamese characters
+vendor/                Animation libraries and their licences
 src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
+src/valuation.js       Rules for each company's starting DCF values
 data/financials.json   Sourced historical company data
+data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
 bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
-test/home.test.js      Portfolio illustrations and scroll behavior
+test/home.test.js      Valuation story, tower scale and portfolio illustrations
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
 test/interim.test.js   VN30 membership, period handling, sources and exports
 docs/VN30.md           September 2026 source register
@@ -153,14 +187,28 @@ The `.nojekyll` file disables Jekyll processing. The GitHub Actions test workflo
 
 ## Limits and next steps
 
-This release is a browser-based analysis application, with a manually maintained public dataset. Notes and watchlists use local browser storage. Scenarios are hypothetical. Coverage excludes automated market feeds, cloud accounts, transcripts, analyst consensus, private AI models and complete statement reproduction. Quotes and ETF data open on external sites. The fonts are optionally loaded from Google Fonts; system fonts work when unavailable. Custom financial data is processed locally and is not uploaded.
+This release is a browser-based analysis application, with a manually maintained public dataset. Notes and watchlists use local browser storage. Scenarios are hypothetical. Coverage excludes automated market feeds, cloud accounts, transcripts, analyst consensus, private AI models and complete statement reproduction. Quotes and ETF data open on external sites. Fonts load from this folder. Custom financial data is processed locally and is not uploaded.
 
 Good next milestones are adding 2022 statements, extending annual coverage to more VN30 issuers, a Vietnamese interface, and a licensed data-provider integration with a Python/SQLite backend. Keep each milestone small enough to explain and test. See the [student project guide](docs/PROJECT_GUIDE.md).
 
 ## License
 
-The application code is released under the [MIT License](LICENSE). Company reports, names and third-party source materials remain the property of their respective owners; the code license does not relicense those materials. The repository contains selected factual financial figures and source links, not copies of the reports.
+The application code is released under the [MIT License](LICENSE). Company reports, names and third-party source materials remain the property of their respective owners; the code license does not relicense those materials. The libraries in `vendor/` and the fonts in `fonts/` keep their own licences. The repository contains selected factual financial figures and source links, not copies of the reports.
 
 ### Motion design
 
-The opening zoom, staggered type and progressive reading effects take inspiration from [Mohammad Khakshoor’s scroll-driven-motion](https://github.com/mohammadkhakshoor/scroll-driven-motion). FinSight implements them with its own Canvas, CSS and JavaScript. Pause the orbit with the control beside the globe. The system reduced-motion setting skips the animation and shows the projection directly.
+| Library | Used for | Licence |
+| --- | --- | --- |
+| [GSAP 3.15.1](https://github.com/greensock/GSAP) with ScrollTrigger and SplitText | Headings, counting numbers, panels | [GreenSock standard licence](https://gsap.com/standard-license), free to use here |
+| [Lenis 1.3.32](https://github.com/darkroomengineering/lenis) | Smooth homepage scrolling | MIT |
+| [three.js 0.188.0](https://github.com/mrdoob/three.js) | Opening and closing 3D scenes | MIT |
+| [Inter Tight](https://github.com/rsms/inter-tight) | Headings, text and figures | SIL Open Font License |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) | Small labels and notes | SIL Open Font License |
+
+`vendor/three.custom.min.js` holds only the parts of three.js that the scene uses. The command to rebuild it is in `vendor/three.entry.js`. The scenes load only on the homepage.
+
+Colours are set once at the top of `styles.css`: black, white and the logo's yellow. Losses use coral and always carry a minus sign. FireAnt's panels keep their own green and red.
+
+The pause button in the opening bar stops the 3D scene. The system reduced-motion setting removes the scroll animation and shows the finished valuation. If a library does not load, the text, figures and controls still work.
+
+The look of the 3D scenes, frost transition, measuring lines and small labels takes inspiration from [igloo.inc](https://www.igloo.inc) by Abeto. All models, shaders and code here are original to FinSight. The scroll-led storytelling also takes inspiration from [Mohammad Khakshoor's scroll-driven-motion](https://github.com/mohammadkhakshoor/scroll-driven-motion).

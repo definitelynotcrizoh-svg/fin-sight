@@ -1,0 +1,1131 @@
+{
+ "asOf": "2026-09-30",
+ "unit": "VND billion",
+ "sharesUnit": "million",
+ "priceDate": "2026-12-29",
+ "market": {
+  "governmentYield": 4.33,
+  "equityPremium": 8.13,
+  "taxRate": 20,
+  "longRunGrowth": 3
+ },
+ "companies": {
+  "BSR": {
+   "bridge": {
+    "cash": {
+     "value": 1758,
+     "page": 4
+    },
+    "deposits": {
+     "value": 56893,
+     "page": 4
+    },
+    "investments": {
+     "value": 9,
+     "page": 4
+    },
+    "shortDebt": {
+     "value": 13525,
+     "page": 5
+    },
+    "longDebt": {
+     "value": 0,
+     "page": 5
+    },
+    "minority": {
+     "value": 32,
+     "page": 5
+    }
+   },
+   "shares": {
+    "value": 5007.3,
+    "page": 32
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 123027,
+     "gross": 491,
+     "selling": 652,
+     "admin": 561,
+     "operatingCash": -80,
+     "securities": 0,
+     "capex": -521,
+     "interest": 261
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 141582,
+     "gross": 6114,
+     "selling": 824,
+     "admin": 751,
+     "operatingCash": 5258,
+     "securities": 0,
+     "capex": -857,
+     "interest": 274
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 164217,
+     "gross": 27955,
+     "selling": 733,
+     "admin": 730,
+     "operatingCash": 14483,
+     "securities": 0,
+     "capex": -3155,
+     "interest": 268
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/BSR/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 43,
+    "cash": 43
+   },
+   "industry": "Total Market (without financials)",
+   "beta": 0.9,
+   "price": 17900
+  },
+  "FPT": {
+   "bridge": {
+    "cash": {
+     "value": 7377,
+     "page": 3
+    },
+    "deposits": {
+     "value": 21450,
+     "page": 3
+    },
+    "investments": {
+     "value": 12175,
+     "page": 4
+    },
+    "shortDebt": {
+     "value": 14316,
+     "page": 5
+    },
+    "longDebt": {
+     "value": 2280,
+     "page": 5
+    },
+    "minority": {
+     "value": 1166,
+     "page": 6
+    }
+   },
+   "shares": {
+    "value": 1885.728,
+    "page": 44
+   },
+   "periods": [
+    {
+     "period": "9M 2026",
+     "revenue": 40023,
+     "gross": 12789,
+     "selling": 3209,
+     "admin": 3680,
+     "operatingCash": 952,
+     "securities": 0,
+     "capex": -2029,
+     "interest": 612
+    }
+   ],
+   "industry": "Computer Services",
+   "beta": 0.96,
+   "price": 45400,
+   "notes": {
+    "growth": [
+     12.4,
+     9
+    ],
+    "text": "FPT Telecom left the consolidated accounts in 2026, so the margin uses 2026 only. Growth is the like-for-like rate FPT reports."
+   }
+  },
+  "GAS": {
+   "bridge": {
+    "cash": {
+     "value": 15541,
+     "page": 3
+    },
+    "deposits": {
+     "value": 35270,
+     "page": 3
+    },
+    "investments": {
+     "value": 410,
+     "page": 3
+    },
+    "shortDebt": {
+     "value": 1551,
+     "page": 4
+    },
+    "longDebt": {
+     "value": 2710,
+     "page": 4
+    },
+    "minority": {
+     "value": 1410,
+     "page": 4
+    }
+   },
+   "shares": {
+    "value": 2412.95,
+    "page": 30
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 103564,
+     "gross": 17654,
+     "selling": 2415,
+     "admin": 3197,
+     "operatingCash": 9035,
+     "securities": 0,
+     "capex": -1925,
+     "interest": 319
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 135129,
+     "gross": 17051,
+     "selling": 2602,
+     "admin": 1324,
+     "operatingCash": 13040,
+     "securities": 0,
+     "capex": -2315,
+     "interest": 216
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 120977,
+     "gross": 18520,
+     "selling": 1765,
+     "admin": 743,
+     "operatingCash": 12071,
+     "securities": 0,
+     "capex": -3670,
+     "interest": 177
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/GAS/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 76,
+    "cash": 77
+   },
+   "industry": "Oil/Gas Distribution",
+   "beta": 0.47,
+   "price": 68000
+  },
+  "GVR": {
+   "bridge": {
+    "cash": {
+     "value": 9928,
+     "page": 6
+    },
+    "deposits": {
+     "value": 24064,
+     "page": 6
+    },
+    "investments": {
+     "value": 2476,
+     "page": 7
+    },
+    "shortDebt": {
+     "value": 1359,
+     "page": 8
+    },
+    "longDebt": {
+     "value": 1311,
+     "page": 8
+    },
+    "minority": {
+     "value": 6482,
+     "page": 9
+    }
+   },
+   "shares": {
+    "value": 4000,
+    "page": 83
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 26242,
+     "gross": 6965,
+     "selling": 554,
+     "admin": 2325,
+     "operatingCash": 434,
+     "securities": 0,
+     "capex": -596,
+     "interest": 353
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 29078,
+     "gross": 8653,
+     "selling": 477,
+     "admin": 3209,
+     "operatingCash": 6954,
+     "securities": 0,
+     "capex": -1158,
+     "interest": 241
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 25434,
+     "gross": 7433,
+     "selling": 341,
+     "admin": 2210,
+     "operatingCash": 9554,
+     "securities": 0,
+     "capex": -1123,
+     "interest": 127
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/GVR/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 82,
+    "cash": 83
+   },
+   "industry": "Farming/Agriculture",
+   "beta": 0.85,
+   "price": 24100
+  },
+  "HPG": {
+   "bridge": {
+    "cash": {
+     "value": 6853,
+     "page": 2
+    },
+    "deposits": {
+     "value": 39274,
+     "page": 2
+    },
+    "investments": {
+     "value": 12666,
+     "page": 3
+    },
+    "shortDebt": {
+     "value": 78615,
+     "page": 4
+    },
+    "longDebt": {
+     "value": 27122,
+     "page": 4
+    },
+    "minority": {
+     "value": 773,
+     "page": 5
+    }
+   },
+   "shares": {
+    "value": 8442.965,
+    "page": 29
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 138855,
+     "gross": 18498,
+     "selling": 2337,
+     "admin": 1546,
+     "operatingCash": 6608,
+     "securities": 0,
+     "capex": -35495,
+     "interest": 2287
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 156116,
+     "gross": 24498,
+     "selling": 2634,
+     "admin": 1437,
+     "operatingCash": 17366,
+     "securities": 0,
+     "capex": -25748,
+     "interest": 3115
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 170274,
+     "gross": 30775,
+     "selling": 4755,
+     "admin": 1155,
+     "operatingCash": 20936,
+     "securities": 0,
+     "capex": -14607,
+     "interest": 4627
+    }
+   ],
+   "annual": {
+    "url": "https://file.hoaphat.com.vn/hoaphat-com-vn/2026/05/annual-report-2025.pdf",
+    "income": 99,
+    "cash": 100
+   },
+   "industry": "Steel",
+   "beta": 0.94,
+   "price": 18250
+  },
+  "MCH": {
+   "bridge": {
+    "cash": {
+     "value": 5034,
+     "page": 4
+    },
+    "deposits": {
+     "value": 5767,
+     "page": 4
+    },
+    "investments": {
+     "value": 10017,
+     "page": 5
+    },
+    "shortDebt": {
+     "value": 7205,
+     "page": 6
+    },
+    "longDebt": {
+     "value": 2386,
+     "page": 6
+    },
+    "minority": {
+     "value": 642,
+     "page": 6
+    }
+   },
+   "shares": {
+    "value": 1307.405,
+    "page": 49
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 30897,
+     "gross": 14405,
+     "selling": 5904,
+     "admin": 976,
+     "operatingCash": 9227,
+     "securities": 2593,
+     "capex": -514,
+     "interest": 328
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 30557,
+     "gross": 13906,
+     "selling": 5749,
+     "admin": 1020,
+     "operatingCash": 2132,
+     "securities": -2401,
+     "capex": -1185,
+     "interest": 494
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 24380,
+     "gross": 11118,
+     "selling": 4885,
+     "admin": 726,
+     "operatingCash": 4897,
+     "securities": -102,
+     "capex": -704,
+     "interest": 459
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/MCH/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 69,
+    "cash": 70
+   },
+   "industry": "Food Processing",
+   "beta": 0.47,
+   "price": 122800
+  },
+  "MSN": {
+   "bridge": {
+    "cash": {
+     "value": 8626,
+     "page": 6
+    },
+    "deposits": {
+     "value": 12642,
+     "page": 6
+    },
+    "investments": {
+     "value": 53218,
+     "page": 7
+    },
+    "shortDebt": {
+     "value": 35920,
+     "page": 8
+    },
+    "longDebt": {
+     "value": 33737,
+     "page": 8
+    },
+    "minority": {
+     "value": 9904,
+     "page": 9
+    }
+   },
+   "shares": {
+    "value": 1534.951,
+    "page": 65
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 83178,
+     "gross": 24656,
+     "selling": 14565,
+     "admin": 3917,
+     "operatingCash": 9525,
+     "securities": 4183,
+     "capex": -3099,
+     "interest": 6405
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 81621,
+     "gross": 25581,
+     "selling": 14203,
+     "admin": 3714,
+     "operatingCash": 1370,
+     "securities": -3824,
+     "capex": -1878,
+     "interest": 5418
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 89118,
+     "gross": 27237,
+     "selling": 13004,
+     "admin": 2982,
+     "operatingCash": 2428,
+     "securities": -2712,
+     "capex": -1795,
+     "interest": 4328
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/MSN/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 69,
+    "cash": 70
+   },
+   "industry": "Total Market (without financials)",
+   "beta": 0.9,
+   "price": 61900,
+   "notes": {
+    "shares": "Includes 74.6 million preference shares that convert one for one."
+   }
+  },
+  "MWG": {
+   "bridge": {
+    "cash": {
+     "value": 6456,
+     "page": 8
+    },
+    "deposits": {
+     "value": 53315,
+     "page": 8
+    },
+    "investments": {
+     "value": 3795,
+     "page": 9
+    },
+    "shortDebt": {
+     "value": 27774,
+     "page": 10
+    },
+    "longDebt": {
+     "value": 0,
+     "page": 10
+    },
+    "minority": {
+     "value": 5181,
+     "page": 10
+    }
+   },
+   "shares": {
+    "value": 1475.694,
+    "page": 43
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 134341,
+     "gross": 27499,
+     "selling": 19850,
+     "admin": 3566,
+     "operatingCash": 8517,
+     "securities": 0,
+     "capex": -304,
+     "interest": 1137
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 155928,
+     "gross": 31002,
+     "selling": 19331,
+     "admin": 4596,
+     "operatingCash": 6096,
+     "securities": 0,
+     "capex": -888,
+     "interest": 1471
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 147827,
+     "gross": 31941,
+     "selling": 18153,
+     "admin": 3833,
+     "operatingCash": 3044,
+     "securities": 0,
+     "capex": -1216,
+     "interest": 1308
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/MWG/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 85,
+    "cash": 88
+   },
+   "industry": "Retail (Special Lines)",
+   "beta": 1.0,
+   "price": 65000,
+   "notes": {
+    "shares": "Excludes 1.3 million treasury shares."
+   }
+  },
+  "SAB": {
+   "bridge": {
+    "cash": {
+     "value": 2392,
+     "page": 6
+    },
+    "deposits": {
+     "value": 16134,
+     "page": 6
+    },
+    "investments": {
+     "value": 3198,
+     "page": 7
+    },
+    "shortDebt": {
+     "value": 108,
+     "page": 8
+    },
+    "longDebt": {
+     "value": 167,
+     "page": 8
+    },
+    "minority": {
+     "value": 1913,
+     "page": 9
+    }
+   },
+   "shares": {
+    "value": 1282.562,
+    "page": 39
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 31872,
+     "gross": 9318,
+     "selling": 4042,
+     "admin": 839,
+     "operatingCash": 4363,
+     "securities": 0,
+     "capex": -296,
+     "interest": 27
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 25888,
+     "gross": 9301,
+     "selling": 4022,
+     "admin": 984,
+     "operatingCash": 3899,
+     "securities": 0,
+     "capex": -242,
+     "interest": 34
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 20029,
+     "gross": 7615,
+     "selling": 3132,
+     "admin": 740,
+     "operatingCash": 4124,
+     "securities": 0,
+     "capex": -220,
+     "interest": 20
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/SAB/Bao_cao_thuong_nien_nam_2025_.zip",
+    "income": 69,
+    "cash": 70
+   },
+   "industry": "Beverage (Alcoholic)",
+   "beta": 0.63,
+   "price": 40500
+  },
+  "VHM": {
+   "bridge": {
+    "cash": {
+     "value": 39530,
+     "page": 9
+    },
+    "deposits": {
+     "value": 15921,
+     "page": 9
+    },
+    "investments": {
+     "value": 60337,
+     "page": 10
+    },
+    "shortDebt": {
+     "value": 65251,
+     "page": 11
+    },
+    "longDebt": {
+     "value": 175371,
+     "page": 11
+    },
+    "minority": {
+     "value": 21044,
+     "page": 12
+    }
+   },
+   "shares": {
+    "value": 8214.824,
+    "page": 62
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 102323,
+     "gross": 32967,
+     "selling": 3791,
+     "admin": 4593,
+     "operatingCash": -22400,
+     "securities": -1500,
+     "capex": -10645,
+     "interest": 7589
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 153271,
+     "gross": 46343,
+     "selling": 1899,
+     "admin": 6188,
+     "operatingCash": 41189,
+     "securities": 3628,
+     "capex": -15431,
+     "interest": 11214
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 202586,
+     "gross": 118625,
+     "selling": 1551,
+     "admin": 4687,
+     "operatingCash": 181070,
+     "securities": 0,
+     "capex": -13838,
+     "interest": 10958
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/VHM/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 92,
+    "cash": 93
+   },
+   "industry": "Real Estate (Development)",
+   "beta": 0.56,
+   "price": 48000
+  },
+  "VIC": {
+   "bridge": {
+    "cash": {
+     "value": 52603,
+     "page": 6
+    },
+    "deposits": {
+     "value": 54242,
+     "page": 6
+    },
+    "investments": {
+     "value": 51987,
+     "page": 7
+    },
+    "shortDebt": {
+     "value": 136405,
+     "page": 8
+    },
+    "longDebt": {
+     "value": 253495,
+     "page": 8
+    },
+    "minority": {
+     "value": 43167,
+     "page": 9
+    }
+   },
+   "shares": {
+    "value": 7762.186,
+    "page": 9
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 189068,
+     "gross": 27301,
+     "selling": 18054,
+     "admin": 15148,
+     "operatingCash": 20846,
+     "securities": -450,
+     "capex": -48567,
+     "interest": 22980
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 331838,
+     "gross": 52683,
+     "selling": 31065,
+     "admin": 17989,
+     "operatingCash": 69245,
+     "securities": 3628,
+     "capex": -76157,
+     "interest": 29160
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 372499,
+     "gross": 104881,
+     "selling": 26164,
+     "admin": 16836,
+     "operatingCash": 156529,
+     "securities": 783,
+     "capex": -95925,
+     "interest": 28830
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/VIC/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 110,
+    "cash": 110
+   },
+   "industry": "Total Market (without financials)",
+   "beta": 0.9,
+   "price": 244000
+  },
+  "VJC": {
+   "bridge": {
+    "cash": {
+     "value": 5210,
+     "page": 5
+    },
+    "deposits": {
+     "value": 5290,
+     "page": 5
+    },
+    "investments": {
+     "value": 1044,
+     "page": 6
+    },
+    "shortDebt": {
+     "value": 27949,
+     "page": 7
+    },
+    "longDebt": {
+     "value": 42594,
+     "page": 7
+    },
+    "minority": {
+     "value": 49,
+     "page": 7
+    }
+   },
+   "shares": {
+    "value": 769.093,
+    "page": 47
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 72045,
+     "gross": 7153,
+     "selling": 2597,
+     "admin": 1396,
+     "operatingCash": -1682,
+     "securities": 0,
+     "capex": -8787,
+     "interest": 3212
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 82093,
+     "gross": 8469,
+     "selling": 2406,
+     "admin": 2132,
+     "operatingCash": 1509,
+     "securities": 0,
+     "capex": -31207,
+     "interest": 3620
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 74385,
+     "gross": 6569,
+     "selling": 1923,
+     "admin": 887,
+     "operatingCash": 429,
+     "securities": 0,
+     "capex": -14104,
+     "interest": 2748
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/VJC/Bao_cao_thuong_nien_nam_2025_.zip",
+    "income": 90,
+    "cash": 90
+   },
+   "industry": "Air Transport",
+   "beta": 0.76,
+   "price": 143900
+  },
+  "VNM": {
+   "bridge": {
+    "cash": {
+     "value": 3612,
+     "page": 7
+    },
+    "deposits": {
+     "value": 22926,
+     "page": 7
+    },
+    "investments": {
+     "value": 1117,
+     "page": 9
+    },
+    "shortDebt": {
+     "value": 8385,
+     "page": 10
+    },
+    "longDebt": {
+     "value": 97,
+     "page": 10
+    },
+    "minority": {
+     "value": 3793,
+     "page": 10
+    }
+   },
+   "shares": {
+    "value": 2089.955,
+    "page": 59
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 61783,
+     "gross": 25590,
+     "selling": 13358,
+     "admin": 1828,
+     "operatingCash": 9686,
+     "securities": 0,
+     "capex": -1742,
+     "interest": 279
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 63646,
+     "gross": 26209,
+     "selling": 13642,
+     "admin": 1904,
+     "operatingCash": 8668,
+     "securities": 0,
+     "capex": -1762,
+     "interest": 326
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 53461,
+     "gross": 22737,
+     "selling": 11714,
+     "admin": 1519,
+     "operatingCash": 7746,
+     "securities": 0,
+     "capex": -1312,
+     "interest": 334
+    }
+   ],
+   "annual": {
+    "url": "https://staticfile.hsx.vn/Uploads/UploadDocuments/2440890/20260227%20-%20VNM%20-%20BCTC%20HOP%20NHAT%202025%20-%20DA%20KIEM%20TOAN.pdf",
+    "income": 10,
+    "cash": 12
+   },
+   "industry": "Food Processing",
+   "beta": 0.47,
+   "price": 54900
+  },
+  "VPL": {
+   "bridge": {
+    "cash": {
+     "value": 834,
+     "page": 5
+    },
+    "deposits": {
+     "value": 23298,
+     "page": 5
+    },
+    "investments": {
+     "value": 9999,
+     "page": 6
+    },
+    "shortDebt": {
+     "value": 3345,
+     "page": 7
+    },
+    "longDebt": {
+     "value": 18774,
+     "page": 7
+    },
+    "minority": {
+     "value": 3,
+     "page": 8
+    }
+   },
+   "shares": {
+    "value": 1877.45,
+    "page": 8
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 14376,
+     "gross": 2863,
+     "selling": 618,
+     "admin": 1664,
+     "operatingCash": 22409,
+     "securities": 0,
+     "capex": -3533,
+     "interest": 1326
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 15539,
+     "gross": 5394,
+     "selling": 527,
+     "admin": 2067,
+     "operatingCash": -1400,
+     "securities": 0,
+     "capex": -1544,
+     "interest": 1221
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 10686,
+     "gross": 3242,
+     "selling": 425,
+     "admin": 1707,
+     "operatingCash": -4207,
+     "securities": 0,
+     "capex": -1527,
+     "interest": 699
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/VPL/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 69,
+    "cash": 69
+   },
+   "industry": "Hotel/Gaming",
+   "beta": 0.88,
+   "price": 93400,
+   "notes": {
+    "shares": "Includes 84.2 million preference shares."
+   }
+  },
+  "VRE": {
+   "bridge": {
+    "cash": {
+     "value": 2775,
+     "page": 6
+    },
+    "deposits": {
+     "value": 2340,
+     "page": 6
+    },
+    "investments": {
+     "value": 0,
+     "page": 6
+    },
+    "shortDebt": {
+     "value": 19,
+     "page": 7
+    },
+    "longDebt": {
+     "value": 6341,
+     "page": 7
+    },
+    "minority": {
+     "value": 0,
+     "page": 7
+    }
+   },
+   "shares": {
+    "value": 2272.318,
+    "page": 33
+   },
+   "periods": [
+    {
+     "period": "FY 2024",
+     "revenue": 8939,
+     "gross": 4755,
+     "selling": 341,
+     "admin": 642,
+     "operatingCash": 758,
+     "securities": 0,
+     "capex": -4192,
+     "interest": 566
+    },
+    {
+     "period": "FY 2025",
+     "revenue": 8837,
+     "gross": 4732,
+     "selling": 271,
+     "admin": 568,
+     "operatingCash": -3262,
+     "securities": 0,
+     "capex": -2686,
+     "interest": 628
+    },
+    {
+     "period": "9M 2026",
+     "revenue": 7041,
+     "gross": 3874,
+     "selling": 158,
+     "admin": 243,
+     "operatingCash": 984,
+     "securities": -2203,
+     "capex": -1636,
+     "interest": 611
+    }
+   ],
+   "annual": {
+    "url": "https://cdn.simplize.vn/simplizevn/report/VRE/Bao_cao_thuong_nien_nam_2025_.pdf",
+    "income": 255,
+    "cash": 256
+   },
+   "industry": "Real Estate (Operations & Services)",
+   "beta": 0.86,
+   "price": 22100,
+   "notes": {
+    "shares": "Excludes 56.5 million treasury shares."
+   }
+  }
+ }
+}
