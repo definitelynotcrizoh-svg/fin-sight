@@ -24,7 +24,7 @@ export const modelStops=()=>[
   {at:'[data-dcf-reset]',title:say('Start again any time','Làm lại bất cứ lúc nào'),
     text:say('This brings back the starting values. How to use, beside it, replays these four stops.','Nút này đưa các số về giá trị ban đầu. Nút Cách dùng bên cạnh sẽ mở lại bốn điểm dừng này.')}
 ];
-let tourBox=null, tourStops=tourSteps, tourAt=0, tourLeaving=()=>{}, tourDone=false, tourMoved=false, tourPlace=null;
+let tourBox=null, tourStops=tourSteps, tourAt=0, tourLeaving=null, tourMoved=false, tourPlace=null;
 export const tourOpen=()=>Boolean(tourBox?.open);
 export function startTour({stops,languages,onLeave}){
   if(tourOpen())return;
@@ -35,21 +35,18 @@ export function startTour({stops,languages,onLeave}){
     document.body.append(tourBox);
     tourBox.addEventListener('click',e=>{
       const move=e.target.closest('[data-tour-go]')?.dataset.tourGo;
-      if(move==='end'){tourDone=tourAt===tourStops().length-1;tourBox.close();}
+      if(move==='end')leaveTour(tourAt===tourStops().length-1);
       else if(move)drawTour(tourAt+Number(move),languages);
     });
     tourBox.addEventListener('keydown',e=>{
       const step={ArrowRight:1,ArrowLeft:-1}[e.key];
       if(step&&tourAt+step>=0&&tourAt+step<tourStops().length){e.preventDefault();drawTour(tourAt+step,languages);}
     });
-    // Escape closes a dialog by itself, so leaving is recorded here for every way out.
-    tourBox.addEventListener('close',()=>{
-      document.documentElement.classList.remove('touring');
-      if(tourPlace!=null)scrollTo({top:tourPlace,behavior:'instant'});
-      tourLeaving(tourDone);
-    });
+    // Escape and the phone's back gesture arrive as cancel. Close is the fallback for anything else.
+    tourBox.addEventListener('cancel',e=>{e.preventDefault();leaveTour();});
+    tourBox.addEventListener('close',()=>{if(!tourOpen())leaveTour();});
   }
-  tourStops=stops;tourLeaving=onLeave;tourDone=false;tourPlace=null;
+  tourStops=stops;tourLeaving=onLeave;tourPlace=null;
   document.documentElement.classList.add('touring');
   tourBox.showModal();
   drawTour(0,languages);
@@ -63,7 +60,17 @@ export function startTour({stops,languages,onLeave}){
   requestAnimationFrame(follow);
 }
 // Used when the page behind has changed, so the reader's old place on it no longer applies.
-export function endTour(){if(tourOpen()){tourPlace=null;tourBox.close();}}
+export function endTour(){if(tourOpen()){tourPlace=null;leaveTour();}}
+// The browser announces a closed dialog a moment late. Recording it here keeps the tour from opening
+// again when someone skips it and changes page at once.
+function leaveTour(finished=false){
+  const leaving=tourLeaving;tourLeaving=null;
+  if(tourOpen())tourBox.close();
+  if(!leaving)return;
+  document.documentElement.classList.remove('touring');
+  if(tourPlace!=null)scrollTo({top:tourPlace,behavior:'instant'});
+  leaving(finished);
+}
 // Redraws the current stop after the page behind it changes, for example to the other language.
 export function refreshTour(languages){if(tourOpen())drawTour(tourAt,languages);}
 function drawTour(index,languages){
