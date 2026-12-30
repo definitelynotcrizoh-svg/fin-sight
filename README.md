@@ -48,6 +48,8 @@ The [FireAnt Widget Builder](https://fireant.vn/widgets/builder) supplies the if
 
 [Open the Vinamilk example](https://definitelynotcrizoh-svg.github.io/fin-sight/?v=5#dcf/VNM). Select any of the 15 non-financial issuers in the September snapshot. Banks and securities firms have [their own model](#bank-valuation).
 
+A plain sentence under the total says what has to happen for the value to hold, and it changes with the sliders. Bank pages have one too.
+
 Drag a slider or type in its box. The total stays in view, and **Where the value comes from** shows how each year and the terminal value add up. Select a bar for its calculation.
 
 The tab opens with starting values worked out from each company's own filings. Every value can be changed, and **Reset to filings** brings the starting values back.
@@ -146,6 +148,7 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
 src/banks.js           Model and starting rules for banks and brokers
+src/plain.js           One plain sentence that explains each value
 src/tour.js            Terminal and slider tours: their stops, text and placement
 src/board.js           Rows and export for the Valuations page
 data/financials.json   Sourced historical company data
@@ -157,6 +160,7 @@ bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
+test/plain.test.js     Sentences for all 30 companies and unusual inputs
 test/tour.test.js      Tour stops, languages and page targets
 test/board.test.js     Valuations page rows, order and export
 test/interim.test.js   VN30 membership, period handling, sources and exports

@@ -1,5 +1,6 @@
 import { cashGap, startingPoint } from './valuation.js';
 import { endTour, modelStops, refreshTour, startTour, tourOpen, tourSteps } from './tour.js';
+import { plainBank, plainDCF } from './plain.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
 import { say, tell, when, inVietnamese, setLanguage, languages, words } from './language.js';
@@ -917,6 +918,7 @@ function valuationPanel(){
             <div><small>${say('Value per share · VND','Giá trị mỗi cổ phiếu · đồng')}</small><strong id="dcf-share"></strong><span id="dcf-versus"></span></div></div>
           <div class="dcf-split"><i></i></div>
           <div class="dcf-legend"><span></span><span></span></div></article>
+        <p id="dcf-plain"></p>
         ${start?cautionNote(start):''}
         <article class="value-bridge"><h3>${say(`From company value to share value`,`Từ giá trị doanh nghiệp đến giá trị cổ phiếu`)}</h3>
           <div class="scroll"><table class="stacked"><tbody>
@@ -1045,6 +1047,7 @@ function updateDCF(){
   dcfDrafts.set(company.ticker,inputs);
   const {forecast,enterprise,explicitPV,terminalPV,equity,perShare}=model;
   const weight=100*terminalPV/enterprise;
+  get('#dcf-plain').textContent=plainDCF(tell(company.name),inputs,model);
   const {growths,rows}=sensitivity(inputs);
   const rate=n=>Number(n.toFixed(5)).toLocaleString(inVietnamese()?'vi-VN':'en-US')+'%';
   const peak=Math.max(...forecast.map(r=>r.fcff));
@@ -1152,6 +1155,7 @@ function bankPanel(){
             <div><small>${say('Value per share · VND','Giá trị mỗi cổ phiếu · đồng')}</small><strong id="dcf-share"></strong><span id="dcf-versus"></span></div></div>
           <div class="dcf-split"><i></i></div>
           <div class="dcf-legend"><span></span><span></span></div></article>
+        <p id="dcf-plain"></p>
         ${b.swings?`<p class="scope-note"><b>${say('Rough starting point.','Điểm khởi đầu còn thô.')}</b> ${say(`Return on equity ranged from ${share(b.lowest)} to ${share(b.highest)} since 2024, and the forecast uses the average.`,`ROE dao động từ ${share(b.lowest)} đến ${share(b.highest)} kể từ 2024, dự báo dùng mức bình quân.`)}</p>`:''}
         <article class="price-view"><h3>${say('What the share price assumes','Giá cổ phiếu đang giả định điều gì')}</h3><p id="price-note"></p></article>
         <article class="value-bridge"><h3>${say('From the balance sheet to share value','Từ bảng cân đối đến giá trị cổ phiếu')}</h3>
@@ -1216,6 +1220,7 @@ function updateBank(){
   get('#dcf-error').innerHTML='';live.hidden=false;
   dcfDrafts.set(company.ticker,inputs);
   const {book,cost,laterRoe,shares,price}=inputs, {forecast,explicitPV,laterPV,value,perShare}=model, extra=explicitPV+laterPV;
+  get('#dcf-plain').textContent=plainBank(tell(company.name),inputs,model);
   const total=get('#dcf-value');
   countTotal(total,Number(total.textContent.replace(/[.,]/g,'')||0),value);
   const owned=shares==null?say('Not set','Chưa nhập'):value<0?say('Below zero','Dưới 0'):num(perShare);

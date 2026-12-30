@@ -702,3 +702,6 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 .tour-actions .plain{padding:0 6px;color:var(--dim)}
 .tour-actions .gold{background:var(--gold);color:var(--night);border-color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.tour-card{animation:none}}
+/* The value in one plain sentence. */
+.terminal #dcf-plain{color:var(--ink);margin:18px 0;padding-left:16px;border-left:3px solid var(--gold);font-size:17px;line-height:1.55;max-width:68ch;text-wrap:pretty}
+@media(max-width:980px){.terminal #dcf-plain{order:-1;margin:0;font-size:15.5px}}
