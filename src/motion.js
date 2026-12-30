@@ -308,7 +308,8 @@ function beats(){
       <div class="hero-value"><small>${say(`Enterprise value, VND billion`,`Giá trị doanh nghiệp, tỷ đồng`)}</small><strong id="hero-ev"></strong></div>
       <label class="hero-rate">${say('Cost of capital','Chi phí vốn')} <output id="hero-rate"></output>
         <input id="hero-wacc" type="range" min="8" max="16" step="0.25" value="${start.wacc}" aria-label="${say('Cost of capital in the Vinamilk example','Chi phí vốn trong ví dụ Vinamilk')}"></label>
-      <a class="text-link" data-launch href="#dcf/VNM">${say('Open the full model','Mở mô hình đầy đủ')} ${forward}</a></div>
+      <a class="text-link" data-launch href="#dcf/VNM">${say('Open the full model','Mở mô hình đầy đủ')} ${forward}</a>
+      <a class="text-link" data-launch href="#values">${say('See all 30 valuations','Xem định giá 30 doanh nghiệp')} ${forward}</a></div>
   </div>`;
 }
 

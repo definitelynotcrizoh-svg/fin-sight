@@ -13,6 +13,7 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 - Company dashboard with nine-month earnings, assets and unannualized returns. Banks show net interest income and brokers show operating revenue.
 - Source-linked income statements, balance sheets, cash flows, ratios, segment summaries and custom ratios.
 - Historical ownership, annual meetings, segments, modeling and management targets for FPT, VNM and HPG. Dividend lines appear when captured.
+- A Valuations page with the estimate and share price of all 30 companies, listed A to Z beside the backtest results.
 - Company search with / or Cmd/Ctrl + K, a screener, watchlist and saved notes.
 - Three-year user scenarios, interactive annual charts and links to market and ETF providers.
 - Side-by-side comparisons, sortable by revenue, growth, margin and ROE.
@@ -68,6 +69,10 @@ A note marks companies whose past sales, profit or cash flow swing too much for 
 Select a bank, SSI or TCX and open **Valuation**. The model starts from shareholders' equity and adds the profit it earns above the return shareholders require. It works like the DCF tab: sliders, a value chart, a sensitivity grid, page links and CSV export. **What the share price assumes** shows the later return on equity that would match the price.
 
 All 15 companies go through one set of rules. Most banks come out above their price. In [a backtest](docs/BANKS_BACKTEST.md) of 57 past valuations, companies valued above their price more often beat the VN-Index a year later, but ranking them by equity ÷ price did about as well. See [the bank model](docs/BANKS.md) for the rules, results and limits. Run `node scripts/backtest-banks.mjs` to repeat the test.
+
+## Valuations page
+
+[All 30 companies](https://definitelynotcrizoh-svg.github.io/fin-sight/#values) in one table: estimated value per share, share price and the gap between them. It opens in alphabetical order and shows the backtest results below the table, because a value above the price is not a reason to buy. The values come from the same functions as each company's own tab and always use the starting assumptions. **Export CSV** saves the rows on screen. The code is in `src/board.js`.
 
 ## Opening page
 
@@ -139,6 +144,7 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
 src/banks.js           Model and starting rules for banks and brokers
+src/board.js           Rows and export for the Valuations page
 data/financials.json   Sourced historical company data
 data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
 data/banks.json        Equity, profit, shares and prices for banks and brokers
@@ -148,6 +154,7 @@ bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
+test/board.test.js     Valuations page rows, order and export
 test/interim.test.js   VN30 membership, period handling, sources and exports
 docs/VN30.md           September 2026 source register
 scripts/serve.mjs      Small local development server

@@ -62,7 +62,7 @@ export const words={
   'Beverage (Alcoholic)':'đồ uống có cồn','Real Estate (Development)':'phát triển bất động sản','Air Transport':'hàng không','Hotel/Gaming':'khách sạn & giải trí','Real Estate (Operations & Services)':'vận hành bất động sản',
   'Total Market (without financials)':'toàn thị trường, trừ tài chính',
   // Bank valuation and data/banks.json
-  'Valuation':'Định giá','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
+  'Valuation':'Định giá','Valuations':'Định giá','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
   'Bank (Money Center)':'ngân hàng lớn',
   'Brokerage & Investment Banking':'môi giới & ngân hàng đầu tư',
   'Profit in 2025 included a large one-off gain from selling an investment.':'Lợi nhuận 2025 có một khoản lãi lớn không lặp lại từ bán khoản đầu tư.',

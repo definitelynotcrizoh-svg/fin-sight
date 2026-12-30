@@ -74,3 +74,7 @@ export function assumptions({periods,recentSales,recentGrowth,equity,bridge:bala
       invested,marketCap,beta,equityCost,debtCost,equityShare,months,...bridge}
   };
 }
+
+// Past results give the starting values little to stand on.
+export const cashGap=({inputs,basis})=>Math.abs(basis.actual-inputs.margin)>5;
+export const shakyStart=start=>start.basis.uneven||start.basis.swings||cashGap(start);

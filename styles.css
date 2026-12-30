@@ -661,3 +661,27 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 @media(max-width:600px){#search{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 /* Past valuations: every column fits on a phone. */
 @media(max-width:600px){.dcf-basis .past th,.dcf-basis .past td{white-space:normal;padding-left:6px;padding-right:6px;font-size:13px}.dcf-basis .past{min-width:0;width:100%}.dcf-basis .past td:first-child{white-space:nowrap}}
+/* Valuations: 30 estimates beside their prices. */
+.board td:nth-child(2) strong{font-size:1.12em;color:var(--gold-hi)}
+.board .company-link em{font-style:normal;font-weight:500;color:#cfc7b4}
+.board .company-link u{text-decoration:none;color:#ffa68d}
+.board td:last-child{min-width:150px}
+.board td:last-child span{display:inline-block;min-width:56px}
+.gap-bar{display:inline-block;position:relative;width:96px;height:8px;margin-left:10px;border-radius:4px;background:linear-gradient(90deg,transparent calc(50% - 1px),#8c8880 0 calc(50% + 1px),transparent 0),#2a2519;vertical-align:middle}
+.gap-bar b{position:absolute;top:0;bottom:0;left:50%;border-radius:0 4px 4px 0;background:var(--gold)}
+.gap-bar.under b{left:auto;right:50%;border-radius:4px 0 0 4px;background:#d8d0bd}
+@media(max-width:600px){
+ .board .peers{width:100%;min-width:0}
+ .board .peers td,.board .peers th{padding:9px 6px}
+ .board .peers td:first-child{width:34%}
+ .board .company-link em{display:block;font-size:11px;line-height:1.25}
+ .board td:last-child{min-width:0}
+ .board td:last-child span{display:block;min-width:0}
+ .gap-bar{display:block;width:100%;max-width:74px;height:6px;margin:5px 0 0 auto}
+ .board .toggle{flex-wrap:wrap}
+}
+.board .scroll{max-height:none;overflow:visible}
+.board .peers th:first-child{text-align:left}
+.board .peers th:first-child button{margin:0}
+.board-past{margin-top:34px}
+@media(max-width:600px){.board .cards{display:grid;grid-template-columns:1fr}}

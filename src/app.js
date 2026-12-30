@@ -1,4 +1,5 @@
-import { startingPoint } from './valuation.js';
+import { cashGap, startingPoint } from './valuation.js';
+import { boardCSV, sortBoard, valuationBoard } from './board.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
 import { say, tell, when, inVietnamese, setLanguage, languages, words } from './language.js';
 import { discountedCashFlow, sensitivity, valuationCSV, BALANCES, INCOME, CASH, SNAPSHOT, interimRows, interimCSV, analyze, annualRows, growth, ratio, scenario, toCSV, validateDataset } from './finance.js';
@@ -39,14 +40,14 @@ const statements = {
   'Segments & KPIs':'', 'Custom Metrics':''
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',value:'Valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
-const side = {market:'Markets',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
+const side = {market:'Markets',values:'Valuations',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
   charts:'M3 3v18h18 M6 15l5-6 4 3 6-8',compare:'M4 20V9h4v11z M10 20V3h4v17z M16 20V6h4v14z',
   screener:'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11M9 4v4h4V4zM15 10v4h4v-4zM6 16v4h4v-4z',
   watchlist:'M5 3h14v18l-7-5-7 5z',calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h1m4 0h1',
-  market:'M2 12h5l3-8 4 16 3-8h5',sources:'M4 5Q12 0 20 5V19Q12 24 4 19zM4 5Q12 10 20 5M4 12Q12 17 20 12',
+  market:'M2 12h5l3-8 4 16 3-8h5',values:'M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',sources:'M4 5Q12 0 20 5V19Q12 24 4 19zM4 5Q12 10 20 5M4 12Q12 17 20 12',
   methodology:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
   search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',notes:'M13 5H4v15h15v-9M9 15l1-4 9-9 3 3-9 9z',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
@@ -160,7 +161,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${say(`${interim()?'Q3 2026':'FY'+r.year} filings`,`Tài liệu ${when(interim()?'Q3 2026':'FY'+r.year).toLowerCase()}`)} &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="${say('Company research','Phân tích doanh nghiệp')}">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${tell(t)}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a> ${say('Educational use only','Chỉ dùng để học tập')}</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a> ${say('Educational use only','Chỉ dùng để học tập')}</footer>
     </main></div>`;
 }
 // Each language names itself, so it can be found from either side.
@@ -444,7 +445,7 @@ function marketUpdates(){
 }
 
 function content() {
-  if(!isBuiltIn() && ['news','calendar','ownership','estimates'].includes(view)) return heading('Imported dataset')+`<p>${say('Supplemental research is only available with the bundled companies.','Phần nghiên cứu bổ sung chỉ có cho các doanh nghiệp kèm sẵn.')}</p>`+documents();
+  if(!isBuiltIn() && ['news','calendar','ownership','estimates','values'].includes(view)) return heading('Imported dataset')+`<p>${say('Supplemental research is only available with the bundled companies.','Phần nghiên cứu bổ sung chỉ có cho các doanh nghiệp kèm sẵn.')}</p>`+documents();
   switch(view) {
     case 'updates':return marketUpdates();
     case 'financials':return statementsPanel();
@@ -464,6 +465,7 @@ function content() {
       <div class="tools"><button class="gold" data-save>${say('Save notes','Lưu ghi chú')}</button><button data-text>${say('Download notes','Tải ghi chú')}</button></div>${documents()}`;
     case 'dcf':return valuationPanel();
     case 'value':return bankPanel();
+    case 'values':return boardPanel();
     case 'modeling':return projection();
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+`<p>${say('Cash paid is shown as an outflow. Figures are totals for the reporting entity.','Tiền đã trả là dòng tiền ra. Số liệu là tổng của đơn vị báo cáo.')}</p>`;
       return heading('Dividends and distributions')+`<p>${say(`Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.`,`Dòng tiền tài chính hợp nhất, gồm cả phần chia cho cổ đông không kiểm soát. Số âm là tiền ra. Đây là tổng của cả tập đoàn, đơn vị ${unitLabel()}.`)}</p>`+
@@ -530,7 +532,7 @@ function render() {
   rememberNav();
   stopMotion=()=>{};
   root.innerHTML=view==='home'?landing():shell();
-  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view])+' · '+company.ticker)+' | FinSight';
+  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view])+(view==='values'?'':' · '+company.ticker))+' | FinSight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   updateValuation();
   if(view==='modeling') project();
@@ -658,7 +660,13 @@ document.addEventListener('click',e=>{
     else{const grid=sensitivity(draft);set('wacc',grid.rows[i].wacc);set('terminal',grid.growths[j]);}
     return updateValuation();
   }
+  if(d.boardGroup){boardGroup=d.boardGroup;render();return root.querySelector(`[data-board-group="${boardGroup}"]`)?.focus({preventScroll:true});}
+  if(d.boardSort){
+    boardUp=d.boardSort===boardKey?!boardUp:d.boardSort==='ticker';boardKey=d.boardSort;
+    render();return root.querySelector(`[data-board-sort="${boardKey}"]`)?.focus({preventScroll:true});
+  }
   if('export'in d) {
+    if(view==='values'&&isBuiltIn())return download('valuations.csv',boardCSV(boardRows(),packagedValuation.priceDate),'text/csv;charset=utf-8');
     if(['dcf','value'].includes(view)){
       if(document.querySelector('#dcf-result [role=alert]'))return notify(say('Check the valuation inputs before exporting.','Kiểm tra lại số liệu định giá trước khi xuất.'));
       if(view==='value')return download(company.ticker+'-valuation.csv',bankCSV(company,dcfDrafts.get(company.ticker),bankRow(company)),'text/csv;charset=utf-8');
@@ -863,7 +871,7 @@ function valuationPanel(){
   const line=(sign,label,key,keys)=>`<tr><td><i>${sign}</i>${label}</td><td>${box(key,label)}</td><td>${pages(keys)}</td></tr>`;
   return `<div class="dcf">
     ${heading('Discounted cash flow',select('dcf-company',valued(),company.ticker,'Valuation company')+`<button data-dcf-reset>${row?say('Reset to filings','Đặt lại theo báo cáo'):say('Reset to example','Đặt lại ví dụ')}</button>`)}
-    <p>${say(`30 Sep 2026 · VND billion · Non-financial companies`,`30/9/2026 · tỷ đồng · Doanh nghiệp phi tài chính`)}</p>
+    <p>${say(`30 Sep 2026 · VND billion · Non-financial companies`,`30/9/2026 · tỷ đồng · Doanh nghiệp phi tài chính`)}${allValues()}</p>
     <div class="dcf-layout"><article class="dcf-inputs">
       <h3>${say('Assumptions','Giả định')}</h3>
       <p class="hint">${row?say(`Worked out from ${escapeHTML(company.name)}’s filings. Change any of them.`,`Tính từ báo cáo của ${escapeHTML(tell(company.name))}. Bạn có thể thay đổi từng mục.`):say('Example rates. Replace them with your own.','Tỷ lệ ví dụ. Hãy thay bằng số của bạn.')}</p>
@@ -917,7 +925,7 @@ function cautionNote({inputs,basis:b}){
   const reasons=[];
   if(b.uneven)reasons.push(say(`Sales in the last 12 months were ${num(b.recentSales/b.averageSales,1)} times the average year, so year 1 starts from the average.`,`Doanh thu 12 tháng qua gấp ${num(b.recentSales/b.averageSales,1)} lần năm bình quân, nên năm 1 tính từ mức bình quân.`));
   if(b.swings)reasons.push(say(`Operating margin ranged from ${share(b.lowest)} to ${share(b.highest)}, and the forecast uses the average.`,`Biên lợi nhuận kinh doanh dao động từ ${share(b.lowest)} đến ${share(b.highest)}, dự báo dùng mức bình quân.`));
-  if(Math.abs(b.actual-inputs.margin)>5)reasons.push(say(`Cash flow statements show a margin of ${share(b.actual)} for the months used here, compared with ${share(inputs.margin)} in this forecast.`,`Báo cáo lưu chuyển tiền tệ cho biên dòng tiền ${share(b.actual)} trong các tháng này, so với ${share(inputs.margin)} trong dự báo.`));
+  if(cashGap({inputs,basis:b}))reasons.push(say(`Cash flow statements show a margin of ${share(b.actual)} for the months used here, compared with ${share(inputs.margin)} in this forecast.`,`Báo cáo lưu chuyển tiền tệ cho biên dòng tiền ${share(b.actual)} trong các tháng này, so với ${share(inputs.margin)} trong dự báo.`));
   return reasons.length?`<p class="scope-note"><b>${say(`Rough starting point.`,`Điểm khởi đầu còn thô.`)}</b> ${reasons.join(' ')}</p>`:'';
 }
 function basisTables({row,inputs,basis}){
@@ -1057,6 +1065,33 @@ function updateDCF(){
       ${v==null?'—':`<button data-cell="${i},${j}" title="WACC ${rate(wacc)} · ${say('terminal growth','tăng trưởng về sau')} ${rate(growths[j])}" style="background:rgba(${v>=enterprise?'255,212,42':'243,237,223'},${Math.min(.5,.06+Math.abs(v/enterprise-1)*.8)})">${perShare==null?num(v):v<inputs.claims?say('Below 0','Dưới 0'):num((v-inputs.claims)*1000/inputs.shares)}</button>`}</td>`)}</tr>`)}</tbody></table></div>
     <p class="hint">${say(`Gold cells are above your estimate and grey cells are below it. Select a cell to try its rates. The outlined cell uses your inputs. A dash marks an invalid combination. Export CSV saves this model and grid.`,`Ô vàng cao hơn ước tính của bạn, ô xám thấp hơn. Chọn một ô để thử tỷ lệ đó. Ô có viền dùng số bạn nhập. Dấu gạch ngang là kết hợp không hợp lệ. Xuất CSV lưu cả mô hình và bảng này.`)}</p>`;
 }
+const allValues=()=>isBuiltIn()?` · <a href="#values">${say('See all 30 companies','Xem cả 30 doanh nghiệp')} →</a>`:'';
+// The Valuations page: every company's starting estimate beside its price.
+let boardKey='ticker', boardUp=true, boardGroup='all';
+const boardRows=()=>sortBoard(valuationBoard(data.companies,packagedValuation,packagedBanks).filter(r=>boardGroup==='all'||r.model===boardGroup),boardKey,boardUp);
+function boardPanel(){
+  const all=valuationBoard(data.companies,packagedValuation,packagedBanks), rows=boardRows();
+  const count=test=>all.filter(test).length, above=count(r=>r.gap>0), below=count(r=>r.gap!=null&&r.gap<=0), none=count(r=>r.gap==null);
+  const head=(key,label)=>`<th aria-sort="${key!==boardKey?'none':boardUp?'ascending':'descending'}"><button class="plain" data-board-sort="${key}">${label} ${key===boardKey?boardUp?'↑':'↓':'↕'}</button></th>`;
+  const group=(key,label)=>`<button data-board-group="${key}" class="${key===boardGroup?'on':''}" aria-pressed="${key===boardGroup}">${label}</button>`;
+  // The bar runs from a quarter of the price to four times the price, with the price in the middle.
+  const bar=r=>{const reach=Math.min(50,25*Math.abs(Math.log2(r.value/r.price)));return `<i class="gap-bar ${r.gap<0?'under':''}" aria-hidden="true"><b style="width:${reach.toFixed(1)}%"></b></i>`;};
+  const kind=r=>r.model==='dcf'?say('Cash flow','Dòng tiền'):say('Equity','Vốn chủ');
+  const past=(title,r,extra)=>`<article><h3>${title}</h3><p>${say(`Across ${r.valuations} past valuations, the typical value was ${r.miss}% away from the price. When it was above the price, ${r.aboveBeat} of ${r.above} beat the VN-Index a year later.`,`Trong ${r.valuations} lần định giá quá khứ, giá trị thường lệch ${r.miss}% so với giá. Khi cao hơn giá, ${r.aboveBeat} trong ${r.above} lần vượt VN-Index sau một năm.`)} ${extra}</p></article>`;
+  return `<div class="board">${heading(say('VN30 valuations','Định giá VN30'),`<span class="toggle" role="group" aria-label="${say('Company type','Loại doanh nghiệp')}">${group('all',say('All','Tất cả'))}${group('dcf',say('Non-financial','Phi tài chính'))}${group('equity',say('Banks & brokers','Ngân hàng & chứng khoán'))}</span>`)}
+    <p>${say('What each share would be worth if FinSight’s assumptions held, beside its price. Select a company to see the assumptions and change them.','Mỗi cổ phiếu đáng giá bao nhiêu nếu các giả định của FinSight đúng, đặt cạnh giá thị trường. Chọn một doanh nghiệp để xem và thay đổi giả định.')}</p>
+    <p class="scope-note"><b>${say('An estimate above the price does not mean a share is cheap.','Ước tính cao hơn giá không có nghĩa là cổ phiếu rẻ.')}</b> ${say('One set of rules cannot see everything about 30 companies, and past tests of these rules had mixed results.','Một bộ quy tắc không thể thấy hết mọi điều về 30 doanh nghiệp, và các phép thử trên quá khứ cho kết quả lẫn lộn.')}</p>
+    <p class="hint">${say(`September 2026 filings · Prices on ${priceDay()} · VND per share · ${above} above the price, ${below} at or below it, ${none} without a value`,`Báo cáo tháng 9/2026 · Giá ngày ${priceDay()} · đồng mỗi cổ phiếu · ${above} mã cao hơn giá, ${below} mã bằng hoặc thấp hơn, ${none} mã không ra giá trị`)}</p>
+    <div class="scroll"><table class="peers"><thead><tr>${head('ticker',say('Company','Doanh nghiệp'))}${head('value',say('Estimate','Ước tính'))}${head('price',say('Price','Giá'))}${head('gap',say('Gap','Chênh lệch'))}</tr></thead><tbody>
+    ${join(rows,r=>`<tr><td><a class="company-link" href="#${r.model==='dcf'?'dcf':'value'}/${r.ticker}">${logo(r.company)}<span><b>${r.ticker}</b> <em>${escapeHTML(tell(r.company.name))}</em><small>${kind(r)}${r.rough?` · <u>${say('Rough','Còn thô')}</u>`:''}</small></span></a></td>
+      <td>${r.value==null?say('Below zero','Dưới 0'):`<strong>${num(r.value)}</strong>`}</td><td>${num(r.price)}</td><td>${r.gap==null?'—':`<span>${r.gap>0?'+':''}${num(r.gap)}%</span>${bar(r)}`}</td></tr>`)}
+    </tbody></table></div>
+    <p class="hint">${say('Cash flow: a discounted cash flow model. Equity: shareholders’ equity plus the profit it earns above the required return, used for banks and brokers. Rough: past results give the assumptions little to stand on. Below zero: debt and minority interests are larger than the estimated business. Changes you make on a company’s page do not alter this table.','Dòng tiền: mô hình chiết khấu dòng tiền. Vốn chủ: vốn chủ sở hữu cộng phần lợi nhuận vượt mức yêu cầu, dùng cho ngân hàng và công ty chứng khoán. Còn thô: kết quả quá khứ chưa đủ chắc để làm cơ sở cho giả định. Dưới 0: nợ vay và phần của cổ đông không kiểm soát lớn hơn giá trị kinh doanh ước tính. Thay đổi bạn nhập ở trang từng doanh nghiệp không làm đổi bảng này.')}</p>
+    <h2 class="board-past">${say('How these rules did before','Bộ quy tắc này từng cho kết quả ra sao')}</h2>
+    <div class="cards">${past(say('Non-financial companies','Doanh nghiệp phi tài chính'),packagedRecord,say('That is too few to trust.','Như vậy là quá ít để tin cậy.'))}
+      ${past(say('Banks and brokers','Ngân hàng và chứng khoán'),packagedBankRecord,say('Simply ranking them by equity ÷ price did about as well.','Chỉ xếp hạng theo vốn chủ sở hữu ÷ giá cũng cho kết quả tương đương.'))}</div>
+  </div>`;
+}
 // Banks and securities firms: the Valuation tab. The model is in src/banks.js.
 const bankRow=c=>isBuiltIn()?packagedBanks.companies[c.ticker]:null;
 const bankBasis=c=>{const row=bankRow(c);return {row,...bankStart(row,packagedValuation.market)};};
@@ -1071,7 +1106,7 @@ function bankPanel(){
   const fixed=(sign,label,value,source)=>`<tr><td><i>${sign}</i>${label}</td><td>${num(Math.abs(value))}</td><td>${source}</td></tr>`;
   return `<div class="dcf">
     ${heading(broker?'Securities firm valuation':'Bank valuation',select('dcf-company',valued(),company.ticker,'Valuation company')+`<button data-dcf-reset>${say('Reset to filings','Đặt lại theo báo cáo')}</button>`)}
-    <p>${say('30 Sep 2026 · VND billion · Equity plus the profit it earns above the required return','30/9/2026 · tỷ đồng · Vốn chủ sở hữu cộng phần lợi nhuận vượt mức yêu cầu')}</p>
+    <p>${say('30 Sep 2026 · VND billion · Equity plus the profit it earns above the required return','30/9/2026 · tỷ đồng · Vốn chủ sở hữu cộng phần lợi nhuận vượt mức yêu cầu')}${allValues()}</p>
     <div class="dcf-layout"><article class="dcf-inputs">
       <h3>${say('Assumptions','Giả định')}</h3>
       <p class="hint">${say(`Worked out from ${escapeHTML(company.name)}’s filings. Change any of them.`,`Tính từ báo cáo của ${escapeHTML(tell(company.name))}. Bạn có thể thay đổi từng mục.`)}</p>
