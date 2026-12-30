@@ -33,7 +33,7 @@ The rules were written on 30 December 2026 before any value was worked out. Two 
 | ACB | 18.8% | 14.9% | 8% | 11% | 31,502 | 19,000 | 66% | 1.76 | 1.06 |
 | BID | 18.3% | 14.7% | 9% | 11% | 37,379 | 23,050 | 62% | 1.74 | 1.07 |
 | CTG | 20.2% | 15.6% | 9% | 11% | 51,093 | 27,850 | 83% | 1.92 | 1.05 |
-| HDB | 24.1% | 17.6% | 9% | 11% | 32,021 | 20,250 | 58% | 2.32 | 1.47 |
+| HDB | 23.9% | 17.4% | 9% | 11% | 31,586 | 20,250 | 56% | 2.29 | 1.47 |
 | LPB | 25.1% | 18.1% | 3.5% | 11% | 34,008 | 31,550 | 8% | 2.18 | 2.02 |
 | MBB | 21.4% | 16.2% | 9% | 11% | 31,877 | 16,950 | 88% | 2.05 | 1.09 |
 | SHB | 18.6% | 14.8% | 9% | 11% | 28,417 | 9,320 | 205% | 1.76 | 0.58 |
@@ -48,9 +48,11 @@ The rules were written on 30 December 2026 before any value was worked out. Two 
 
 Most banks come out above their price, and SHB at three times its price. This does not show that they are cheap. The rules were left alone after these results.
 
+HDB was 32,021 at first. The backtest showed that December 2023 equity for HDB and TCB had minority interests taken off twice, and both were corrected.
+
 ## Limits
 
-- The rules have not been tested on past filings. The DCF rules were, and a value above the price did not reliably lead to a better return.
+- [The backtest](BANKS_BACKTEST.md) covers only four dates, and equity ÷ price did about as well as the model.
 - Reported profit and equity are taken as they are. The model does not study bad loans, provisions, capital ratios or cross-holdings.
 - Every bank has the same required return, although their risks differ.
 - US betas may understate the risk of Vietnamese banks. One point more on the required return lowers most values by 10% to 15%.

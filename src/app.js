@@ -953,16 +953,29 @@ function basisTables({row,inputs,basis}){
 }
 // The same rules run on older filings. Built by scripts/backtest.mjs.
 function pastResults(){
-  const record=packagedRecord, rows=record.companies[company.ticker]??[];
+  const record=packagedRecord;
+  return pastSection(record,`<p>${say(`Across ${record.valuations} past valuations of these 15 companies, the typical value was ${record.miss}% away from the price that day, and ${record.close} came close. A value above the price did not reliably lead to a better result: ${record.aboveBeat} of ${record.above} beat the VN-Index a year later.`,
+      `Trong ${record.valuations} lần định giá quá khứ của 15 doanh nghiệp này, giá trị thường lệch ${record.miss}% so với giá ngày đó, và ${record.close} lần cho kết quả gần giá. Giá trị cao hơn giá không đồng nghĩa với kết quả tốt hơn: chỉ ${record.aboveBeat} trong ${record.above} lần vượt VN-Index sau một năm.`)}</p>`,
+    `<p class="hint">${say('Each value uses only annual figures published by that date. Prices are from CafeF, and changes are adjusted for dividends and share issues. “Close” means neither figure is more than 1.5 times the other. The sample is small and covers only companies that are in the VN30 today.','Mỗi giá trị chỉ dùng số liệu năm đã công bố trước ngày đó. Giá lấy từ CafeF, mức thay đổi đã điều chỉnh cổ tức và phát hành cổ phiếu. “Gần giá” nghĩa là số lớn không quá 1,5 lần số nhỏ. Mẫu còn nhỏ và chỉ gồm các doanh nghiệp đang thuộc VN30.')}</p>`);
+}
+function pastBankResults(){
+  const record=packagedBankRecord;
+  return pastSection(record,`<p>${say(`Across ${record.valuations} past valuations of these 13 banks and two securities firms, the typical value was ${record.miss}% away from the price that day, and ${record.close} came close. When the value was above the price, ${record.aboveBeat} of ${record.above} beat the VN-Index a year later. When it was not, ${record.belowBeat} of ${record.below} did.`,
+      `Trong ${record.valuations} lần định giá quá khứ của 13 ngân hàng và hai công ty chứng khoán này, giá trị thường lệch ${record.miss}% so với giá ngày đó, và ${record.close} lần cho kết quả gần giá. Khi giá trị cao hơn giá, ${record.aboveBeat} trong ${record.above} lần vượt VN-Index sau một năm. Khi không cao hơn, con số là ${record.belowBeat} trong ${record.below}.`)}</p>
+    <p>${say('That is not proof the model works. Simply ranking the same shares by equity ÷ price did about as well, and the test covers only three one-year periods.','Điều này chưa chứng minh mô hình hiệu quả. Chỉ xếp hạng các cổ phiếu này theo vốn chủ sở hữu ÷ giá cũng cho kết quả tương đương, và phép thử mới có ba giai đoạn một năm.')}</p>`,
+    `<p class="hint">${say('Each value uses only annual figures for years that had ended by that date. Changes are adjusted for dividends and share issues. “Close” means neither figure is more than 1.5 times the other. Prices are from CafeF and VNDirect. Only companies that are in the VN30 today are covered.','Mỗi giá trị chỉ dùng số liệu của các năm đã kết thúc trước ngày đó. Mức thay đổi đã điều chỉnh cổ tức và phát hành cổ phiếu. “Gần giá” nghĩa là số lớn không quá 1,5 lần số nhỏ. Giá lấy từ CafeF và VNDirect. Mẫu chỉ gồm các doanh nghiệp đang thuộc VN30.')}</p>`);
+}
+// Past values of the open company, between an introduction and a note on the method.
+function pastSection(record,intro,note){
+  const rows=record.companies[company.ticker]??[];
   if(!rows.length)return '';
   const day=text=>new Date(text+'T00:00:00').toLocaleDateString(say('en-GB','vi-VN'),{day:'numeric',month:say('short','numeric'),year:'numeric'});
   const change=v=>(v>0?'+':'')+num(v)+'%';
   return `<section class="dcf-basis"><h3>${say('How the rules did on past filings','Bộ quy tắc này từng cho kết quả ra sao')}</h3>
-    <p>${say(`Across ${record.valuations} past valuations of these 15 companies, the typical value was ${record.miss}% away from the price that day, and ${record.close} came close. A value above the price did not reliably lead to a better result: ${record.aboveBeat} of ${record.above} beat the VN-Index a year later.`,
-      `Trong ${record.valuations} lần định giá quá khứ của 15 doanh nghiệp này, giá trị thường lệch ${record.miss}% so với giá ngày đó, và ${record.close} lần cho kết quả gần giá. Giá trị cao hơn giá không đồng nghĩa với kết quả tốt hơn: chỉ ${record.aboveBeat} trong ${record.above} lần vượt VN-Index sau một năm.`)}</p>
-    <div class="scroll"><table><thead><tr><th>${say('Date','Ngày')}</th><th>${say('Value · VND','Giá trị · đồng')}</th><th>${say('Price · VND','Giá · đồng')}</th><th>${say('Change to','Thay đổi đến')} ${day(record.end)}</th><th>VN-Index</th></tr></thead>
+    ${intro}
+    <div class="scroll"><table class="past"><thead><tr><th>${say('Date','Ngày')}</th><th>${say('Value · VND','Giá trị · đồng')}</th><th>${say('Price · VND','Giá · đồng')}</th><th>${say('Change to','Thay đổi đến')} ${day(record.end)}</th><th>VN-Index</th></tr></thead>
       <tbody>${join(rows,r=>`<tr><td>${day(r.date)}</td><td>${r.value==null?say('Below zero','Dưới 0'):num(r.value)}</td><td>${num(r.price)}</td><td>${change(r.change)}</td><td>${change(r.index)}</td></tr>`)}</tbody></table></div>
-    <p class="hint">${say('Each value uses only annual figures published by that date. Prices are from CafeF, and changes are adjusted for dividends and share issues. “Close” means neither figure is more than 1.5 times the other. The sample is small and covers only companies that are in the VN30 today.','Mỗi giá trị chỉ dùng số liệu năm đã công bố trước ngày đó. Giá lấy từ CafeF, mức thay đổi đã điều chỉnh cổ tức và phát hành cổ phiếu. “Gần giá” nghĩa là số lớn không quá 1,5 lần số nhỏ. Mẫu còn nhỏ và chỉ gồm các doanh nghiệp đang thuộc VN30.')}</p></section>`;
+    ${note}</section>`;
 }
 const stepHelp=()=>say('Each bar starts where the previous one ends. Select a bar for its calculation.','Mỗi cột bắt đầu từ chỗ cột trước kết thúc. Chọn một cột để xem cách tính.');
 let stepNotes=[], spokenTimer;
@@ -1127,10 +1140,10 @@ function bankSources({row,inputs,basis:b}){
       <tbody>${join(rules,([label,value,how])=>`<tr><td>${label}</td><td>${value}</td><td>${how}</td></tr>`)}</tbody></table></div>
     <div class="scroll"><table><thead><tr><th>${say('VND billion','Tỷ đồng')}</th>${join(row.profits,p=>`<th>${when(p.period)}</th>`)}</tr></thead>
       <tbody>${join(figures,([label,draw])=>`<tr><td>${label}</td>${row.profits.map((p,i)=>`<td>${draw(p,i)}</td>`).join('')}</tr>`)}</tbody></table></div>
-    <p class="hint">${say('These rules have not been tested on past filings, unlike the DCF rules. Profit is before the bonus and welfare fund, which Vietnamese companies set aside from it. Profit since September 2026 is not included.','Khác với bộ quy tắc DCF, bộ quy tắc này chưa được kiểm tra trên báo cáo quá khứ. Lợi nhuận chưa trừ quỹ khen thưởng, phúc lợi. Lợi nhuận sau tháng 9/2026 chưa được tính.')}</p>
+    <p class="hint">${say('Profit is before the bonus and welfare fund, which Vietnamese companies set aside from it. Profit since September 2026 is not included.','Lợi nhuận chưa trừ quỹ khen thưởng, phúc lợi. Lợi nhuận sau tháng 9/2026 chưa được tính.')}</p>
     <p class="hint">${external(pageURL(company,'netProfit'),say('9M 2026 filing, p. ','Báo cáo 9T 2026, tr. ')+company.interim.lines.netProfit.page)} ${external('https://cafef.vn/',say('2023–2025 figures, CafeF','Số liệu 2023–2025, CafeF'))}
       ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/ctryprem.html',say('Market premium, Damodaran, Jan 2026','Phần bù rủi ro, Damodaran, 1/2026'))} ${external('https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/Betas.html',say('Industry risk, ','Rủi ro ngành: ')+tell(row.industry))}
-      ${external('https://thoibaotaichinhvietnam.vn/thi-truong-trai-phieu-chinh-phu-duy-tri-suc-hut-o-ky-han-10-nam-208122.html',say('10-year bond auction, Dec 2026','Đấu thầu trái phiếu 10 năm, 12/2026'))}</p></section>`;
+      ${external('https://thoibaotaichinhvietnam.vn/thi-truong-trai-phieu-chinh-phu-duy-tri-suc-hut-o-ky-han-10-nam-208122.html',say('10-year bond auction, Dec 2026','Đấu thầu trái phiếu 10 năm, 12/2026'))}</p></section>${pastBankResults()}`;
 }
 function updateBank(){
   const inputs=readInputs(), get=s=>document.querySelector(s), live=get('#dcf-live');

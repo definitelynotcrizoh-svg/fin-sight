@@ -95,6 +95,8 @@ Signed outflows are negative. Vinamilk reports two code 36 lines for 2023 and 20
 
 `data/banks.json` feeds the Valuation tab for 13 banks and two securities firms. Amounts are in VND billion, shares in millions and prices in VND. September 2026 equity, minority interests and nine-month profit were read from the filing pages. Profit belongs to shareholders of the parent, after minority interests. The rules and results are in [the bank model](BANKS.md).
 
+`data/bank-backtest.json` holds the past inputs for [the bank backtest](BANKS_BACKTEST.md), in the same units. `node scripts/backtest-banks.mjs --save` turns it into `data/bank-record.json`, which the Valuation tab shows.
+
 | Company | Equity Sep 2026 | Minority interests | Changes since | Profit 2024 / 2025 / 9M 2026 | Shareholders' equity Dec 2023 / 2024 / 2025 | Shares | Price | Filing |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | ACB | 104,013 | 0 | 0 | 16,790 / 15,625 / 13,312 | 70,956 / 83,462 / 94,520 | 5,804.422 | 19,000 | [Q3 2026](https://staticfile.hsx.vn/Uploads/UploadDocuments/2508608/20261027%20-%20ACB%20-%20BCTC%20hop%20nhat%20Quy%203%20nam%202026.pdf), p. 4 and 6 |

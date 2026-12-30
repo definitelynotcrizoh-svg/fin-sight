@@ -659,3 +659,5 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 .languages button[aria-pressed=true]:focus-visible{outline-color:#14120e}
 @media(pointer:coarse){.languages button,.home .languages button{min-height:44px;min-width:42px}}
 @media(max-width:600px){#search{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+/* Past valuations: every column fits on a phone. */
+@media(max-width:600px){.dcf-basis .past th,.dcf-basis .past td{white-space:normal;padding-left:6px;padding-right:6px;font-size:13px}.dcf-basis .past{min-width:0;width:100%}.dcf-basis .past td:first-child{white-space:nowrap}}

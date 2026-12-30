@@ -6,21 +6,24 @@ import { csvCell } from './finance.js';
 const keepWithin=(value,low,high)=>Math.min(high,Math.max(low,value));
 const nearest=(value,step)=>Number((Math.round(value/step)*step).toFixed(6));
 const sumOf=rows=>rows.reduce((sum,row)=>sum+row.value,0);
+const monthsOf=period=>period.period.startsWith('9M')?9:12;
 
 // The rules were written down before any result was compared with a share price.
+// scripts/backtest-banks.mjs runs the same function on past years.
 export function bankStart(row,market){
   const filed=row.equity.value-row.minority.value, since=sumOf(row.since??[]);
+  const lengths=row.profits.map(monthsOf), months=lengths.reduce((a,b)=>a+b,0);
   // Return on equity: 33 months of profit as a yearly rate, over the average of four balance sheets.
-  const profit=sumOf(row.profits)/33*12, averageBook=sumOf(row.books)/row.books.length;
+  const profit=sumOf(row.profits)/months*12, averageBook=sumOf(row.books)/row.books.length;
   const pastRoe=profit/averageBook*100;
   const cost=market.governmentYield+(1/3+row.beta*2/3)*market.equityPremium;
   const roe=nearest(pastRoe,.1), equityCost=nearest(cost,.5);
   // Extra profit attracts competition, so half of it is assumed to be gone after year 5.
   const laterRoe=nearest((roe+equityCost)/2,.1);
-  const recentGrowth=((filed/row.books[1].value)**(12/21)-1)*100;
+  const recentGrowth=((filed/row.books[1].value)**(12/(months-lengths[0]))-1)*100;
   const growthRate=Math.min(nearest((keepWithin(recentGrowth,market.longRunGrowth,15)+market.longRunGrowth)/2,.5),roe);
   // Each period on its own, to show how steady the return has been.
-  const yearly=row.profits.map((p,i)=>p.value*(i===2?12/9:1)/((row.books[i].value+row.books[i+1].value)/2)*100);
+  const yearly=row.profits.map((p,i)=>p.value*12/lengths[i]/((row.books[i].value+row.books[i+1].value)/2)*100);
   const lowest=Math.min(...yearly), highest=Math.max(...yearly);
   return {
     inputs:{book:filed+since,roe,laterRoe,growthRate,cost:equityCost,terminal:market.longRunGrowth,shares:row.shares,price:row.price},

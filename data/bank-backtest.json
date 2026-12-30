@@ -1,0 +1,1647 @@
+{
+ "note": "Inputs for scripts/backtest-banks.mjs. VND billion, shares in millions, prices in VND. Profit and equity belong to parent shareholders. See docs/BANKS.md for sources.",
+ "dates": {
+  "2023": {
+   "date": "2023-04-17",
+   "governmentYield": 3.28,
+   "equityPremium": 11.13,
+   "index": 1053.81
+  },
+  "2024": {
+   "date": "2024-04-15",
+   "governmentYield": 2.42,
+   "equityPremium": 9.0,
+   "index": 1216.61
+  },
+  "2025": {
+   "date": "2025-04-15",
+   "governmentYield": 2.96,
+   "equityPremium": 8.35,
+   "index": 1227.79
+  },
+  "2026": {
+   "date": "2026-04-15",
+   "governmentYield": 4.13,
+   "equityPremium": 8.13,
+   "index": 1800.65
+  }
+ },
+ "end": "2026-12-29",
+ "indexEnd": 1571.66,
+ "companies": {
+  "ACB": {
+   "adjustedEnd": 19,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 7683
+      },
+      {
+       "period": "FY 2021",
+       "value": 9603
+      },
+      {
+       "period": "FY 2022",
+       "value": 13688
+      }
+     ],
+     "books": [
+      27765,
+      35448,
+      44901,
+      58439
+     ],
+     "since": 0,
+     "shares": 3377.4,
+     "beta": 1.08,
+     "price": 25000,
+     "adjusted": 12.63
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 9603
+      },
+      {
+       "period": "FY 2022",
+       "value": 13688
+      },
+      {
+       "period": "FY 2023",
+       "value": 16045
+      }
+     ],
+     "books": [
+      35448,
+      44901,
+      58439,
+      70956
+     ],
+     "since": 0,
+     "shares": 3884.1,
+     "beta": 1.06,
+     "price": 26850,
+     "adjusted": 16.24
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 13688
+      },
+      {
+       "period": "FY 2023",
+       "value": 16045
+      },
+      {
+       "period": "FY 2024",
+       "value": 16790
+      }
+     ],
+     "books": [
+      44901,
+      58439,
+      70956,
+      83462
+     ],
+     "since": 0,
+     "shares": 4466.7,
+     "beta": 0.88,
+     "price": 24100,
+     "adjusted": 17.35
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 16045
+      },
+      {
+       "period": "FY 2024",
+       "value": 16790
+      },
+      {
+       "period": "FY 2025",
+       "value": 15625
+      }
+     ],
+     "books": [
+      58439,
+      70956,
+      83462,
+      94520
+     ],
+     "since": 0,
+     "shares": 5136.7,
+     "beta": 0.76,
+     "price": 23800,
+     "adjusted": 20.51
+    }
+   }
+  },
+  "BID": {
+   "adjustedEnd": 23.05,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 6997
+      },
+      {
+       "period": "FY 2021",
+       "value": 10540
+      },
+      {
+       "period": "FY 2022",
+       "value": 18159
+      }
+     ],
+     "books": [
+      74523,
+      76412,
+      83135,
+      99468
+     ],
+     "since": 0,
+     "shares": 5058.5,
+     "beta": 1.08,
+     "price": 45000,
+     "adjusted": 25.6
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 10540
+      },
+      {
+       "period": "FY 2022",
+       "value": 18159
+      },
+      {
+       "period": "FY 2023",
+       "value": 21505
+      }
+     ],
+     "books": [
+      76412,
+      83135,
+      99468,
+      117951
+     ],
+     "since": 0,
+     "shares": 5700.4,
+     "beta": 1.06,
+     "price": 49700,
+     "adjusted": 31.86
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 18159
+      },
+      {
+       "period": "FY 2023",
+       "value": 21505
+      },
+      {
+       "period": "FY 2024",
+       "value": 25140
+      }
+     ],
+     "books": [
+      83135,
+      99468,
+      117951,
+      139677
+     ],
+     "since": 4752,
+     "shares": 7021.4,
+     "beta": 0.88,
+     "price": 36500,
+     "adjusted": 28.31
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 21505
+      },
+      {
+       "period": "FY 2024",
+       "value": 25140
+      },
+      {
+       "period": "FY 2025",
+       "value": 29904
+      }
+     ],
+     "books": [
+      99468,
+      117951,
+      139677,
+      167990
+     ],
+     "since": 10064,
+     "shares": 7280.1,
+     "beta": 0.76,
+     "price": 40300,
+     "adjusted": 31.61
+    }
+   }
+  },
+  "CTG": {
+   "adjustedEnd": 27.85,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 13694
+      },
+      {
+       "period": "FY 2021",
+       "value": 14089
+      },
+      {
+       "period": "FY 2022",
+       "value": 16775
+      }
+     ],
+     "books": [
+      76793,
+      84813,
+      92955,
+      107428
+     ],
+     "since": 0,
+     "shares": 4805.8,
+     "beta": 1.08,
+     "price": 29200,
+     "adjusted": 17.65
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 14089
+      },
+      {
+       "period": "FY 2022",
+       "value": 16775
+      },
+      {
+       "period": "FY 2023",
+       "value": 19904
+      }
+     ],
+     "books": [
+      84813,
+      92955,
+      107428,
+      125011
+     ],
+     "since": 0,
+     "shares": 5370.0,
+     "beta": 1.06,
+     "price": 33450,
+     "adjusted": 22.59
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 16775
+      },
+      {
+       "period": "FY 2023",
+       "value": 19904
+      },
+      {
+       "period": "FY 2024",
+       "value": 25348
+      }
+     ],
+     "books": [
+      92955,
+      107428,
+      125011,
+      147534
+     ],
+     "since": 0,
+     "shares": 5370.0,
+     "beta": 0.88,
+     "price": 37750,
+     "adjusted": 25.5
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 19904
+      },
+      {
+       "period": "FY 2024",
+       "value": 25348
+      },
+      {
+       "period": "FY 2025",
+       "value": 34604
+      }
+     ],
+     "books": [
+      107428,
+      125011,
+      147534,
+      178449
+     ],
+     "since": 0,
+     "shares": 7766.9,
+     "beta": 0.76,
+     "price": 35050,
+     "adjusted": 34.52
+    }
+   }
+  },
+  "HDB": {
+   "adjustedEnd": 20.25,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 4249
+      },
+      {
+       "period": "FY 2021",
+       "value": 6054
+      },
+      {
+       "period": "FY 2022",
+       "value": 7750
+      }
+     ],
+     "books": [
+      19073,
+      22997,
+      29033,
+      36954
+     ],
+     "since": 0,
+     "shares": 2515.3,
+     "beta": 1.08,
+     "price": 19300,
+     "adjusted": 7.56
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 6054
+      },
+      {
+       "period": "FY 2022",
+       "value": 7750
+      },
+      {
+       "period": "FY 2023",
+       "value": 10071
+      }
+     ],
+     "books": [
+      22997,
+      29033,
+      36954,
+      44469
+     ],
+     "since": 0,
+     "shares": 2912.6,
+     "beta": 1.06,
+     "price": 23500,
+     "adjusted": 11.16
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 7750
+      },
+      {
+       "period": "FY 2023",
+       "value": 10071
+      },
+      {
+       "period": "FY 2024",
+       "value": 12763
+      }
+     ],
+     "books": [
+      29033,
+      36954,
+      44469,
+      54491
+     ],
+     "since": 0,
+     "shares": 3495.1,
+     "beta": 0.88,
+     "price": 20550,
+     "adjusted": 12.19
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 10071
+      },
+      {
+       "period": "FY 2024",
+       "value": 12763
+      },
+      {
+       "period": "FY 2025",
+       "value": 16524
+      }
+     ],
+     "books": [
+      36954,
+      44469,
+      54491,
+      75570
+     ],
+     "since": 0,
+     "shares": 5005.3,
+     "beta": 0.76,
+     "price": 26350,
+     "adjusted": 20.27
+    }
+   }
+  },
+  "LPB": {
+   "adjustedEnd": 31.55,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 1862
+      },
+      {
+       "period": "FY 2021",
+       "value": 2873
+      },
+      {
+       "period": "FY 2022",
+       "value": 4510
+      }
+     ],
+     "books": [
+      12580,
+      14232,
+      16802,
+      24055
+     ],
+     "since": 0,
+     "shares": 1729.1,
+     "beta": 1.08,
+     "price": 14300,
+     "adjusted": 8.37
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 2873
+      },
+      {
+       "period": "FY 2022",
+       "value": 4510
+      },
+      {
+       "period": "FY 2023",
+       "value": 5572
+      }
+     ],
+     "books": [
+      14232,
+      16802,
+      24055,
+      34117
+     ],
+     "since": 0,
+     "shares": 2557.6,
+     "beta": 1.06,
+     "price": 18700,
+     "adjusted": 14.09
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 4510
+      },
+      {
+       "period": "FY 2023",
+       "value": 5572
+      },
+      {
+       "period": "FY 2024",
+       "value": 9721
+      }
+     ],
+     "books": [
+      16802,
+      24055,
+      34117,
+      43338
+     ],
+     "since": 0,
+     "shares": 2987.3,
+     "beta": 0.88,
+     "price": 33150,
+     "adjusted": 29.18
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 5572
+      },
+      {
+       "period": "FY 2024",
+       "value": 9721
+      },
+      {
+       "period": "FY 2025",
+       "value": 11422
+      }
+     ],
+     "books": [
+      24055,
+      34117,
+      43338,
+      47192
+     ],
+     "since": 0,
+     "shares": 2987.3,
+     "beta": 0.76,
+     "price": 47700,
+     "adjusted": 45.08
+    }
+   }
+  },
+  "MBB": {
+   "adjustedEnd": 16.95,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 8263
+      },
+      {
+       "period": "FY 2021",
+       "value": 12697
+      },
+      {
+       "period": "FY 2022",
+       "value": 17483
+      }
+     ],
+     "books": [
+      37998,
+      47907,
+      59575,
+      75949
+     ],
+     "since": 0,
+     "shares": 4534.0,
+     "beta": 1.08,
+     "price": 18250,
+     "adjusted": 7.92
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 12697
+      },
+      {
+       "period": "FY 2022",
+       "value": 17483
+      },
+      {
+       "period": "FY 2023",
+       "value": 20677
+      }
+     ],
+     "books": [
+      47907,
+      59575,
+      75949,
+      92738
+     ],
+     "since": 1165,
+     "shares": 5287.1,
+     "beta": 1.06,
+     "price": 23400,
+     "adjusted": 11.97
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 17483
+      },
+      {
+       "period": "FY 2023",
+       "value": 20677
+      },
+      {
+       "period": "FY 2024",
+       "value": 22634
+      }
+     ],
+     "books": [
+      59575,
+      75949,
+      92738,
+      112149
+     ],
+     "since": 0,
+     "shares": 6102.3,
+     "beta": 0.88,
+     "price": 23000,
+     "adjusted": 13.83
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 20677
+      },
+      {
+       "period": "FY 2024",
+       "value": 22634
+      },
+      {
+       "period": "FY 2025",
+       "value": 26779
+      }
+     ],
+     "books": [
+      75949,
+      92738,
+      112149,
+      136136
+     ],
+     "since": 0,
+     "shares": 8055.0,
+     "beta": 0.76,
+     "price": 26600,
+     "adjusted": 21.3
+    }
+   }
+  },
+  "SHB": {
+   "adjustedEnd": 9.32,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 2607
+      },
+      {
+       "period": "FY 2021",
+       "value": 5007
+      },
+      {
+       "period": "FY 2022",
+       "value": 7729
+      }
+     ],
+     "books": [
+      18507,
+      24036,
+      35532,
+      42904
+     ],
+     "since": 0,
+     "shares": 3066.9,
+     "beta": 1.08,
+     "price": 11800,
+     "adjusted": 6.82
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 5007
+      },
+      {
+       "period": "FY 2022",
+       "value": 7729
+      },
+      {
+       "period": "FY 2023",
+       "value": 7325
+      }
+     ],
+     "books": [
+      24036,
+      35532,
+      42904,
+      50098
+     ],
+     "since": 435,
+     "shares": 3662.4,
+     "beta": 1.06,
+     "price": 11350,
+     "adjusted": 7.74
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 7729
+      },
+      {
+       "period": "FY 2023",
+       "value": 7325
+      },
+      {
+       "period": "FY 2024",
+       "value": 9322
+      }
+     ],
+     "books": [
+      35532,
+      42904,
+      50098,
+      58067
+     ],
+     "since": 0,
+     "shares": 4065.7,
+     "beta": 0.88,
+     "price": 11900,
+     "adjusted": 9.4
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 7325
+      },
+      {
+       "period": "FY 2024",
+       "value": 9322
+      },
+      {
+       "period": "FY 2025",
+       "value": 11960
+      }
+     ],
+     "books": [
+      42904,
+      50098,
+      58067,
+      68131
+     ],
+     "since": 5742,
+     "shares": 5053.1,
+     "beta": 0.76,
+     "price": 15400,
+     "adjusted": 14.48
+    }
+   }
+  },
+  "SSB": {
+   "adjustedEnd": 14.35,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 1360
+      },
+      {
+       "period": "FY 2021",
+       "value": 2607
+      },
+      {
+       "period": "FY 2022",
+       "value": 4053
+      }
+     ],
+     "books": [
+      10926,
+      13670,
+      18663,
+      26232
+     ],
+     "since": 0,
+     "shares": 2040.3,
+     "beta": 1.08,
+     "price": 31350,
+     "adjusted": 19.04
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 2607
+      },
+      {
+       "period": "FY 2022",
+       "value": 4053
+      },
+      {
+       "period": "FY 2023",
+       "value": 3677
+      }
+     ],
+     "books": [
+      13670,
+      18663,
+      26232,
+      30297
+     ],
+     "since": 0,
+     "shares": 2495.7,
+     "beta": 1.06,
+     "price": 22350,
+     "adjusted": 16.32
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 4053
+      },
+      {
+       "period": "FY 2023",
+       "value": 3677
+      },
+      {
+       "period": "FY 2024",
+       "value": 4816
+      }
+     ],
+     "books": [
+      18663,
+      26232,
+      30297,
+      35003
+     ],
+     "since": 100,
+     "shares": 2844.8,
+     "beta": 0.88,
+     "price": 18600,
+     "adjusted": 15.43
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 3677
+      },
+      {
+       "period": "FY 2024",
+       "value": 4816
+      },
+      {
+       "period": "FY 2025",
+       "value": 5510
+      }
+     ],
+     "books": [
+      26232,
+      30297,
+      35003,
+      40373
+     ],
+     "since": 0,
+     "shares": 2844.8,
+     "beta": 0.76,
+     "price": 16900,
+     "adjusted": 14.02
+    }
+   }
+  },
+  "SSI": {
+   "adjustedEnd": 16.65,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 1257
+      },
+      {
+       "period": "FY 2021",
+       "value": 2696
+      },
+      {
+       "period": "FY 2022",
+       "value": 1699
+      }
+     ],
+     "books": [
+      9336,
+      9809,
+      14158,
+      22245
+     ],
+     "since": 100,
+     "shares": 1499.1,
+     "beta": 1.2,
+     "price": 21350,
+     "adjusted": 11.39
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 2696
+      },
+      {
+       "period": "FY 2022",
+       "value": 1699
+      },
+      {
+       "period": "FY 2023",
+       "value": 2293
+      }
+     ],
+     "books": [
+      9809,
+      14158,
+      22245,
+      23100
+     ],
+     "since": 0,
+     "shares": 1499.1,
+     "beta": 1.12,
+     "price": 34950,
+     "adjusted": 19.37
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 1699
+      },
+      {
+       "period": "FY 2023",
+       "value": 2293
+      },
+      {
+       "period": "FY 2024",
+       "value": 2835
+      }
+     ],
+     "books": [
+      14158,
+      22245,
+      23100,
+      26676
+     ],
+     "since": 0,
+     "shares": 1961.6,
+     "beta": 0.95,
+     "price": 23300,
+     "adjusted": 16.54
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 2293
+      },
+      {
+       "period": "FY 2024",
+       "value": 2835
+      },
+      {
+       "period": "FY 2025",
+       "value": 4106
+      }
+     ],
+     "books": [
+      22245,
+      23100,
+      26676,
+      31936
+     ],
+     "since": 6228,
+     "shares": 2490.7,
+     "beta": 1.17,
+     "price": 28700,
+     "adjusted": 22.94
+    }
+   }
+  },
+  "STB": {
+   "adjustedEnd": 66.1,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 2682
+      },
+      {
+       "period": "FY 2021",
+       "value": 3411
+      },
+      {
+       "period": "FY 2022",
+       "value": 5041
+      }
+     ],
+     "books": [
+      26742,
+      28956,
+      34261,
+      38627
+     ],
+     "since": 0,
+     "shares": 1885.2,
+     "beta": 1.08,
+     "price": 25900,
+     "adjusted": 25.9
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 3411
+      },
+      {
+       "period": "FY 2022",
+       "value": 5041
+      },
+      {
+       "period": "FY 2023",
+       "value": 7719
+      }
+     ],
+     "books": [
+      28956,
+      34261,
+      38627,
+      45734
+     ],
+     "since": 0,
+     "shares": 1885.2,
+     "beta": 1.06,
+     "price": 27500,
+     "adjusted": 27.5
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 5041
+      },
+      {
+       "period": "FY 2023",
+       "value": 7719
+      },
+      {
+       "period": "FY 2024",
+       "value": 10087
+      }
+     ],
+     "books": [
+      34261,
+      38627,
+      45734,
+      54972
+     ],
+     "since": 0,
+     "shares": 1885.2,
+     "beta": 0.88,
+     "price": 38450,
+     "adjusted": 38.45
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 7719
+      },
+      {
+       "period": "FY 2024",
+       "value": 10087
+      },
+      {
+       "period": "FY 2025",
+       "value": 5939
+      }
+     ],
+     "books": [
+      38627,
+      45734,
+      54972,
+      59867
+     ],
+     "since": 0,
+     "shares": 1885.2,
+     "beta": 0.76,
+     "price": 64300,
+     "adjusted": 64.3
+    }
+   }
+  },
+  "TCB": {
+   "adjustedEnd": 18.15,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 12325
+      },
+      {
+       "period": "FY 2021",
+       "value": 18052
+      },
+      {
+       "period": "FY 2022",
+       "value": 20150
+      }
+     ],
+     "books": [
+      61782,
+      74131,
+      92195,
+      112296
+     ],
+     "since": 0,
+     "shares": 3517.2,
+     "beta": 1.08,
+     "price": 29450,
+     "adjusted": 9.08
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 18052
+      },
+      {
+       "period": "FY 2022",
+       "value": 20150
+      },
+      {
+       "period": "FY 2023",
+       "value": 18004
+      }
+     ],
+     "books": [
+      74131,
+      92195,
+      112296,
+      130299
+     ],
+     "since": 0,
+     "shares": 3522.5,
+     "beta": 1.06,
+     "price": 44400,
+     "adjusted": 13.7
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 20150
+      },
+      {
+       "period": "FY 2023",
+       "value": 18004
+      },
+      {
+       "period": "FY 2024",
+       "value": 21523
+      }
+     ],
+     "books": [
+      92195,
+      112296,
+      130299,
+      145419
+     ],
+     "since": 0,
+     "shares": 7064.9,
+     "beta": 0.88,
+     "price": 26000,
+     "adjusted": 16.54
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 18004
+      },
+      {
+       "period": "FY 2024",
+       "value": 21523
+      },
+      {
+       "period": "FY 2025",
+       "value": 25290
+      }
+     ],
+     "books": [
+      112296,
+      130299,
+      145419,
+      170045
+     ],
+     "since": 0,
+     "shares": 7086.2,
+     "beta": 0.76,
+     "price": 31850,
+     "adjusted": 20.8
+    }
+   }
+  },
+  "TCX": {
+   "adjustedEnd": 22.9,
+   "tests": {
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 2403
+      },
+      {
+       "period": "FY 2024",
+       "value": 3850
+      },
+      {
+       "period": "FY 2025",
+       "value": 5683
+      }
+     ],
+     "books": [
+      10989,
+      23630,
+      26297,
+      44100
+     ],
+     "since": -1156,
+     "shares": 2311.6,
+     "beta": 1.17,
+     "price": 52000,
+     "adjusted": 36.11
+    }
+   }
+  },
+  "VCB": {
+   "adjustedEnd": 44.5,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 18451
+      },
+      {
+       "period": "FY 2021",
+       "value": 21919
+      },
+      {
+       "period": "FY 2022",
+       "value": 29899
+      }
+     ],
+     "books": [
+      80800,
+      94010,
+      109030,
+      135558
+     ],
+     "since": 0,
+     "shares": 4732.5,
+     "beta": 1.08,
+     "price": 88400,
+     "adjusted": 49.29
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 21919
+      },
+      {
+       "period": "FY 2022",
+       "value": 29899
+      },
+      {
+       "period": "FY 2023",
+       "value": 33101
+      }
+     ],
+     "books": [
+      94010,
+      109030,
+      135558,
+      164919
+     ],
+     "since": 0,
+     "shares": 5589.1,
+     "beta": 1.06,
+     "price": 92000,
+     "adjusted": 60.59
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 29899
+      },
+      {
+       "period": "FY 2023",
+       "value": 33101
+      },
+      {
+       "period": "FY 2024",
+       "value": 33831
+      }
+     ],
+     "books": [
+      109030,
+      135558,
+      164919,
+      196113
+     ],
+     "since": 0,
+     "shares": 8355.7,
+     "beta": 0.88,
+     "price": 60000,
+     "adjusted": 59.07
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 33101
+      },
+      {
+       "period": "FY 2024",
+       "value": 33831
+      },
+      {
+       "period": "FY 2025",
+       "value": 35178
+      }
+     ],
+     "books": [
+      135558,
+      164919,
+      196113,
+      224487
+     ],
+     "since": 0,
+     "shares": 8355.7,
+     "beta": 0.76,
+     "price": 59900,
+     "adjusted": 59.4
+    }
+   }
+  },
+  "VIB": {
+   "adjustedEnd": 13.45,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 4642
+      },
+      {
+       "period": "FY 2021",
+       "value": 6410
+      },
+      {
+       "period": "FY 2022",
+       "value": 8469
+      }
+     ],
+     "books": [
+      13430,
+      17974,
+      24291,
+      32651
+     ],
+     "since": -3162,
+     "shares": 2107.7,
+     "beta": 1.08,
+     "price": 20650,
+     "adjusted": 10.14
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 6410
+      },
+      {
+       "period": "FY 2022",
+       "value": 8469
+      },
+      {
+       "period": "FY 2023",
+       "value": 8563
+      }
+     ],
+     "books": [
+      17974,
+      24291,
+      32651,
+      37940
+     ],
+     "since": -1522,
+     "shares": 2536.8,
+     "beta": 1.06,
+     "price": 22500,
+     "adjusted": 13.64
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 8469
+      },
+      {
+       "period": "FY 2023",
+       "value": 8563
+      },
+      {
+       "period": "FY 2024",
+       "value": 7204
+      }
+     ],
+     "books": [
+      24291,
+      32651,
+      37940,
+      41862
+     ],
+     "since": 0,
+     "shares": 2979.1,
+     "beta": 0.88,
+     "price": 18450,
+     "adjusted": 13.48
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 8563
+      },
+      {
+       "period": "FY 2024",
+       "value": 7204
+      },
+      {
+       "period": "FY 2025",
+       "value": 7285
+      }
+     ],
+     "books": [
+      32651,
+      37940,
+      41862,
+      46905
+     ],
+     "since": 0,
+     "shares": 3404.0,
+     "beta": 0.76,
+     "price": 17350,
+     "adjusted": 15.02
+    }
+   }
+  },
+  "VPB": {
+   "adjustedEnd": 18.15,
+   "tests": {
+    "2023": {
+     "profits": [
+      {
+       "period": "FY 2020",
+       "value": 10414
+      },
+      {
+       "period": "FY 2021",
+       "value": 11721
+      },
+      {
+       "period": "FY 2022",
+       "value": 18168
+      }
+     ],
+     "books": [
+      42210,
+      52794,
+      78372,
+      96838
+     ],
+     "since": 0,
+     "shares": 6713.2,
+     "beta": 1.08,
+     "price": 20450,
+     "adjusted": 14.05
+    },
+    "2024": {
+     "profits": [
+      {
+       "period": "FY 2021",
+       "value": 11721
+      },
+      {
+       "period": "FY 2022",
+       "value": 18168
+      },
+      {
+       "period": "FY 2023",
+       "value": 9974
+      }
+     ],
+     "books": [
+      52794,
+      78372,
+      96838,
+      134631
+     ],
+     "since": 0,
+     "shares": 7933.9,
+     "beta": 1.06,
+     "price": 18600,
+     "adjusted": 13.4
+    },
+    "2025": {
+     "profits": [
+      {
+       "period": "FY 2022",
+       "value": 18168
+      },
+      {
+       "period": "FY 2023",
+       "value": 9974
+      },
+      {
+       "period": "FY 2024",
+       "value": 15779
+      }
+     ],
+     "books": [
+      78372,
+      96838,
+      134631,
+      141905
+     ],
+     "since": 0,
+     "shares": 7933.9,
+     "beta": 0.88,
+     "price": 16900,
+     "adjusted": 12.82
+    },
+    "2026": {
+     "profits": [
+      {
+       "period": "FY 2023",
+       "value": 9974
+      },
+      {
+       "period": "FY 2024",
+       "value": 15779
+      },
+      {
+       "period": "FY 2025",
+       "value": 23990
+      }
+     ],
+     "books": [
+      96838,
+      134631,
+      141905,
+      167903
+     ],
+     "since": 0,
+     "shares": 7933.9,
+     "beta": 0.76,
+     "price": 27350,
+     "adjusted": 21.32
+    }
+   }
+  }
+ }
+}

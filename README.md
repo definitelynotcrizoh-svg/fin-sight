@@ -67,7 +67,7 @@ A note marks companies whose past sales, profit or cash flow swing too much for 
 
 Select a bank, SSI or TCX and open **Valuation**. The model starts from shareholders' equity and adds the profit it earns above the return shareholders require. It works like the DCF tab: sliders, a value chart, a sensitivity grid, page links and CSV export. **What the share price assumes** shows the later return on equity that would match the price.
 
-All 15 companies go through one set of rules. They have not been tested on past filings, and most banks come out above their price. See [the bank model](docs/BANKS.md) for the rules, results and limits.
+All 15 companies go through one set of rules. Most banks come out above their price. In [a backtest](docs/BANKS_BACKTEST.md) of 57 past valuations, companies valued above their price more often beat the VN-Index a year later, but ranking them by equity ÷ price did about as well. See [the bank model](docs/BANKS.md) for the rules, results and limits. Run `node scripts/backtest-banks.mjs` to repeat the test.
 
 ## Opening page
 
@@ -142,6 +142,8 @@ src/banks.js           Model and starting rules for banks and brokers
 data/financials.json   Sourced historical company data
 data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
 data/banks.json        Equity, profit, shares and prices for banks and brokers
+data/bank-backtest.json  Past inputs for the bank backtest
+data/bank-record.json  Short version shown in the Valuation tab
 bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations
