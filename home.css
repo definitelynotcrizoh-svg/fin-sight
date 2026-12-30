@@ -473,3 +473,4 @@
 @media(max-width:359px){.mast .frame{gap:10px}.home .mast .primary{padding:0 12px}.stage-foot .frame{gap:4px}.home .phases button{padding:0 7px;white-space:nowrap}.home .hud{font-size:10px;letter-spacing:-.02em}}
 .beat .text-link{margin-right:28px}
 @media(min-width:601px){#anchor-menu a{white-space:nowrap}}
+.home .finale small a{margin-left:12px;text-decoration:underline;text-underline-offset:3px}

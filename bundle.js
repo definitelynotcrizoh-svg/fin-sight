@@ -70,7 +70,7 @@ const words={
   'Beverage (Alcoholic)':'đồ uống có cồn','Real Estate (Development)':'phát triển bất động sản','Air Transport':'hàng không','Hotel/Gaming':'khách sạn & giải trí','Real Estate (Operations & Services)':'vận hành bất động sản',
   'Total Market (without financials)':'toàn thị trường, trừ tài chính',
   // Bank valuation and data/banks.json
-  'Valuation':'Định giá','Valuations':'Định giá','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
+  'Valuation':'Định giá','Valuations':'Định giá','Support FinSight':'Ủng hộ FinSight','Packages':'Các gói','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
   'Bank (Money Center)':'ngân hàng lớn',
   'Brokerage & Investment Banking':'môi giới & ngân hàng đầu tư',
   'Profit in 2025 included a large one-off gain from selling an investment.':'Lợi nhuận 2025 có một khoản lãi lớn không lặp lại từ bán khoản đầu tư.',
@@ -1860,7 +1860,7 @@ function landing(){
     <footer class="finale"><div class="dust"><canvas aria-hidden="true"></canvas></div><div class="frame">
       <nav aria-label="${say('Explore FinSight','Khám phá FinSight')}"><a data-launch data-dust="candles" href="#market/FPT">${say('Terminal','Ứng dụng')}</a><a data-launch data-dust="towers" href="#dcf/VNM">${say('DCF model','Mô hình DCF')}</a><a data-dust="code" href="${repo}">GitHub</a><a data-dust="up" href="#home">${say('Back to top','Về đầu trang')}</a></nav>
       <a href="#home" class="brand">${logoImage}</a>
-      <small>${say(`© 2026 FinSight. Founded by Chris Lam.`,`© 2026 FinSight. Sáng lập bởi Chris Lam.`)}${privacyLink()}</small></div></footer>
+      <small>${say(`© 2026 FinSight. Founded by Chris Lam.`,`© 2026 FinSight. Sáng lập bởi Chris Lam.`)}${privacyLink()}${offerLinks()}</small></div></footer>
   </div>`;
 }
 
@@ -2325,6 +2325,61 @@ function countAction(name){
   statsSeen.add(name);sendStats({path:name,event:true});
 }
 
+// The donate page and the packages page. Edit these four values, then run node scripts/build.mjs.
+// supportQR: the picture's file name, for example 'support-qr.png', saved beside index.html.
+// supportName: the name people should see in their bank app before they pay.
+const supportQR='';
+const supportName='';
+// The learning kit stays marked as coming soon until its files exist.
+const kitReady=false;
+const kitPrice=99000;
+
+const instagram='https://ig.me/m/finsight_ai_fsa';
+const dong=n=>say(n.toLocaleString('en-US')+' VND',n.toLocaleString('vi-VN')+' đồng');
+const points=items=>`<ul class="offer-points">${items.map(text=>`<li>${text}</li>`).join('')}</ul>`;
+const message=label=>`<a class="offer-button" href="${instagram}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+
+function supportPage(){
+  return `<div class="offers"><h2>${say('Support FinSight','Ủng hộ FinSight')}</h2>
+    <p class="offer-lead">${say('Everything on FinSight is free to use. If it helped you learn, you can chip in for the work of reading filings, checking figures and making the videos.','Mọi thứ trên FinSight đều miễn phí. Nếu trang giúp bạn học được điều gì, bạn có thể góp một phần cho công đọc báo cáo, kiểm tra số liệu và làm video.')}</p>
+    <div class="support-grid"><article class="support-pay"><h3>${say('Scan to give any amount','Quét mã, góp bao nhiêu cũng được')}</h3>
+      ${supportQR?`<img src="./${supportQR}" alt="${say('Payment QR code for FinSight','Mã QR chuyển khoản cho FinSight')}" width="280" height="280">
+        ${supportName?`<p>${say('Your bank app should show this name:','Ứng dụng ngân hàng phải hiện đúng tên:')} <b>${supportName}</b></p>`:''}`
+      :`<div class="qr-space">${say('The QR code will appear here soon','Mã QR sẽ sớm có ở đây')}</div>`}</article>
+    <article><h3>${say('Before you give','Trước khi góp')}</h3>${points([
+      say('It is a gift. Nothing on the site is locked, and giving does not unlock anything.','Đây là một món quà. Trang không khóa nội dung nào, và việc góp không mở thêm gì.'),
+      say('It does not buy share tips or personal advice.','Khoản góp không đổi lấy mã cổ phiếu hay lời khuyên riêng.'),
+      say('It supports this project and is not a charity donation.','Khoản góp dành cho dự án này, không phải quyên góp từ thiện.'),
+      say('Give only what you can spare.','Chỉ góp khi bạn thấy thoải mái.')])}
+      <h3>${say('Other ways to help','Cách giúp khác')}</h3>${points([
+      say('Share FinSight with a friend who is learning finance.','Chia sẻ FinSight với một người bạn đang học tài chính.'),
+      say('Tell Chris if you find a wrong number.','Báo cho Chris nếu bạn thấy số liệu sai.')])}${message(say('Message on Instagram','Nhắn trên Instagram'))}</article></div>
+    <p><a href="#offers">${say('See the packages','Xem các gói')} →</a></p></div>`;
+}
+
+function offersPage(){
+  const selling=kitReady&&supportQR;
+  return `<div class="offers"><h2>${say('FinSight packages','Gói FinSight')}</h2>
+    <p class="offer-lead">${say('The site stays free. The learning kit is for people who want to build a valuation themselves.','Trang vẫn miễn phí. Bộ học định giá dành cho người muốn tự tay làm một bản định giá.')}</p>
+    <div class="offer-grid"><article><h3>${say('Free','Miễn phí')}</h3><strong class="offer-price">${dong(0)}</strong>${points([
+        say('Estimates for all 30 companies','Giá trị ước tính của cả 30 doanh nghiệp'),
+        say('Sliders to try your own assumptions','Thanh trượt để thử giả định của bạn'),
+        say('Financial statements with links to the filings','Báo cáo tài chính kèm liên kết đến bản gốc'),
+        say('CSV downloads and backtest results','Tải CSV và xem kết quả thử trên quá khứ')])}
+        <a class="offer-button" href="#values">${say('Open the valuations','Mở bảng định giá')} →</a></article>
+      <article class="offer-main"><div class="offer-top"><h3>${say('Valuation learning kit','Bộ học định giá')}</h3>${selling?'':`<span class="offer-soon">${say('Coming soon','Sắp có')}</span>`}</div>
+        <strong class="offer-price">${dong(kitPrice)}</strong><small>${selling?say('Paid once','Trả một lần'):say('Planned price, paid once','Giá dự kiến, trả một lần')}</small>${points([
+        say('Excel valuation template you can edit','Mẫu định giá Excel, chỉnh sửa được'),
+        say('Step-by-step PDF guide in Vietnamese','Hướng dẫn PDF từng bước bằng tiếng Việt'),
+        say('Vinamilk worked through as the example','Làm mẫu trọn vẹn với Vinamilk')])}
+        ${selling?`<ol class="offer-points"><li>${say('Pay with the QR code on the','Chuyển khoản bằng mã QR ở')} <a href="#support">${say('support page','trang Ủng hộ')}</a>.</li>
+          <li>${say('Send the receipt on Instagram.','Gửi ảnh giao dịch qua Instagram.')}</li><li>${say('Chris sends you the files.','Chris gửi tệp cho bạn.')}</li></ol>${message(say('Send the receipt','Gửi ảnh giao dịch'))}`
+        :`<p>${say('Not on sale yet, so please do not pay for it. Send a message if you would like one.','Chưa mở bán nên bạn đừng chuyển tiền. Hãy nhắn nếu bạn muốn có một bộ.')}</p>${message(say('I want one','Mình muốn một bộ'))}`}</article></div>
+    <p class="scope-note"><b>${say('For learning only.','Chỉ để học.')}</b> ${say('No package includes share tips, personal advice or a promise of returns.','Không gói nào gồm mã cổ phiếu, lời khuyên riêng hay cam kết lợi nhuận.')}</p>
+    <p><a href="#support">${say('Or support FinSight with any amount','Hoặc ủng hộ FinSight với số tiền bất kỳ')} →</a></p></div>`;
+}
+const offerLinks=()=>` <a href="#support">${say('Support','Ủng hộ')}</a> <a href="#offers">${say('Packages','Các gói')}</a>`;
+
 
 // The build script supplies packagedData and the reviewed issuer profiles.
 const root = document.querySelector('#app');
@@ -2363,6 +2418,8 @@ const statements = {
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',value:'Valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {market:'Markets',values:'Valuations',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
+// Pages reached from the footers, the Guide and search. They stay out of the side menu.
+const extras = {support:'Support FinSight',offers:'Packages'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
@@ -2476,7 +2533,7 @@ function shell() {
     <a title="${tell('How it works')}" aria-label="${tell('How it works')}" href="#methodology">${icon('methodology')}</a>
     <a title="${tell('Watchlist')}" aria-label="${say('My watchlist','Danh sách theo dõi')}" href="#watchlist">${icon('watchlist')}</a>
     ${languageSwitch()}
-    ${view==='updates'||view==='market'?'':`<button class="gold" data-export>${icon('download')} ${say('Export CSV','Xuất CSV')}</button>`}</header>
+    ${view==='updates'||view==='market'||Object.hasOwn(extras,view)?'':`<button class="gold" data-export>${icon('download')} ${say('Export CSV','Xuất CSV')}</button>`}</header>
     ${!isBuiltIn()?`<p class="notice">${say('Custom data · This tab only','Dữ liệu riêng · Chỉ trong thẻ này')} <button data-reset>${say('Restore bundled data','Khôi phục dữ liệu gốc')}</button></p>`:''}
     ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(tell(company.name))}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
     ${bookmark(company)}<a href="${route('research')}" title="${say('Research notes','Ghi chú')}" aria-label="${say('Research notes','Ghi chú')}">${icon('notes')}</a></div>
@@ -2484,7 +2541,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${say(`${interim()?'Q3 2026':'FY'+r.year} filings`,`Tài liệu ${when(interim()?'Q3 2026':'FY'+r.year).toLowerCase()}`)} &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="${say('Company research','Phân tích doanh nghiệp')}">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${tell(t)}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a>${privacyLink()} ${say('Educational use only','Chỉ dùng để học tập')}</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a>${privacyLink()}${offerLinks()} ${say('Educational use only','Chỉ dùng để học tập')}</footer>
     </main></div>`;
 }
 // Each language names itself, so it can be found from either side.
@@ -2789,6 +2846,8 @@ function content() {
     case 'dcf':return valuationPanel();
     case 'value':return bankPanel();
     case 'values':return boardPanel();
+    case 'support':return supportPage();
+    case 'offers':return offersPage();
     case 'modeling':return projection();
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+`<p>${say('Cash paid is shown as an outflow. Figures are totals for the reporting entity.','Tiền đã trả là dòng tiền ra. Số liệu là tổng của đơn vị báo cáo.')}</p>`;
       return heading('Dividends and distributions')+`<p>${say(`Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.`,`Dòng tiền tài chính hợp nhất, gồm cả phần chia cho cổ đông không kiểm soát. Số âm là tiền ra. Đây là tổng của cả tập đoàn, đơn vị ${unitLabel()}.`)}</p>`+
@@ -2834,7 +2893,7 @@ const normalized=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 function results(value='') {
   const match=s=>normalized(s).includes(normalized(value.trim()));
   document.querySelector('#results').innerHTML=(join(data.companies.filter(c=>match([c.name,tell(c.name),c.ticker,c.sector,tell(c.sector)].join(' '))),c=>companyLink(c, Object.hasOwn(companyViews,view)&&available(view,c)?view:'financials'))+
-    join(Object.entries({...side,...companyViews}).filter(([k,t])=>available(k)&&match(t+' '+tell(t))),([k,t])=>`<a href="${route(k)}">${tell(t)} ↗</a>`))||`<p>${say('No matching companies or tools.','Không tìm thấy doanh nghiệp hoặc công cụ.')}</p>`;
+    join(Object.entries({...side,...extras,...companyViews}).filter(([k,t])=>available(k)&&match(t+' '+tell(t))),([k,t])=>`<a href="${route(k)}">${tell(t)} ↗</a>`))||`<p>${say('No matching companies or tools.','Không tìm thấy doanh nghiệp hoặc công cụ.')}</p>`;
 }
 function search() {
   const hint=say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ');
@@ -2855,7 +2914,7 @@ function render() {
   rememberNav();
   stopMotion=()=>{};
   root.innerHTML=view==='home'?landing():shell();
-  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view])+(view==='values'?'':' · '+company.ticker))+' | FinSight';
+  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view]||extras[view])+(view==='values'||Object.hasOwn(extras,view)?'':' · '+company.ticker))+' | FinSight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   updateValuation();
   if(view==='modeling') project();
@@ -2899,6 +2958,8 @@ function privacyNote(){
 function tourVisit(){
   if(view==='home'||(tourOpen()&&touring==='model'&&!onModel()))return endTour();
   if(tourOpen())return refreshTour(languageSwitch);
+  // Someone who came to give or buy should not meet a tour first.
+  if(Object.hasOwn(extras,view))return;
   if(!tourState('main'))return openTour('main');
   if(onModel()&&tourState('main')==='done'&&!tourState('model')&&location.hash!==touredAt)openTour('model');
 }
@@ -2919,7 +2980,7 @@ function navigate() {
     else key='financials';
   }
   if(['segments','custom'].includes(key)) {statement=key==='segments'?'Segments & KPIs':'Custom Metrics';key='financials';}
-  view=Object.hasOwn(companyViews,key)||Object.hasOwn(side,key)?key:'home';
+  view=Object.hasOwn(companyViews,key)||Object.hasOwn(side,key)||Object.hasOwn(extras,key)?key:'home';
   if(statement==='Segments & KPIs'&&!profile())statement='Income Statement';
   if(view!=='financials')quarter=false;
   firstYear=0;lastYear=9999;filter='';

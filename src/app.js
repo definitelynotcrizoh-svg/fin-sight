@@ -1,5 +1,6 @@
 import { cashGap, startingPoint } from './valuation.js';
 import { endTour, modelStops, refreshTour, startTour, tourOpen, tourSteps } from './tour.js';
+import { offerLinks, offersPage, supportPage } from './offers.js';
 import { countAction, countPage, refuseStats, statsCode, statsPath, statsRefused } from './stats.js';
 import { plainBank, plainDCF } from './plain.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
@@ -44,6 +45,8 @@ const statements = {
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',value:'Valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {market:'Markets',values:'Valuations',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
+// Pages reached from the footers, the Guide and search. They stay out of the side menu.
+const extras = {support:'Support FinSight',offers:'Packages'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
@@ -157,7 +160,7 @@ function shell() {
     <a title="${tell('How it works')}" aria-label="${tell('How it works')}" href="#methodology">${icon('methodology')}</a>
     <a title="${tell('Watchlist')}" aria-label="${say('My watchlist','Danh sách theo dõi')}" href="#watchlist">${icon('watchlist')}</a>
     ${languageSwitch()}
-    ${view==='updates'||view==='market'?'':`<button class="gold" data-export>${icon('download')} ${say('Export CSV','Xuất CSV')}</button>`}</header>
+    ${view==='updates'||view==='market'||Object.hasOwn(extras,view)?'':`<button class="gold" data-export>${icon('download')} ${say('Export CSV','Xuất CSV')}</button>`}</header>
     ${!isBuiltIn()?`<p class="notice">${say('Custom data · This tab only','Dữ liệu riêng · Chỉ trong thẻ này')} <button data-reset>${say('Restore bundled data','Khôi phục dữ liệu gốc')}</button></p>`:''}
     ${analysis?`<div class="issuer"><div class="identity"><button class="plain" data-search>${logo(company)}<span>${escapeHTML(tell(company.name))}<small>${isBuiltIn()?'HOSE · ':''}${company.ticker} &nbsp;⌄</small></span></button>
     ${bookmark(company)}<a href="${route('research')}" title="${say('Research notes','Ghi chú')}" aria-label="${say('Research notes','Ghi chú')}">${icon('notes')}</a></div>
@@ -165,7 +168,7 @@ function shell() {
     <a class="report" href="${route('filings')}">${icon('financials')} ${say(`${interim()?'Q3 2026':'FY'+r.year} filings`,`Tài liệu ${when(interim()?'Q3 2026':'FY'+r.year).toLowerCase()}`)} &nbsp;⌄</a></div>
     <nav class="tabs" aria-label="${say('Company research','Phân tích doanh nghiệp')}">${join(Object.entries(companyViews).filter(([k])=>available(k)),([k,t])=>`<a class="${k===view?'active':''}" href="${route(k)}">${tell(t)}</a>`)}</nav>`:''}
     <section class="panel">${content()}</section>
-    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a>${privacyLink()} ${say('Educational use only','Chỉ dùng để học tập')}</footer>
+    <footer>FinSight &nbsp;·&nbsp; ${view==='updates'||(view==='market'&&isBuiltIn())?say('FireAnt · Units as displayed','FireAnt · Đơn vị như hiển thị'):`${isBuiltIn()?say('Historical','Dữ liệu lịch sử'):say('Imported','Dữ liệu nhập')} VAS · ${view==='values'?say('VND per share','Đồng mỗi cổ phiếu'):unitLabel()}`} <a href="#sources">${tell('Data & sources')} ↗</a> <a href="#methodology">${say('Methodology','Phương pháp')}</a>${privacyLink()}${offerLinks()} ${say('Educational use only','Chỉ dùng để học tập')}</footer>
     </main></div>`;
 }
 // Each language names itself, so it can be found from either side.
@@ -470,6 +473,8 @@ function content() {
     case 'dcf':return valuationPanel();
     case 'value':return bankPanel();
     case 'values':return boardPanel();
+    case 'support':return supportPage();
+    case 'offers':return offersPage();
     case 'modeling':return projection();
     case 'dividends':if(interim())return heading('Cash distributions',yearControl()+units())+interimGrid(['dividends','financing'])+`<p>${say('Cash paid is shown as an outflow. Figures are totals for the reporting entity.','Tiền đã trả là dòng tiền ra. Số liệu là tổng của đơn vị báo cáo.')}</p>`;
       return heading('Dividends and distributions')+`<p>${say(`Consolidated financing cash flows, including distributions to non-controlling holders. Negative amounts are outflows. These are group totals in ${unitLabel()}.`,`Dòng tiền tài chính hợp nhất, gồm cả phần chia cho cổ đông không kiểm soát. Số âm là tiền ra. Đây là tổng của cả tập đoàn, đơn vị ${unitLabel()}.`)}</p>`+
@@ -515,7 +520,7 @@ const normalized=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,
 function results(value='') {
   const match=s=>normalized(s).includes(normalized(value.trim()));
   document.querySelector('#results').innerHTML=(join(data.companies.filter(c=>match([c.name,tell(c.name),c.ticker,c.sector,tell(c.sector)].join(' '))),c=>companyLink(c, Object.hasOwn(companyViews,view)&&available(view,c)?view:'financials'))+
-    join(Object.entries({...side,...companyViews}).filter(([k,t])=>available(k)&&match(t+' '+tell(t))),([k,t])=>`<a href="${route(k)}">${tell(t)} ↗</a>`))||`<p>${say('No matching companies or tools.','Không tìm thấy doanh nghiệp hoặc công cụ.')}</p>`;
+    join(Object.entries({...side,...extras,...companyViews}).filter(([k,t])=>available(k)&&match(t+' '+tell(t))),([k,t])=>`<a href="${route(k)}">${tell(t)} ↗</a>`))||`<p>${say('No matching companies or tools.','Không tìm thấy doanh nghiệp hoặc công cụ.')}</p>`;
 }
 function search() {
   const hint=say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ');
@@ -536,7 +541,7 @@ function render() {
   rememberNav();
   stopMotion=()=>{};
   root.innerHTML=view==='home'?landing():shell();
-  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view])+(view==='values'?'':' · '+company.ticker))+' | FinSight';
+  document.title=(view==='home'?say('Financial intelligence & portfolio clarity','Hiểu tài chính, rõ danh mục'):tell(companyViews[view]||side[view]||extras[view])+(view==='values'||Object.hasOwn(extras,view)?'':' · '+company.ticker))+' | FinSight';
   if(view==='home') stopMotion=startMotion(root.querySelector('.home'));
   updateValuation();
   if(view==='modeling') project();
@@ -580,6 +585,8 @@ function privacyNote(){
 function tourVisit(){
   if(view==='home'||(tourOpen()&&touring==='model'&&!onModel()))return endTour();
   if(tourOpen())return refreshTour(languageSwitch);
+  // Someone who came to give or buy should not meet a tour first.
+  if(Object.hasOwn(extras,view))return;
   if(!tourState('main'))return openTour('main');
   if(onModel()&&tourState('main')==='done'&&!tourState('model')&&location.hash!==touredAt)openTour('model');
 }
@@ -600,7 +607,7 @@ function navigate() {
     else key='financials';
   }
   if(['segments','custom'].includes(key)) {statement=key==='segments'?'Segments & KPIs':'Custom Metrics';key='financials';}
-  view=Object.hasOwn(companyViews,key)||Object.hasOwn(side,key)?key:'home';
+  view=Object.hasOwn(companyViews,key)||Object.hasOwn(side,key)||Object.hasOwn(extras,key)?key:'home';
   if(statement==='Segments & KPIs'&&!profile())statement='Income Statement';
   if(view!=='financials')quarter=false;
   firstYear=0;lastYear=9999;filter='';

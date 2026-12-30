@@ -15,7 +15,7 @@ test('period names follow the language',()=>{
 });
 test('every label and data string has Vietnamese',async()=>{
   const app=await read('src/app.js'), missing=[], need=text=>{if(text&&!Object.hasOwn(words,text)&&/[a-z]{3}/i.test(text))missing.push(text);};
-  for(const name of ['titles','formulas','side','companyViews']){
+  for(const name of ['titles','formulas','side','extras','companyViews']){
     const block=app.match(new RegExp(`(?:const|let) ${name} ?= ?\\{([\\s\\S]*?)\\n?\\};`));assert.ok(block,name);
     for(const [,text] of block[1].matchAll(/:\s*'([^']+)'/g))need(text);
   }

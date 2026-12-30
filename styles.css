@@ -705,3 +705,25 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 /* The value in one plain sentence. */
 .terminal #dcf-plain{color:var(--ink);margin:18px 0;padding-left:16px;border-left:3px solid var(--gold);font-size:17px;line-height:1.55;max-width:68ch;text-wrap:pretty}
 @media(max-width:980px){.terminal #dcf-plain{order:-1;margin:0;font-size:15.5px}}
+/* Donate and packages. */
+.offers{max-width:1000px}
+.offer-lead{font-size:17px;line-height:1.55;max-width:62ch;color:var(--ink)}
+.support-grid,.offer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin:24px 0}
+.terminal .offers article{margin:0;padding:26px;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink)}
+.offers h3{margin:0 0 6px;font-size:20px}
+.offers article h3:not(:first-child){margin-top:20px}
+.offer-top{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
+.offer-soon{background:#ffd42a24;color:var(--gold-hi);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:620;white-space:nowrap}
+.terminal .offer-price{display:block;font-size:34px;font-weight:740;letter-spacing:-.04em;margin:4px 0}
+.terminal .offers .offer-main{border-color:var(--gold)}
+.offer-points{margin:14px 0 20px;padding-left:20px;font-size:15px;line-height:1.5}
+.offer-points li{margin:7px 0}
+.offer-points li::marker{color:var(--gold)}
+.offers article>p{font-size:15px;margin:0 0 18px}
+.offer-button{display:inline-flex;align-items:center;min-height:46px;margin-top:auto;padding:0 20px;border:1px solid #5a4c22;border-radius:99px;font-weight:620}
+.offer-button:hover{border-color:var(--gold)}
+.offer-main .offer-button{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.offer-main .offer-button:hover{background:var(--gold-hi);color:var(--night)}
+.terminal .offers .support-pay{align-items:center;text-align:center}
+.support-pay img{width:min(280px,100%);height:auto;margin:16px 0;padding:12px;border-radius:12px;background:#fff}
+.qr-space{display:grid;place-items:center;width:min(260px,100%);aspect-ratio:1;margin:16px 0;padding:24px;border:2px dashed #6d5a22;border-radius:12px;color:var(--dim);font-size:15px}
