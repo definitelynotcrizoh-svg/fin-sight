@@ -1,4 +1,5 @@
 import { cashGap, startingPoint } from './valuation.js';
+import { endTour, refreshTour, startTour, tourOpen } from './tour.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
 import { say, tell, when, inVietnamese, setLanguage, languages, words } from './language.js';
@@ -477,7 +478,7 @@ function content() {
       ${yearControl(true)}
       <div class="tools"><button data-json>${say('Download JSON','Tải JSON')}</button><button data-import>${say('Import JSON','Nhập JSON')}</button><input hidden type="file" accept=".json" id="file"><button data-export>${say('Export CSV','Xuất CSV')}</button></div>
       ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md',say('Data dictionary and review notes','Giải thích dữ liệu và ghi chú kiểm tra'))}</p>`;
-    case 'methodology':return heading('How it works')+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
+    case 'methodology':return heading('How it works',`<button data-tour>${say('Replay the tour','Xem lại hướng dẫn nhanh')}</button>`)+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
       Annual rows follow consolidated Vietnamese Accounting Standards. Profit and equity include non-controlling interests.</p>
       <p>For 9M 2026, income and cash flow cover January through September. Q3 covers July through September. Each is compared with the same period in 2025. Balance sheets compare 30 September 2026 with 31 December 2025. Nine-month returns use the average of those balances and are unannualized. Banks show net interest income, brokers show operating revenue and other issuers show net sales. Compare like businesses when interpreting these figures.</p>
       <p>Annual returns use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>`,`<p>Nhấn / để tìm kiếm. Chọn doanh nghiệp, chọn báo cáo, rồi chọn một con số để xem nguồn.
@@ -541,7 +542,20 @@ function render() {
     const nav=active.parentElement;
     if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
   }
+  tourVisit();
   workspaceMotion(root,view==='home'?'home|':[view,company.ticker,statement,metric,year,quarter,comparison].join('|'));
+}
+// The tour opens on the first visit to the terminal, whichever page that is, and only once per browser.
+let toured=false;
+function openTour(){
+  startTour({languages:languageSwitch,onLeave(){
+    toured=true;root.querySelector('.rail .active')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+    try{localStorage.setItem('fs:tour','done');}catch{/* It then shows again next time. */}}});
+}
+function tourVisit(){
+  if(view==='home')return endTour();
+  if(tourOpen())return refreshTour(languageSwitch);
+  if(!toured&&read('tour')!=='done')openTour();
 }
 function navigate() {
   let [key,ticker,reportSlug,period]=location.hash.slice(1).split('/');
@@ -647,6 +661,7 @@ document.addEventListener('click',e=>{
   }
   if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
+  if('tour'in d)return openTour();
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
   if('chart'in d) {
@@ -748,7 +763,7 @@ document.addEventListener('change',async({target:el})=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='query')return document.querySelector('#results a')?.click();
-  if(e.target.matches('input,select,textarea')||dialog.open)return;
+  if(e.target.matches('input,select,textarea')||dialog.open||tourOpen())return;
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search();}
 });
 window.addEventListener('hashchange',navigate);

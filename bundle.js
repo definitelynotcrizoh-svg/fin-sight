@@ -2119,6 +2119,80 @@ function startMotion(home){
   return ()=>{scene.stop();finale.stop();effects.stop();controller.abort();reveal.disconnect();resize.disconnect();cancelAnimationFrame(frame);};
 }
 
+// A short guided tour, shown once when someone first opens the terminal. The Guide page can replay it.
+// Each step may name a part of the page to light up. A part that is missing or hidden is described
+// in the middle of the screen instead.
+const tourSteps=()=>[
+  {title:say('Welcome to FinSight','Chào mừng bạn đến với FinSight'),
+    text:say('Here you can read the financial statements of 30 large Vietnamese companies and see what each share might be worth. The tour has four short stops.','Tại đây bạn có thể đọc báo cáo tài chính của 30 doanh nghiệp lớn ở Việt Nam và xem mỗi cổ phiếu có thể đáng giá bao nhiêu. Phần hướng dẫn có bốn điểm dừng ngắn.')},
+  {at:['.rail a[href^="#values"]'],title:say('Start with Valuations','Bắt đầu từ Định giá'),
+    text:say('All 30 estimates beside their share prices. Select a company to see the assumptions and try your own. An estimate is not advice to buy or sell.','Cả 30 giá trị ước tính nằm cạnh giá cổ phiếu. Chọn một doanh nghiệp để xem các giả định và thử số của bạn. Ước tính không phải lời khuyên mua hay bán.')},
+  {at:['.rail a[href^="#financials"]'],title:say('Check the numbers in Analysis','Xem số liệu trong Phân tích'),
+    text:say('Income, balance sheet and cash flow for each company. Most figures link to the filing they came from, so you can check them yourself.','Kết quả kinh doanh, cân đối kế toán và dòng tiền của từng doanh nghiệp. Phần lớn số liệu có liên kết đến báo cáo gốc để bạn tự kiểm tra.')},
+  {at:['#search'],title:say('Find any company','Tìm doanh nghiệp bất kỳ'),
+    text:say('Search by name or ticker, such as FPT or Vinamilk. On a computer, press / to open it.','Tìm theo tên hoặc mã, ví dụ FPT hay Vinamilk. Trên máy tính, nhấn / để mở nhanh.')},
+  {at:['.rail a[href^="#methodology"]'],title:say('Need help later?','Cần xem lại?'),
+    text:say('Guide explains how the numbers are worked out. You can also replay this tour there.','Mục Hướng dẫn giải thích cách tính các con số. Bạn cũng có thể xem lại phần giới thiệu này ở đó.')}
+];
+let tourBox=null, tourAt=0, tourLeaving=()=>{};
+const tourOpen=()=>Boolean(tourBox?.open);
+function startTour({languages,onLeave}){
+  if(tourOpen())return;
+  if(!tourBox){
+    tourBox=document.createElement('dialog');
+    tourBox.className='tour';
+    tourBox.setAttribute('aria-labelledby','tour-title');tourBox.setAttribute('aria-describedby','tour-text');
+    document.body.append(tourBox);
+    tourBox.addEventListener('click',e=>{
+      const move=e.target.closest('[data-tour-go]')?.dataset.tourGo;
+      if(move==='end')endTour();
+      else if(move)drawTour(tourAt+Number(move),languages);
+    });
+    tourBox.addEventListener('keydown',e=>{
+      const step={ArrowRight:1,ArrowLeft:-1}[e.key];
+      if(step&&tourAt+step>=0&&tourAt+step<tourSteps().length){e.preventDefault();drawTour(tourAt+step,languages);}
+    });
+    // Escape closes a dialog by itself, so leaving is recorded here for every way out.
+    tourBox.addEventListener('close',()=>{document.documentElement.classList.remove('touring');tourLeaving();});
+    addEventListener('resize',()=>{if(tourOpen())placeTour();});
+  }
+  tourLeaving=onLeave;
+  document.documentElement.classList.add('touring');
+  tourBox.showModal();
+  drawTour(0,languages);
+}
+function endTour(){if(tourOpen())tourBox.close();}
+// Redraws the current stop after the page behind it changes, for example to the other language.
+function refreshTour(languages){if(tourOpen())drawTour(tourAt,languages);}
+function drawTour(index,languages){
+  tourAt=index;
+  const steps=tourSteps(), {title,text}=steps[index], last=index===steps.length-1;
+  tourBox.innerHTML=`<i class="tour-light" aria-hidden="true"></i><div class="tour-card">
+    <div class="tour-top"><small>${index?say(`Stop ${index} of ${steps.length-1}`,`Điểm ${index}/${steps.length-1}`):say('Quick tour','Hướng dẫn nhanh')}</small>${index?'':languages()}</div>
+    <h2 id="tour-title">${title}</h2><p id="tour-text">${text}</p>
+    <div class="tour-actions">${last?'':`<button class="plain" data-tour-go="end">${say('Skip','Bỏ qua')}</button>`}<span></span>
+      ${index>1?`<button data-tour-go="-1">${say('Back','Quay lại')}</button>`:''}
+      <button class="gold" data-tour-go="${last?'end':1}">${last?say('Start exploring','Bắt đầu khám phá'):index?say('Next','Tiếp theo'):say('Show me around','Xem hướng dẫn')}</button></div></div>`;
+  placeTour(true);
+  tourBox.querySelector('.gold').focus({preventScroll:true});
+}
+function placeTour(scroll=false){
+  const card=tourBox.querySelector('.tour-card'), light=tourBox.querySelector('.tour-light'), gap=16, edge=12;
+  const target=(tourSteps()[tourAt].at??[]).map(s=>document.querySelector(s)).find(el=>el?.getClientRects().length);
+  if(target&&scroll)target.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+  const at=target?.getBoundingClientRect(), {offsetWidth:w,offsetHeight:h}=card;
+  light.hidden=!at;tourBox.classList.toggle('dim',!at);
+  let left=(innerWidth-w)/2, top=(innerHeight-h)/2;
+  if(at){
+    Object.assign(light.style,{left:at.left-6+'px',top:at.top-6+'px',width:at.width+12+'px',height:at.height+12+'px'});
+    // The side menu leaves room to its right. Elsewhere the card goes below, or above near the bottom.
+    if(target.closest('.rail')?.offsetHeight>innerHeight/2){left=at.right+gap;top=at.top;}
+    else{left=at.left+at.width/2-w/2;top=at.bottom+gap+h<innerHeight?at.bottom+gap:at.top-gap-h;}
+  }
+  const inside=(value,size,room)=>Math.max(edge,Math.min(value,room-size-edge));
+  card.style.left=inside(left,w,innerWidth)+'px';card.style.top=inside(top,h,innerHeight)+'px';
+}
+
 
 // The build script supplies packagedData and the reviewed issuer profiles.
 const root = document.querySelector('#app');
@@ -2593,7 +2667,7 @@ function content() {
       ${yearControl(true)}
       <div class="tools"><button data-json>${say('Download JSON','Tải JSON')}</button><button data-import>${say('Import JSON','Nhập JSON')}</button><input hidden type="file" accept=".json" id="file"><button data-export>${say('Export CSV','Xuất CSV')}</button></div>
       ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md',say('Data dictionary and review notes','Giải thích dữ liệu và ghi chú kiểm tra'))}</p>`;
-    case 'methodology':return heading('How it works')+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
+    case 'methodology':return heading('How it works',`<button data-tour>${say('Replay the tour','Xem lại hướng dẫn nhanh')}</button>`)+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
       Annual rows follow consolidated Vietnamese Accounting Standards. Profit and equity include non-controlling interests.</p>
       <p>For 9M 2026, income and cash flow cover January through September. Q3 covers July through September. Each is compared with the same period in 2025. Balance sheets compare 30 September 2026 with 31 December 2025. Nine-month returns use the average of those balances and are unannualized. Banks show net interest income, brokers show operating revenue and other issuers show net sales. Compare like businesses when interpreting these figures.</p>
       <p>Annual returns use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>`,`<p>Nhấn / để tìm kiếm. Chọn doanh nghiệp, chọn báo cáo, rồi chọn một con số để xem nguồn.
@@ -2657,7 +2731,20 @@ function render() {
     const nav=active.parentElement;
     if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
   }
+  tourVisit();
   workspaceMotion(root,view==='home'?'home|':[view,company.ticker,statement,metric,year,quarter,comparison].join('|'));
+}
+// The tour opens on the first visit to the terminal, whichever page that is, and only once per browser.
+let toured=false;
+function openTour(){
+  startTour({languages:languageSwitch,onLeave(){
+    toured=true;root.querySelector('.rail .active')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+    try{localStorage.setItem('fs:tour','done');}catch{/* It then shows again next time. */}}});
+}
+function tourVisit(){
+  if(view==='home')return endTour();
+  if(tourOpen())return refreshTour(languageSwitch);
+  if(!toured&&read('tour')!=='done')openTour();
 }
 function navigate() {
   let [key,ticker,reportSlug,period]=location.hash.slice(1).split('/');
@@ -2763,6 +2850,7 @@ document.addEventListener('click',e=>{
   }
   if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
+  if('tour'in d)return openTour();
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
   if('chart'in d) {
@@ -2864,7 +2952,7 @@ document.addEventListener('change',async({target:el})=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='query')return document.querySelector('#results a')?.click();
-  if(e.target.matches('input,select,textarea')||dialog.open)return;
+  if(e.target.matches('input,select,textarea')||dialog.open||tourOpen())return;
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search();}
 });
 window.addEventListener('hashchange',navigate);

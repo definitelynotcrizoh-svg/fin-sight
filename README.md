@@ -14,6 +14,7 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 - Source-linked income statements, balance sheets, cash flows, ratios, segment summaries and custom ratios.
 - Historical ownership, annual meetings, segments, modeling and management targets for FPT, VNM and HPG. Dividend lines appear when captured.
 - A Valuations page with the estimate and share price of all 30 companies, listed A to Z beside the backtest results.
+- A short tour on the first visit to the terminal, in both languages. **Guide** can replay it.
 - Company search with / or Cmd/Ctrl + K, a screener, watchlist and saved notes.
 - Three-year user scenarios, interactive annual charts and links to market and ETF providers.
 - Side-by-side comparisons, sortable by revenue, growth, margin and ROE.
@@ -145,6 +146,7 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
 src/banks.js           Model and starting rules for banks and brokers
+src/tour.js            First-visit tour: its stops, text and placement
 src/board.js           Rows and export for the Valuations page
 data/financials.json   Sourced historical company data
 data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
@@ -155,6 +157,7 @@ bundle.js              Generated browser code and data; also works with file://
 test/finance.test.js   Annual calculations and data-quality tests
 test/home.test.js      Valuation story, tower scale and portfolio illustrations
 test/dcf.test.js       Perpetuity, equity bridge, sensitivity and export tests
+test/tour.test.js      Tour stops, languages and page targets
 test/board.test.js     Valuations page rows, order and export
 test/interim.test.js   VN30 membership, period handling, sources and exports
 docs/VN30.md           September 2026 source register
