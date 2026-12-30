@@ -1,5 +1,5 @@
 import { cashGap, startingPoint } from './valuation.js';
-import { endTour, refreshTour, startTour, tourOpen } from './tour.js';
+import { endTour, modelStops, refreshTour, startTour, tourOpen, tourSteps } from './tour.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
 import { say, tell, when, inVietnamese, setLanguage, languages, words } from './language.js';
@@ -478,7 +478,7 @@ function content() {
       ${yearControl(true)}
       <div class="tools"><button data-json>${say('Download JSON','Tải JSON')}</button><button data-import>${say('Import JSON','Nhập JSON')}</button><input hidden type="file" accept=".json" id="file"><button data-export>${say('Export CSV','Xuất CSV')}</button></div>
       ${documents(data.companies)}<p>${external(repo+'/blob/main/docs/DATA.md',say('Data dictionary and review notes','Giải thích dữ liệu và ghi chú kiểm tra'))}</p>`;
-    case 'methodology':return heading('How it works',`<button data-tour>${say('Replay the tour','Xem lại hướng dẫn nhanh')}</button>`)+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
+    case 'methodology':return heading('How it works',`<button data-tour="main">${say('Replay the tour','Xem lại hướng dẫn nhanh')}</button>`)+`${say(`<p>Press / to search. Select a company, choose a statement, then select any number to check its source.
       Annual rows follow consolidated Vietnamese Accounting Standards. Profit and equity include non-controlling interests.</p>
       <p>For 9M 2026, income and cash flow cover January through September. Q3 covers July through September. Each is compared with the same period in 2025. Balance sheets compare 30 September 2026 with 31 December 2025. Nine-month returns use the average of those balances and are unannualized. Banks show net interest income, brokers show operating revenue and other issuers show net sales. Compare like businesses when interpreting these figures.</p>
       <p>Annual returns use consecutive year-end balances. A missing baseline or non-positive denominator produces a dash. Display units change scale only. Inputs are rounded to whole VND billions.</p>`,`<p>Nhấn / để tìm kiếm. Chọn doanh nghiệp, chọn báo cáo, rồi chọn một con số để xem nguồn.
@@ -545,17 +545,29 @@ function render() {
   tourVisit();
   workspaceMotion(root,view==='home'?'home|':[view,company.ticker,statement,metric,year,quarter,comparison].join('|'));
 }
-// The tour opens on the first visit to the terminal, whichever page that is, and only once per browser.
-let toured=false;
-function openTour(){
-  startTour({languages:languageSwitch,onLeave(){
-    toured=true;root.querySelector('.rail .active')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
-    try{localStorage.setItem('fs:tour','done');}catch{/* It then shows again next time. */}}});
+// The first tour opens on the first visit to the terminal, whichever page that is. The second opens on
+// the next company valuation, unless the first was skipped. Each opens by itself once per browser.
+const tours={main:tourSteps,model:modelStops}, toured={};
+let touring, touredAt;
+const tourState=name=>toured[name]||read('tour-'+name);
+const onModel=()=>isBuiltIn()&&['dcf','value'].includes(view);
+function openTour(name){
+  touring=name;
+  startTour({stops:tours[name],languages:languageSwitch,onLeave(finished){
+    // Skipping a replay does not undo a tour that was finished before.
+    if(tourState(name)!=='done'){
+      toured[name]=finished?'done':'skipped';
+      try{localStorage.setItem('fs:tour-'+name,toured[name]);}catch{/* It then shows again next time. */}
+    }
+    touredAt=location.hash;
+    root.querySelector('.rail .active')?.scrollIntoView({block:'nearest',inline:'center',behavior:'instant'});
+  }});
 }
 function tourVisit(){
-  if(view==='home')return endTour();
+  if(view==='home'||(tourOpen()&&touring==='model'&&!onModel()))return endTour();
   if(tourOpen())return refreshTour(languageSwitch);
-  if(!toured&&read('tour')!=='done')openTour();
+  if(!tourState('main'))return openTour('main');
+  if(onModel()&&tourState('main')==='done'&&!tourState('model')&&location.hash!==touredAt)openTour('model');
 }
 function navigate() {
   let [key,ticker,reportSlug,period]=location.hash.slice(1).split('/');
@@ -661,7 +673,7 @@ document.addEventListener('click',e=>{
   }
   if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
-  if('tour'in d)return openTour();
+  if(d.tour)return openTour(d.tour);
   if(el.id==='search'||'search'in d)return search();
   if('audit'in d)return audit(d.audit,Number(d.y));
   if('chart'in d) {
@@ -885,7 +897,7 @@ function valuationPanel(){
   const pages=keys=>row?join([...new Set(keys.map(k=>(k==='shares'?row.shares:row.bridge[k]).page))],p=>external(company.interim.url+'#page='+p,say('p. ','tr. ')+p)+' '):'';
   const line=(sign,label,key,keys)=>`<tr><td><i>${sign}</i>${label}</td><td>${box(key,label)}</td><td>${pages(keys)}</td></tr>`;
   return `<div class="dcf">
-    ${heading('Discounted cash flow',select('dcf-company',valued(),company.ticker,'Valuation company')+`<button data-dcf-reset>${row?say('Reset to filings','Đặt lại theo báo cáo'):say('Reset to example','Đặt lại ví dụ')}</button>`)}
+    ${heading('Discounted cash flow',select('dcf-company',valued(),company.ticker,'Valuation company')+modelHelp()+`<button data-dcf-reset>${row?say('Reset to filings','Đặt lại theo báo cáo'):say('Reset to example','Đặt lại ví dụ')}</button>`)}
     <p>${say(`30 Sep 2026 · VND billion · Non-financial companies`,`30/9/2026 · tỷ đồng · Doanh nghiệp phi tài chính`)}${allValues()}</p>
     <div class="dcf-layout"><article class="dcf-inputs">
       <h3>${say('Assumptions','Giả định')}</h3>
@@ -1080,6 +1092,7 @@ function updateDCF(){
       ${v==null?'—':`<button data-cell="${i},${j}" title="WACC ${rate(wacc)} · ${say('terminal growth','tăng trưởng về sau')} ${rate(growths[j])}" style="background:rgba(${v>=enterprise?'255,212,42':'243,237,223'},${Math.min(.5,.06+Math.abs(v/enterprise-1)*.8)})">${perShare==null?num(v):v<inputs.claims?say('Below 0','Dưới 0'):num((v-inputs.claims)*1000/inputs.shares)}</button>`}</td>`)}</tr>`)}</tbody></table></div>
     <p class="hint">${say(`Gold cells are above your estimate and grey cells are below it. Select a cell to try its rates. The outlined cell uses your inputs. A dash marks an invalid combination. Export CSV saves this model and grid.`,`Ô vàng cao hơn ước tính của bạn, ô xám thấp hơn. Chọn một ô để thử tỷ lệ đó. Ô có viền dùng số bạn nhập. Dấu gạch ngang là kết hợp không hợp lệ. Xuất CSV lưu cả mô hình và bảng này.`)}</p>`;
 }
+const modelHelp=()=>isBuiltIn()?`<button data-tour="model">${say('How to use','Cách dùng')}</button>`:'';
 const allValues=()=>isBuiltIn()?` · <a href="#values">${say('See all 30 companies','Xem cả 30 doanh nghiệp')} →</a>`:'';
 // The Valuations page: every company's starting estimate beside its price.
 let boardKey='ticker', boardUp=true, boardGroup='all';
@@ -1120,7 +1133,7 @@ function bankPanel(){
       <input type="range" data-dcf-range="${key}" aria-label="${label}, ${say('slider','thanh trượt')}" min="${low}" max="${high}" step="${step}" value="${values[key]}"></div>`;};
   const fixed=(sign,label,value,source)=>`<tr><td><i>${sign}</i>${label}</td><td>${num(Math.abs(value))}</td><td>${source}</td></tr>`;
   return `<div class="dcf">
-    ${heading(broker?'Securities firm valuation':'Bank valuation',select('dcf-company',valued(),company.ticker,'Valuation company')+`<button data-dcf-reset>${say('Reset to filings','Đặt lại theo báo cáo')}</button>`)}
+    ${heading(broker?'Securities firm valuation':'Bank valuation',select('dcf-company',valued(),company.ticker,'Valuation company')+modelHelp()+`<button data-dcf-reset>${say('Reset to filings','Đặt lại theo báo cáo')}</button>`)}
     <p>${say('30 Sep 2026 · VND billion · Equity plus the profit it earns above the required return','30/9/2026 · tỷ đồng · Vốn chủ sở hữu cộng phần lợi nhuận vượt mức yêu cầu')}${allValues()}</p>
     <div class="dcf-layout"><article class="dcf-inputs">
       <h3>${say('Assumptions','Giả định')}</h3>

@@ -14,7 +14,7 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 - Source-linked income statements, balance sheets, cash flows, ratios, segment summaries and custom ratios.
 - Historical ownership, annual meetings, segments, modeling and management targets for FPT, VNM and HPG. Dividend lines appear when captured.
 - A Valuations page with the estimate and share price of all 30 companies, listed A to Z beside the backtest results.
-- A short tour on the first visit to the terminal, in both languages. **Guide** can replay it.
+- A short tour on the first visit to the terminal, in both languages. **Guide** can replay it. A second tour explains the sliders on a company's valuation page, and **How to use** replays it.
 - Company search with / or Cmd/Ctrl + K, a screener, watchlist and saved notes.
 - Three-year user scenarios, interactive annual charts and links to market and ETF providers.
 - Side-by-side comparisons, sortable by revenue, growth, margin and ROE.
@@ -146,7 +146,7 @@ src/app.js             UI rendering, navigation, chart and import/export
 src/finance.js         Financial calculations and dataset validation
 src/valuation.js       Rules for each company's starting DCF values
 src/banks.js           Model and starting rules for banks and brokers
-src/tour.js            First-visit tour: its stops, text and placement
+src/tour.js            Terminal and slider tours: their stops, text and placement
 src/board.js           Rows and export for the Valuations page
 data/financials.json   Sourced historical company data
 data/valuation.json    Debt, cash, shares, past costs and prices for the DCF
