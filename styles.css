@@ -726,4 +726,5 @@ dialog::backdrop{background:#0b0a07c9;backdrop-filter:blur(7px)}
 .offer-main .offer-button:hover{background:var(--gold-hi);color:var(--night)}
 .terminal .offers .support-pay{align-items:center;text-align:center}
 .support-pay img{width:min(280px,100%);height:auto;margin:16px 0;padding:12px;border-radius:12px;background:#fff}
+.support-pay b{color:#fff}.offer-main .support-pay{text-align:center;margin:8px 0 16px}.offer-main .support-pay img{width:min(230px,100%);margin:8px auto}.support-pay p{margin:0 0 8px}.qr-phone{font-size:15px}
 .qr-space{display:grid;place-items:center;width:min(260px,100%);aspect-ratio:1;margin:16px 0;padding:24px;border:2px dashed #6d5a22;border-radius:12px;color:var(--dim);font-size:15px}

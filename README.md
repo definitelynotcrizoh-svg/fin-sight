@@ -89,9 +89,9 @@ Share links as `?utm_source=ig&utm_campaign=ep5` before the `#` to see which pos
 
 `#support` and `#offers` are linked from the footers and found by search. Their settings are the four values at the top of `src/offers.js`; run `node scripts/build.mjs` after changing them.
 
-- `supportQR`: save the payment code beside `index.html` as `support-qr.png` (or `.jpg`, `.svg`) and enter that name. Until then the page shows an empty space.
+- `supportQR`: save the payment code beside `index.html` as `support-qr.png` (or `.jpg`, `.svg`) and enter that name. If it is empty, the page shows an empty space.
 - `supportName`: the account name people should see before they pay. This is public.
-- `kitReady`: leave `false` until the learning kit's files exist. While it is `false` the page says it is not on sale.
+- `kitReady`: `true` puts the learning kit on sale, with the payment code and steps on the packages page. `false` shows it as coming soon.
 - `kitPrice`: the kit's price in dong.
 
 The site cannot take payments or lock pages. Orders are handled by hand on Instagram.
