@@ -8,6 +8,10 @@ FinSight is an independent financial intelligence project founded by Chris Lam. 
 
 Built as a first-year university fintech project using **HTML, CSS, and plain JavaScript**. The site is in Vietnamese and English. No API keys, database, paid data feed or `npm install` are needed. The animation libraries are saved in `vendor/`.
 
+## Stock filter
+
+`#screener` filters the VN30 by up to 16 criteria and by sector. The calculations are in `src/screener.js`; `data/profits.json` holds the profit that belongs to each parent company's shareholders, with filing page numbers. P/E, ROE and 12-month profit use full-year 2025 plus nine months of 2026 minus the same nine months of 2025. ROE divides by equity at 30 September 2026. Prices are the dated closing prices used by the valuations, not live quotes. Saved filters stay in the browser. Imported datasets keep the earlier single-metric screener.
+
 ## What it does
 
 - Company dashboard with nine-month earnings, assets and unannualized returns. Banks show net interest income and brokers show operating revenue.

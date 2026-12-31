@@ -4,6 +4,7 @@ import { kitPeek, offerLinks, offersPage, supportPage } from './offers.js';
 import { countAction, countPage, refuseStats, statsCode, statsPath, statsRefused } from './stats.js';
 import { plainBank, plainDCF } from './plain.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
+import { cleanScreen, passes, screenCriteria, screenCSV, screenExamples, screenGroups, screenMatches, screenRows, screenStops, sortScreen } from './screener.js';
 import { bankStart, excessReturns, bankSensitivity, bankCSV } from './banks.js';
 import { say, tell, when, inVietnamese, setLanguage, languages, words } from './language.js';
 import { discountedCashFlow, sensitivity, valuationCSV, BALANCES, INCOME, CASH, SNAPSHOT, interimRows, interimCSV, analyze, annualRows, growth, ratio, scenario, toCSV, validateDataset } from './finance.js';
@@ -459,7 +460,8 @@ function content() {
     case 'financials':return statementsPanel();
     case 'overview':return overview();
     case 'charts':return chartPanel();
-    case 'industry':case 'dashboard':case 'compare':case 'screener':case 'watchlist':
+    case 'screener':return isBuiltIn()?screenPanel():comparePanel();
+    case 'industry':case 'dashboard':case 'compare':case 'watchlist':
       return comparePanel()+(view==='dashboard'?heading('Net profit by company')+chart(data.companies,'netProfit'):'');
     case 'estimates':return guidance();
     case 'news':return heading('Company results')+resultsCard(company)+(profile()?eventCard(company):'')+`<p>${external(marketUrl(company),say('More company updates on TradingView','Thêm tin doanh nghiệp trên TradingView'))}</p>`;
@@ -553,6 +555,7 @@ function render() {
   updateValuation();
   if(view==='modeling') project();
   if(view==='financials') filterRows();
+  if(view==='screener'&&isBuiltIn()) screenPasses();
   for(const active of document.querySelectorAll('.tabs .active, .rail .active')){
     const nav=active.parentElement;
     if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
@@ -644,7 +647,7 @@ function changeData(next) {
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
-  document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
+  document.querySelectorAll('details[open]:not(.pick-box)').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
 
   // Launch immediately on ordinary taps. Leave new tabs and modified clicks native.
@@ -722,6 +725,7 @@ document.addEventListener('click',e=>{
     else{const grid=sensitivity(draft);set('wacc',grid.rows[i].wacc);set('terminal',grid.growths[j]);}
     return updateValuation();
   }
+  if(screenClick(d))return;
   if(d.boardGroup){boardGroup=d.boardGroup;render();return root.querySelector(`[data-board-group="${boardGroup}"]`)?.focus({preventScroll:true});}
   if(d.boardSort){
     boardUp=d.boardSort===boardKey?!boardUp:d.boardSort==='ticker';boardKey=d.boardSort;
@@ -734,6 +738,11 @@ document.addEventListener('click',e=>{
       if(document.querySelector('#dcf-result [role=alert]'))return notify(say('Check the valuation inputs before exporting.','Kiểm tra lại số liệu định giá trước khi xuất.'));
       if(view==='value')return download(company.ticker+'-valuation.csv',bankCSV(company,dcfDrafts.get(company.ticker),bankRow(company)),'text/csv;charset=utf-8');
       return download(company.ticker+'-DCF.csv',valuationCSV(company,dcfDrafts.get(company.ticker),valuationRow(company)),'text/csv;charset=utf-8');
+    }
+    if(view==='screener'&&isBuiltIn()){
+      const list=screenFound();
+      if(!list.length)return notify(say('No company passes this filter.','Không có doanh nghiệp nào qua bộ lọc này.'));
+      return download('stock-filter.csv',screenCSV(list,packagedValuation.priceDate),'text/csv;charset=utf-8');
     }
     if(['screener','watchlist','industry','compare','dashboard'].includes(view)){
       const list=[...document.querySelectorAll('.panel tbody [data-watch]')].map(el=>data.companies.find(c=>c.ticker===el.dataset.watch));
@@ -769,6 +778,7 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('input',({target:el})=>{
+  if(el.dataset.edge)return screenSlide(el);
   if(el.dataset.dcfRange||el.dataset.dcf)act(view==='value'?'slider-bank':'slider-dcf');
   if(el.dataset.dcfRange){document.querySelector(`[data-dcf="${el.dataset.dcfRange}"]`).value=el.value;return updateValuation();}
   if(el.dataset.dcf)return updateValuation();
@@ -783,11 +793,13 @@ document.addEventListener('input',({target:el})=>{
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='request')act('signup-message');
+  if(e.target.id==='screen-save'){e.preventDefault();return saveScreen(e.target.elements.name.value);}
   if(e.target.id!=='criteria')return;
   e.preventDefault();threshold=document.querySelector('#threshold').value;render();
 });
 document.addEventListener('change',async({target:el})=>{
   const value=el.value;
+  if(el.dataset.exact)return screenType(el);
   switch(el.id){
     case 'file':try {
       const file=el.files[0];if(!file)return;
@@ -1161,6 +1173,133 @@ function boardPanel(){
     <div class="cards">${past(say('Non-financial companies','Doanh nghiệp phi tài chính'),packagedRecord,say('That is too few to trust.','Như vậy là quá ít để tin cậy.'))}
       ${past(say('Banks and brokers','Ngân hàng và chứng khoán'),packagedBankRecord,say('Simply ranking them by equity ÷ price did about as well.','Chỉ xếp hạng theo vốn chủ sở hữu ÷ giá cũng cho kết quả tương đương.'))}</div>
   </div>`;
+}
+// The stock filter. The figures and rules are in src/screener.js. A slider at either end sets no limit.
+let screenData, screenSort='cap', screenUp=false;
+const screenAll=()=>screenData??=screenRows(data.companies,packagedValuation,packagedBanks,packagedProfits,valuationBoard(data.companies,packagedValuation,packagedBanks));
+const screenSectors=()=>[...new Set(screenAll().map(r=>r.sector))];
+const parsed=text=>{try{return JSON.parse(text);}catch{return null;}};
+let screenNow;
+const screenState=()=>screenNow??=cleanScreen(parsed(read('screen'))??screenExamples()[0],screenSectors());
+const savedScreens=()=>{const list=parsed(read('screens'));return (Array.isArray(list)?list:[]).filter(s=>typeof s?.name==='string').slice(0,12);};
+const screenFound=()=>sortScreen(screenMatches(screenAll(),screenState()),screenSort,screenUp);
+const screenUnit=u=>({dong:say('VND','đồng'),billion:say('VND billion','tỷ đồng'),times:say('times','lần'),percent:'%'})[u];
+const screenDigits=c=>c.unit==='dong'||c.unit==='billion'?0:c.step<.1?2:1;
+const screenValue=(c,v)=>v==null?'—':num(v,screenDigits(c))+({times:'×',percent:'%'}[c.unit]??'');
+function screenRule(c){
+  const rule=screenState().rules[c.key], stops=screenStops(screenAll(),c), last=stops.length-1;
+  // A typed limit may fall between two stops. The handle then rests on the nearest stop inside it.
+  const low=rule[0]==null?0:Math.max(0,stops.findIndex(x=>x>=rule[0])<0?last:stops.findIndex(x=>x>=rule[0]));
+  const high=rule[1]==null?last:Math.max(0,stops.findLastIndex(x=>x<=rule[1]));
+  const slide=(edge,at,label)=>`<input type="range" min="0" max="${last}" step="1" value="${at}" data-edge="${edge}" data-rule="${c.key}" aria-label="${c.name}: ${label}" aria-valuetext="${screenValue(c,stops[at])}">`;
+  const type=(edge,label)=>`<label>${label}<input type="number" step="any" data-exact="${edge}" data-rule="${c.key}" value="${rule[edge]??''}" placeholder="${say('Any','Tất cả')}" aria-label="${c.name}: ${label}"></label>`;
+  return `<article class="rule" data-rule-card="${c.key}"><div class="rule-head"><h3>${c.name}</h3><span data-passes></span><button class="plain" data-screen-remove="${c.key}" aria-label="${say('Remove','Bỏ')} ${c.name}">×</button></div>
+    <p>${c.text}</p>
+    <div class="rule-range" style="--a:${low/last};--b:${1-high/last}">${slide(0,low,say('from','từ'))}${slide(1,high,say('to','đến'))}</div>
+    <div class="rule-ends"><span>${screenValue(c,stops[0])}</span><span>${screenValue(c,stops[last])}</span></div>
+    <div class="rule-exact">${type(0,say('From','Từ'))}${type(1,say('To','Đến'))}<em>${screenUnit(c.unit)}</em></div></article>`;
+}
+function screenResults(){
+  const state=screenState(), list=screenFound(), all=screenAll(), chosen=screenCriteria().filter(c=>Object.hasOwn(state.rules,c.key));
+  const base=['price','cap','pe','pb','roe'], columns=[...chosen,...screenCriteria().filter(c=>base.includes(c.key)&&!Object.hasOwn(state.rules,c.key))];
+  const head=(key,label,used)=>`<th class="${used?'used':''}" aria-sort="${key!==screenSort?'none':screenUp?'ascending':'descending'}"><button class="plain" data-screen-sort="${key}">${label} ${key===screenSort?screenUp?'↑':'↓':'↕'}</button></th>`;
+  // When nothing passes, name the criterion whose removal would bring back the most companies.
+  const loosen=()=>chosen.map(c=>{const rules={...state.rules};delete rules[c.key];return {c,n:screenMatches(all,{...state,rules}).length};}).sort((a,b)=>b.n-a.n)[0];
+  const way=list.length?null:loosen();
+  return `<div class="screen-count" role="status"><strong>${list.length}</strong><span>${say(`of ${all.length} companies pass`,`trong ${all.length} doanh nghiệp đạt`)}</span></div>
+  ${list.length?`<div class="scroll"><table class="peers"><thead><tr>${head('ticker',say('Company','Doanh nghiệp'))}${join(columns,c=>head(c.key,c.name+(c.unit==='billion'?` (${say('VND bn','tỷ')})`:''),chosen.includes(c)))}</tr></thead><tbody>
+    ${join(list,r=>`<tr><td><div class="wrap"><a class="company-link" href="#${available('dcf',r.company)?'dcf':'value'}/${r.ticker}">${logo(r.company)}<span><b>${r.ticker}</b><small>${escapeHTML(tell(r.company.name))}</small></span></a>${bookmark(r.company)}</div></td>${join(columns,c=>`<td class="${chosen.includes(c)?'used':''}">${screenValue(c,r[c.key])}</td>`)}</tr>`)}</tbody></table></div>`
+  :`<div class="screen-none"><h3>${say('No company passes every criterion.','Không có doanh nghiệp nào đạt mọi tiêu chí.')}</h3>${way?.n?`<p>${say(`Without “${way.c.name}”, ${way.n} would pass.`,`Nếu bỏ “${way.c.name}”, sẽ có ${way.n} doanh nghiệp đạt.`)}</p><button data-screen-remove="${way.c.key}">${say('Remove it','Bỏ tiêu chí này')}</button>`:`<p>${say('Widen a range or remove a criterion.','Hãy nới khoảng hoặc bỏ bớt tiêu chí.')}</p>`}</div>`}`;
+}
+function screenPanel(){
+  const state=screenState(), criteria=screenCriteria(), chosen=criteria.filter(c=>Object.hasOwn(state.rules,c.key)), saved=savedScreens();
+  const same=s=>JSON.stringify(cleanScreen(s,screenSectors()))===JSON.stringify(state);
+  const chip=(attribute,label,on)=>`<button ${attribute} class="chip ${on?'on':''}" aria-pressed="${on}">${label}</button>`;
+  return `<div class="screen">${heading(say('Stock filter','Bộ lọc cổ phiếu'),`<button data-screen-clear>${say('Start over','Làm lại')}</button>`)}
+  <p>${say('Choose criteria, then drag the range. The list updates as you drag.','Chọn tiêu chí rồi kéo khoảng giá trị. Danh sách đổi ngay khi bạn kéo.')}</p>
+  <p class="hint">${say(`VN30 companies · September 2026 filings · Prices on ${priceDay()}, not live`,`Doanh nghiệp VN30 · Báo cáo tháng 9/2026 · Giá ngày ${priceDay()}, không phải giá trực tiếp`)}</p>
+  <div class="chips"><b>${say('Examples','Bộ lọc mẫu')}</b>${join(screenExamples(),s=>chip(`data-screen-example="${s.key}"`,s.name,same(s)))}</div>
+  ${saved.length?`<div class="chips"><b>${say('Your filters','Bộ lọc của bạn')}</b>${join(saved.map((s,i)=>({s,i})),({s,i})=>`<span class="chip-pair">${chip(`data-screen-saved="${i}"`,escapeHTML(s.name),same(s))}<button class="chip" data-screen-forget="${i}" aria-label="${say('Delete','Xóa')} ${escapeHTML(s.name)}">×</button></span>`)}</div>`:''}
+  <div class="screen-body"><section class="screen-pick"><details class="pick-box" ${matchMedia('(max-width:900px)').matches?'':'open'}><summary>${say('Add criteria','Thêm tiêu chí')}</summary>
+    ${join(screenGroups(),g=>`<h4>${g.name}</h4><div class="chips">${join(criteria.filter(c=>c.group===g.key),c=>chip(`data-screen-toggle="${c.key}"`,c.name,Object.hasOwn(state.rules,c.key)))}</div>`)}
+    <h4>${say('Sector','Ngành')}</h4><div class="chips">${join(screenSectors(),s=>chip(`data-screen-sector="${escapeHTML(s)}"`,escapeHTML(tell(s)),state.sectors.includes(s)))}</div></details></section>
+  <section class="screen-rules"><h3>${say('Your criteria','Tiêu chí đang dùng')}<span data-total></span></h3>${chosen.length?`<div class="rule-grid">${join(chosen,screenRule)}</div>`:`<p class="empty-rules">${say('No criteria yet. Add one to start filtering.','Chưa có tiêu chí nào. Thêm một tiêu chí để bắt đầu lọc.')}</p>`}
+    <form id="screen-save"><input name="name" maxlength="40" required placeholder="${say('Name this filter','Đặt tên bộ lọc')}" aria-label="${say('Filter name','Tên bộ lọc')}"><button class="gold">${say('Save','Lưu')}</button></form>
+    <div id="screen-results">${screenResults()}</div></section></div>
+  <p class="scope-note"><b>${say('A company that passes is not a recommendation to buy.','Doanh nghiệp đạt bộ lọc không phải là khuyến nghị mua.')}</b> ${say('A dash means the figure is unavailable or does not apply, and a filter on it leaves the company out. FPT stopped consolidating FPT Telecom in 2026, so its growth is not like for like. Filters are saved only in this browser.','Dấu gạch nghĩa là không có số liệu hoặc không áp dụng, và lọc theo tiêu chí đó sẽ loại doanh nghiệp này. FPT ngừng hợp nhất FPT Telecom từ 2026 nên tăng trưởng không cùng cơ sở so sánh. Bộ lọc chỉ được lưu trong trình duyệt này.')}</p></div>`;
+}
+function screenRefresh(){
+  const state=screenState();
+  save('screen',JSON.stringify(state));
+  document.querySelector('#screen-results').innerHTML=screenResults();
+  screenPasses();
+}
+// Beside each criterion: how many companies pass it alone.
+function screenPasses(){
+  document.querySelector('[data-total]').textContent=say(`${screenFound().length} of ${screenAll().length} pass`,`${screenFound().length}/${screenAll().length} mã đạt`);
+  for(const card of document.querySelectorAll('[data-rule-card]')){
+    const key=card.dataset.ruleCard, n=screenAll().filter(r=>passes(r[key],screenState().rules[key])).length;
+    card.querySelector('[data-passes]').textContent=say(`${n} pass`,`${n} mã đạt`);
+  }
+}
+function screenRedraw(focus){
+  save('screen',JSON.stringify(screenState()));
+  const open=document.querySelector('.pick-box')?.open, y=scrollY;
+  render();
+  if(open!=null)document.querySelector('.pick-box').open=open;
+  scrollTo({top:y,behavior:'instant'});
+  if(focus)document.querySelector(focus)?.focus({preventScroll:true});
+}
+function screenSlide(el){
+  const key=el.dataset.rule, edge=Number(el.dataset.edge), c=screenCriteria().find(x=>x.key===key), stops=screenStops(screenAll(),c), last=stops.length-1;
+  const box=el.parentElement, both=[...box.querySelectorAll('input')];
+  // The handles may touch but not cross.
+  el.value=edge?Math.max(Number(el.value),Number(both[0].value)):Math.min(Number(el.value),Number(both[1].value));
+  const at=Number(el.value), limit=at===(edge?last:0)?null:stops[at];
+  screenState().rules[key][edge]=limit;
+  el.setAttribute('aria-valuetext',screenValue(c,stops[at]));
+  box.style.setProperty(edge?'--b':'--a',edge?1-at/last:at/last);
+  // At the right end both handles sit on top of each other: keep the one that can still move in front.
+  both[0].style.zIndex=Number(both[0].value)===last?3:'';
+  box.parentElement.querySelector(`[data-exact="${edge}"]`).value=limit??'';
+  screenRefresh();
+}
+function screenType(el){
+  const value=el.value.trim()===''?null:Number(el.value), rule=screenState().rules[el.dataset.rule];
+  rule[Number(el.dataset.exact)]=Number.isFinite(value)?value:null;
+  // A range typed the wrong way round is turned the right way.
+  if(rule[0]!=null&&rule[1]!=null&&rule[0]>rule[1])rule.reverse();
+  screenRedraw();
+}
+function saveScreen(name){
+  const label=name.trim();if(!label)return;
+  const list=savedScreens().filter(s=>s.name!==label);
+  if(list.length>=12)return notify(say('You can keep up to 12 filters. Delete one first.','Bạn có thể lưu tối đa 12 bộ lọc. Hãy xóa bớt một bộ lọc.'));
+  if(save('screens',JSON.stringify([...list,{name:label,...screenState()}]))){notify(say('Filter saved in this browser.','Đã lưu bộ lọc trong trình duyệt này.'));screenRedraw();}
+}
+function screenClick(d){
+  const state=view==='screener'&&isBuiltIn()?screenState():null;
+  if(!state)return false;
+  if(d.screenSort){
+    screenUp=d.screenSort===screenSort?!screenUp:d.screenSort==='ticker';screenSort=d.screenSort;
+    screenRefresh();document.querySelector(`[data-screen-sort="${screenSort}"]`)?.focus({preventScroll:true});
+  }
+  else if(d.screenToggle){
+    const key=d.screenToggle;
+    if(Object.hasOwn(state.rules,key))delete state.rules[key];else state.rules[key]=[null,null];
+    screenRedraw(`[data-screen-toggle="${key}"]`);
+  }
+  else if(d.screenRemove){delete state.rules[d.screenRemove];screenRedraw('.pick-box summary');}
+  else if(d.screenSector!=null){
+    state.sectors=state.sectors.includes(d.screenSector)?state.sectors.filter(s=>s!==d.screenSector):[...state.sectors,d.screenSector];
+    screenRedraw(`[data-screen-sector="${CSS.escape(d.screenSector)}"]`);
+  }
+  else if(d.screenExample){screenNow=cleanScreen(screenExamples().find(s=>s.key===d.screenExample),screenSectors());screenRedraw(`[data-screen-example="${d.screenExample}"]`);}
+  else if(d.screenSaved){screenNow=cleanScreen(savedScreens()[d.screenSaved],screenSectors());screenRedraw(`[data-screen-saved="${d.screenSaved}"]`);}
+  else if(d.screenForget){save('screens',JSON.stringify(savedScreens().filter((s,i)=>i!==Number(d.screenForget))));screenRedraw();}
+  else if('screenClear'in d){screenNow={sectors:[],rules:{}};screenRedraw('[data-screen-clear]');}
+  else return false;
+  return true;
 }
 // Banks and securities firms: the Valuation tab. The model is in src/banks.js.
 const bankRow=c=>isBuiltIn()?packagedBanks.companies[c.ticker]:null;

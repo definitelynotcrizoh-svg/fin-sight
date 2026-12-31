@@ -6,6 +6,7 @@ const packagedValuation = {"asOf":"2026-09-30","unit":"VND billion","sharesUnit"
 const packagedBanks = {"asOf":"2026-09-30","unit":"VND billion","sharesUnit":"million","priceDate":"2026-12-29","companies":{"ACB":{"equity":{"value":104013,"page":4},"minority":{"value":0,"page":4},"profits":[{"period":"FY 2024","value":16790},{"period":"FY 2025","value":15625},{"period":"9M 2026","value":13312,"page":6}],"books":[{"date":"Dec 2023","value":70956},{"date":"Dec 2024","value":83462},{"date":"Dec 2025","value":94520},{"date":"Sep 2026","value":104013}],"shares":5804.422,"filedShares":5804.422,"industry":"Bank (Money Center)","beta":0.76,"price":19000},"BID":{"equity":{"value":203020,"page":5},"minority":{"value":5857,"page":5},"profits":[{"period":"FY 2024","value":25140},{"period":"FY 2025","value":29904},{"period":"9M 2026","value":23278,"page":7}],"books":[{"date":"Dec 2023","value":117951},{"date":"Dec 2024","value":139677},{"date":"Dec 2025","value":167990},{"date":"Sep 2026","value":197163}],"shares":9175.44,"filedShares":7778.23,"industry":"Bank (Money Center)","beta":0.76,"price":23050,"notes":{"shares":"Includes the 18% bonus shares of December 2026."}},"CTG":{"equity":{"value":207466,"page":5},"minority":{"value":1294,"page":5},"profits":[{"period":"FY 2024","value":25348},{"period":"FY 2025","value":34604},{"period":"9M 2026","value":31492,"page":8}],"books":[{"date":"Dec 2023","value":125011},{"date":"Dec 2024","value":147534},{"date":"Dec 2025","value":178449},{"date":"Sep 2026","value":206172}],"shares":7766.945,"filedShares":7766.945,"industry":"Bank (Money Center)","beta":0.76,"price":27850},"HDB":{"equity":{"value":94304,"page":4},"minority":{"value":4593,"page":4},"profits":[{"period":"FY 2024","value":12763},{"period":"FY 2025","value":16524},{"period":"9M 2026","value":14177,"page":6}],"books":[{"date":"Dec 2023","value":44469},{"date":"Dec 2024","value":54491},{"date":"Dec 2025","value":75570},{"date":"Sep 2026","value":89711}],"shares":6506.859,"filedShares":5005.276,"industry":"Bank (Money Center)","beta":0.76,"price":20250,"notes":{"shares":"Includes the 30% bonus shares of October 2026. Convertible bonds are not counted."}},"LPB":{"equity":{"value":46592,"page":4},"minority":{"value":0,"page":4},"profits":[{"period":"FY 2024","value":9721},{"period":"FY 2025","value":11422},{"period":"9M 2026","value":8361,"page":7}],"books":[{"date":"Dec 2023","value":34117},{"date":"Dec 2024","value":43338},{"date":"Dec 2025","value":47192},{"date":"Sep 2026","value":46592}],"shares":2987.282,"filedShares":2987.282,"industry":"Bank (Money Center)","beta":0.76,"price":31550,"notes":{"text":"The filing covers the bank alone."}},"MBB":{"equity":{"value":164142,"page":4},"minority":{"value":7125,"page":4},"profits":[{"period":"FY 2024","value":22634},{"period":"FY 2025","value":26779},{"period":"9M 2026","value":23784,"page":6}],"books":[{"date":"Dec 2023","value":92738},{"date":"Dec 2024","value":112149},{"date":"Dec 2025","value":136136},{"date":"Sep 2026","value":157017}],"shares":10268.631,"filedShares":10068.75,"industry":"Bank (Money Center)","beta":0.76,"price":16950,"since":[{"text":"199.9 million shares sold privately, after costs","value":3016,"url":"https://www.tinnhanhchungkhoan.vn/mb-phan-phoi-gan-het-200-trieu-co-phieu-thu-hon-3016-ty-dong-post402889.html"}]},"SHB":{"equity":{"value":79200,"page":5},"minority":{"value":0,"page":5},"profits":[{"period":"FY 2024","value":9322},{"period":"FY 2025","value":11960},{"period":"9M 2026","value":11447,"page":7}],"books":[{"date":"Dec 2023","value":50098},{"date":"Dec 2024","value":58067},{"date":"Dec 2025","value":68131},{"date":"Sep 2026","value":79200}],"shares":5322.307,"filedShares":4594.2,"industry":"Bank (Money Center)","beta":0.76,"price":9320,"since":[{"text":"459.3 million shares sold to shareholders at VND 12,500","value":5742,"url":"https://vtv.vn/shb-nang-von-dieu-le-len-53228-ty-dong-100261211150958641.htm"},{"text":"200 million shares sold privately, after costs","value":3300,"url":"https://antt.nguoiduatin.vn/shb-tang-von-dieu-le-vuot-47900-ty-dong-sau-dot-chao-ban-co-phieu-205260428100216149.htm"},{"text":"69.2 million shares sold to staff","value":692,"url":"https://index.vn/tin-tuc/shb-dieu-chinh-ket-qua-esop-hoan-tra-gan-214-ty-dong-cho-nguoi-lao-dong"},{"text":"Cash dividend of VND 600 a share, 29 December","value":-3193,"url":"https://www.vietnam.vn/shb-huy-dong-lien-tiep-1-800-ty-dong-trai-phieu-rieng-le-chot-lich-chi-khoang-3-193-ty-dong-tra-co-tuc"}]},"SSB":{"equity":{"value":43249,"page":7},"minority":{"value":0,"page":7},"profits":[{"period":"FY 2024","value":4816},{"period":"FY 2025","value":5510},{"period":"9M 2026","value":3154,"page":9}],"books":[{"date":"Dec 2023","value":30297},{"date":"Dec 2024","value":35003},{"date":"Dec 2025","value":40373},{"date":"Sep 2026","value":43249}],"shares":3468.8,"filedShares":3428.8,"industry":"Bank (Money Center)","beta":0.76,"price":14350,"since":[{"text":"40 million shares sold to staff","value":400,"url":"https://antt.nguoiduatin.vn/seabank-chot-ngay-phat-hanh-co-phieu-esop-cho-684-can-bo-nhan-vien-205260723193620158.htm"}],"notes":{"text":"Profit in 2025 included a large one-off gain from selling an investment."}},"SSI":{"equity":{"value":39352,"page":6},"minority":{"value":231,"page":6},"profits":[{"period":"FY 2024","value":2835},{"period":"FY 2025","value":4106},{"period":"9M 2026","value":3634,"page":13}],"books":[{"date":"Dec 2023","value":23100},{"date":"Dec 2024","value":26676},{"date":"Dec 2025","value":31936},{"date":"Sep 2026","value":39121}],"shares":3000.501,"filedShares":3003.294,"industry":"Brokerage & Investment Banking","beta":1.17,"price":16650},"STB":{"equity":{"value":64137,"page":4},"minority":{"value":0,"page":4},"profits":[{"period":"FY 2024","value":10087},{"period":"FY 2025","value":5939},{"period":"9M 2026","value":4278,"page":5}],"books":[{"date":"Dec 2023","value":45734},{"date":"Dec 2024","value":54972},{"date":"Dec 2025","value":59867},{"date":"Sep 2026","value":64137}],"shares":1885.216,"filedShares":1885.216,"industry":"Bank (Money Center)","beta":0.76,"price":66100},"TCB":{"equity":{"value":197325,"page":8},"minority":{"value":10238,"page":8},"profits":[{"period":"FY 2024","value":21523},{"period":"FY 2025","value":25290},{"period":"9M 2026","value":21964,"page":10}],"books":[{"date":"Dec 2023","value":130299},{"date":"Dec 2024","value":145419},{"date":"Dec 2025","value":170045},{"date":"Sep 2026","value":187087}],"shares":10659.001,"filedShares":7086.24,"industry":"Bank (Money Center)","beta":0.76,"price":18150,"since":[{"text":"29.6 million shares sold to staff","value":296,"url":"https://www.tinnhanhchungkhoan.vn/techcombank-tcb-411-nhan-vien-chi-gan-2965-ty-dong-mua-co-phieu-esop-voi-gia-10000-dongco-phieu-post403308.html"}],"notes":{"shares":"Includes the 50% bonus shares of October 2026."}},"TCX":{"equity":{"value":47406,"page":11},"minority":{"value":0,"page":11},"profits":[{"period":"FY 2024","value":3850},{"period":"FY 2025","value":5683},{"period":"9M 2026","value":4587,"page":16}],"books":[{"date":"Dec 2023","value":23630},{"date":"Dec 2024","value":26297},{"date":"Dec 2025","value":44100},{"date":"Sep 2026","value":47406}],"shares":3329.34,"filedShares":3329.34,"industry":"Brokerage & Investment Banking","beta":1.17,"price":22900,"notes":{"text":"The filing covers the company alone."}},"VCB":{"equity":{"value":253761,"page":17},"minority":{"value":92,"page":17},"profits":[{"period":"FY 2024","value":33831},{"period":"FY 2025","value":35178},{"period":"9M 2026","value":33032,"page":20}],"books":[{"date":"Dec 2023","value":164919},{"date":"Dec 2024","value":196113},{"date":"Dec 2025","value":224487},{"date":"Sep 2026","value":253669}],"shares":8355.675,"filedShares":8355.675,"industry":"Bank (Money Center)","beta":0.76,"price":44500},"VIB":{"equity":{"value":49766,"page":9},"minority":{"value":0,"page":9},"profits":[{"period":"FY 2024","value":7204},{"period":"FY 2025","value":7285},{"period":"9M 2026","value":6071,"page":12}],"books":[{"date":"Dec 2023","value":37940},{"date":"Dec 2024","value":41862},{"date":"Dec 2025","value":46905},{"date":"Sep 2026","value":49766}],"shares":3735.386,"filedShares":3404.006,"industry":"Bank (Money Center)","beta":0.76,"price":13450,"notes":{"shares":"Includes the 9.5% bonus shares and staff shares registered after September 2026."}},"VPB":{"equity":{"value":200078,"page":6},"minority":{"value":13115,"page":6},"profits":[{"period":"FY 2024","value":15779},{"period":"FY 2025","value":23990},{"period":"9M 2026","value":23227,"page":8}],"books":[{"date":"Dec 2023","value":134631},{"date":"Dec 2024","value":141905},{"date":"Dec 2025","value":167903},{"date":"Sep 2026","value":186963}],"shares":10000,"filedShares":7933.924,"industry":"Bank (Money Center)","beta":0.76,"price":18150,"notes":{"shares":"Includes the 26% bonus shares registered in October 2026."}}}};
 const packagedRecord = {"end":"2026-12-29","valuations":57,"miss":43,"close":20,"correlation":0.13,"above":9,"aboveBeat":3,"companies":{"BSR":[{"date":"2023-04-17","value":16076,"price":16400,"change":91,"index":49},{"date":"2024-04-15","value":47967,"price":18900,"change":59,"index":29},{"date":"2025-04-15","value":28020,"price":15950,"change":83,"index":28},{"date":"2026-04-15","value":12462,"price":26150,"change":-31,"index":-13}],"FPT":[{"date":"2023-04-17","value":55583,"price":79600,"change":5,"index":49},{"date":"2024-04-15","value":87797,"price":111600,"change":-37,"index":29},{"date":"2025-04-15","value":86295,"price":116000,"change":-48,"index":28},{"date":"2026-04-15","value":83600,"price":75100,"change":-31,"index":-13}],"GAS":[{"date":"2023-04-17","value":94951,"price":97200,"change":5,"index":49},{"date":"2024-04-15","value":103198,"price":76000,"change":7,"index":29},{"date":"2025-04-15","value":93545,"price":58200,"change":28,"index":28},{"date":"2026-04-15","value":109331,"price":79200,"change":-12,"index":-13}],"GVR":[{"date":"2023-04-17","value":5905,"price":15400,"change":65,"index":49},{"date":"2024-04-15","value":7908,"price":29800,"change":-16,"index":29},{"date":"2025-04-15","value":9352,"price":24400,"change":2,"index":28},{"date":"2026-04-15","value":11017,"price":33000,"change":-26,"index":-13}],"HPG":[{"date":"2023-04-17","value":22838,"price":20850,"change":29,"index":49},{"date":"2024-04-15","value":16797,"price":28500,"change":-5,"index":29},{"date":"2025-04-15","value":4121,"price":25850,"change":-5,"index":28},{"date":"2026-04-15","value":6081,"price":28050,"change":-27,"index":-13}],"MCH":[{"date":"2023-04-17","value":63978,"price":65400,"change":328,"index":49},{"date":"2024-04-15","value":111969,"price":128000,"change":106,"index":29},{"date":"2025-04-15","value":117527,"price":118000,"change":32,"index":28},{"date":"2026-04-15","value":73641,"price":140000,"change":-11,"index":-13}],"MSN":[{"date":"2023-04-17","value":null,"price":78100,"change":-21,"index":49},{"date":"2024-04-15","value":null,"price":66900,"change":-7,"index":29},{"date":"2025-04-15","value":6883,"price":58500,"change":6,"index":28},{"date":"2026-04-15","value":14410,"price":77200,"change":-20,"index":-13}],"MWG":[{"date":"2023-04-17","value":25535,"price":39850,"change":86,"index":49},{"date":"2024-04-15","value":24368,"price":49900,"change":48,"index":29},{"date":"2025-04-15","value":25941,"price":57100,"change":29,"index":28},{"date":"2026-04-15","value":35090,"price":80000,"change":-17,"index":-13}],"SAB":[{"date":"2023-04-17","value":116221,"price":164000,"change":-30,"index":49},{"date":"2024-04-15","value":54805,"price":55000,"change":0,"index":29},{"date":"2025-04-15","value":70636,"price":48700,"change":6,"index":28},{"date":"2026-04-15","value":49868,"price":46150,"change":1,"index":-13}],"VHM":[{"date":"2023-04-17","value":33444,"price":50300,"change":98,"index":49},{"date":"2024-04-15","value":138765,"price":42400,"change":135,"index":29},{"date":"2025-04-15","value":53902,"price":57500,"change":73,"index":28},{"date":"2026-04-15","value":63939,"price":137000,"change":-27,"index":-13}],"VIC":[{"date":"2023-04-17","value":null,"price":52900,"change":822,"index":49},{"date":"2024-04-15","value":null,"price":47000,"change":938,"index":29},{"date":"2025-04-15","value":null,"price":70500,"change":592,"index":28},{"date":"2026-04-15","value":null,"price":177000,"change":38,"index":-13}],"VJC":[{"date":"2023-04-17","value":null,"price":99600,"change":88,"index":49},{"date":"2024-04-15","value":null,"price":105900,"change":77,"index":29},{"date":"2025-04-15","value":null,"price":83300,"change":125,"index":28},{"date":"2026-04-15","value":null,"price":178200,"change":5,"index":-13}],"VNM":[{"date":"2023-04-17","value":49864,"price":71700,"change":1,"index":49},{"date":"2024-04-15","value":75028,"price":64900,"change":6,"index":29},{"date":"2025-04-15","value":89099,"price":56300,"change":17,"index":28},{"date":"2026-04-15","value":69494,"price":61300,"change":-1,"index":-13}],"VPL":[{"date":"2026-04-15","value":null,"price":84000,"change":11,"index":-13}],"VRE":[{"date":"2023-04-17","value":7755,"price":28300,"change":-19,"index":49},{"date":"2024-04-15","value":14133,"price":22500,"change":2,"index":29},{"date":"2025-04-15","value":8508,"price":20300,"change":13,"index":28},{"date":"2026-04-15","value":7911,"price":29300,"change":-22,"index":-13}]}};
 const packagedBankRecord = {"end":"2026-12-29","valuations":57,"miss":35,"close":36,"over":35,"correlation":0.47,"bookCorrelation":0.46,"above":26,"aboveBeat":18,"below":16,"belowBeat":6,"companies":{"ACB":[{"date":"2023-04-17","value":29350,"price":25000,"change":50,"index":49},{"date":"2024-04-15","value":39836,"price":26850,"change":17,"index":29},{"date":"2025-04-15","value":45698,"price":24100,"change":10,"index":28},{"date":"2026-04-15","value":36897,"price":23800,"change":-7,"index":-13}],"BID":[{"date":"2023-04-17","value":18762,"price":45000,"change":-10,"index":49},{"date":"2024-04-15","value":31591,"price":49700,"change":-28,"index":29},{"date":"2025-04-15","value":40596,"price":36500,"change":-19,"index":28},{"date":"2026-04-15","value":45109,"price":40300,"change":-27,"index":-13}],"CTG":[{"date":"2023-04-17","value":24511,"price":29200,"change":58,"index":49},{"date":"2024-04-15","value":32906,"price":33450,"change":23,"index":29},{"date":"2025-04-15","value":47917,"price":37750,"change":9,"index":28},{"date":"2026-04-15","value":41814,"price":35050,"change":-19,"index":-13}],"HDB":[{"date":"2023-04-17","value":22264,"price":19300,"change":168,"index":49},{"date":"2024-04-15","value":31694,"price":23500,"change":81,"index":29},{"date":"2025-04-15","value":39124,"price":20550,"change":66,"index":28},{"date":"2026-04-15","value":36041,"price":26350,"change":0,"index":-13}],"LPB":[{"date":"2023-04-17","value":17075,"price":14300,"change":277,"index":49},{"date":"2024-04-15","value":22304,"price":18700,"change":124,"index":29},{"date":"2025-04-15","value":32705,"price":33150,"change":8,"index":28},{"date":"2026-04-15","value":36441,"price":47700,"change":-30,"index":-13}],"MBB":[{"date":"2023-04-17","value":26444,"price":18250,"change":114,"index":49},{"date":"2024-04-15","value":38084,"price":23400,"change":42,"index":29},{"date":"2025-04-15","value":44247,"price":23000,"change":23,"index":28},{"date":"2026-04-15","value":36268,"price":26600,"change":-20,"index":-13}],"SHB":[{"date":"2023-04-17","value":15833,"price":11800,"change":37,"index":49},{"date":"2024-04-15","value":20757,"price":11350,"change":20,"index":29},{"date":"2025-04-15","value":24669,"price":11900,"change":-1,"index":28},{"date":"2026-04-15","value":24024,"price":15400,"change":-36,"index":-13}],"SSB":[{"date":"2023-04-17","value":13222,"price":31350,"change":-25,"index":49},{"date":"2024-04-15","value":16057,"price":22350,"change":-12,"index":29},{"date":"2025-04-15","value":18581,"price":18600,"change":-7,"index":28},{"date":"2026-04-15","value":18757,"price":16900,"change":2,"index":-13}],"SSI":[{"date":"2023-04-17","value":12531,"price":21350,"change":46,"index":49},{"date":"2024-04-15","value":16594,"price":34950,"change":-14,"index":29},{"date":"2025-04-15","value":13097,"price":23300,"change":1,"index":28},{"date":"2026-04-15","value":13797,"price":28700,"change":-27,"index":-13}],"STB":[{"date":"2023-04-17","value":15460,"price":25900,"change":155,"index":49},{"date":"2024-04-15","value":29988,"price":27500,"change":140,"index":29},{"date":"2025-04-15","value":50858,"price":38450,"change":72,"index":28},{"date":"2026-04-15","value":46958,"price":64300,"change":3,"index":-13}],"TCB":[{"date":"2023-04-17","value":42816,"price":29450,"change":100,"index":49},{"date":"2024-04-15","value":58334,"price":44400,"change":32,"index":29},{"date":"2025-04-15","value":33828,"price":26000,"change":10,"index":28},{"date":"2026-04-15","value":34803,"price":31850,"change":-13,"index":-13}],"TCX":[{"date":"2026-04-15","value":21969,"price":52000,"change":-37,"index":-13}],"VCB":[{"date":"2023-04-17","value":43409,"price":88400,"change":-10,"index":49},{"date":"2024-04-15","value":57788,"price":92000,"change":-27,"index":29},{"date":"2025-04-15","value":50416,"price":60000,"change":-25,"index":28},{"date":"2026-04-15","value":48048,"price":59900,"change":-25,"index":-13}],"VIB":[{"date":"2023-04-17","value":28449,"price":20650,"change":33,"index":49},{"date":"2024-04-15","value":34895,"price":22500,"change":-1,"index":29},{"date":"2025-04-15","value":33042,"price":18450,"change":0,"index":28},{"date":"2026-04-15","value":24594,"price":17350,"change":-10,"index":-13}],"VPB":[{"date":"2023-04-17","value":19401,"price":20450,"change":29,"index":49},{"date":"2024-04-15","value":21212,"price":18600,"change":35,"index":29},{"date":"2025-04-15","value":22750,"price":16900,"change":42,"index":28},{"date":"2026-04-15","value":23904,"price":27350,"change":-15,"index":-13}]}};
+const packagedProfits = {"asOf":"2026-09-30","unit":"VND billion","basis":"Profit attributable to the parent company’s shareholders: full year 2025, nine months of 2026, and the same nine months of 2025 as shown in the 2026 filing.","companies":{"ACB":{"year":15625,"now":13312,"before":12840,"page":6},"BID":{"year":29904,"now":23278,"before":18548,"page":7},"BSR":{"year":5214,"now":24899,"before":2152,"page":6,"annualPage":43},"CTG":{"year":34604,"now":31492,"before":23538,"page":8},"FPT":{"year":9376,"now":7778,"before":6867,"page":7,"annualPage":12},"GAS":{"year":11414,"now":13381,"before":10053,"page":5,"annualPage":76},"GVR":{"year":5319,"now":7750,"before":4624,"page":10,"annualPage":82},"HDB":{"year":16524,"now":14177,"before":11396,"page":6},"HPG":{"year":15453,"now":23582,"before":11589,"page":6,"annualPage":99},"LPB":{"year":11422,"now":8361,"before":7692,"page":7},"MBB":{"year":26779,"now":23784,"before":18016,"page":6},"MCH":{"year":6667,"now":5178,"before":4588,"page":9,"annualPage":69},"MSN":{"year":4108,"now":8042,"before":2634,"page":12,"annualPage":69},"MWG":{"year":7034,"now":9111,"before":4965,"page":12,"annualPage":86},"SAB":{"year":4424,"now":3584,"before":3361,"page":10,"annualPage":69},"SHB":{"year":11960,"now":11447,"before":9750,"page":7},"SSB":{"year":5510,"now":3154,"before":5405,"page":9},"SSI":{"year":4106,"now":3634,"before":3289,"page":13},"STB":{"year":5939,"now":4278,"before":8692,"page":5},"TCB":{"year":25290,"now":21964,"before":18615,"page":10},"TCX":{"year":5683,"now":4587,"before":4050,"page":16},"VCB":{"year":35178,"now":33032,"before":26549,"page":20},"VHM":{"year":41895,"now":71381,"before":14381,"page":13,"annualPage":92},"VIB":{"year":7285,"now":6071,"before":5637,"page":12},"VIC":{"year":11350,"now":38342,"before":6678,"page":10,"annualPage":110},"VJC":{"year":2123,"now":1716,"before":1612,"page":8,"annualPage":90},"VNM":{"year":9410,"now":8560,"before":6570,"page":12,"annualPage":11},"VPB":{"year":23990,"now":23227,"before":16033,"page":8},"VPL":{"year":1102,"now":2829,"before":428,"page":9,"annualPage":69},"VRE":{"year":6446,"now":4737,"before":3787,"page":9,"annualPage":255}}};
 // Vietnamese and English. Sentences sit beside each other in the code as say('English','Tiếng Việt').
 // Short labels that repeat, and text that comes from the data files, are looked up here with tell().
 // Vietnamese is the first language. A visitor's choice is remembered in the browser.
@@ -599,6 +600,88 @@ function boardCSV(rows,priceDate){
   return [['Ticker','Company','Model','Estimated value VND per share','Price VND '+priceDate,'Gap %','Rough starting point'],
     ...rows.map(r=>[r.ticker,r.company.name,r.model==='dcf'?'Discounted cash flow':'Excess return on equity',
       r.value==null?'Below zero':Math.round(r.value),r.price,r.gap==null?'':Number(r.gap.toFixed(1)),r.rough?'Yes':'No'])]
+    .map(row=>row.map(csvCell).join(',')).join('\r\n');
+}
+
+// The stock filter. Every figure comes from the September 2026 filings and the closing prices the
+// valuations use. A criterion that does not apply to a company is null, and a filter on it leaves
+// that company out instead of guessing.
+
+// Profit over the latest twelve months: last year, plus this year so far, minus the same months last year.
+const lastTwelve=p=>p.year+p.now-p.before;
+
+function screenRows(companies,valuation,banks,profits,board){
+  const estimates=new Map(board.map(r=>[r.ticker,r]));
+  return companies.flatMap(company=>{
+    const t=company.ticker, bank=banks.companies[t], firm=valuation.companies[t], row=bank??firm, p=profits.companies[t];
+    if(!row||!p)return [];
+    const r=interimRows(company)[0], q=interimRows(company,true)[0];
+    const shares=bank?bank.shares:firm.shares.value, minority=(bank?bank.minority:firm.bridge.minority).value;
+    const cap=row.price*shares/1000, equity=r.equity-minority, profit=lastTwelve(p);
+    const debt=firm?firm.bridge.shortDebt.value+firm.bridge.longDebt.value:null;
+    const over=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?a/b:null, percent=x=>x==null?null:x*100;
+    return [{company,ticker:t,sector:company.sector,price:row.price,cap,
+      pe:over(cap,profit),pb:over(cap,equity),gap:estimates.get(t)?.gap??null,
+      profitGrowth:percent(r.profitGrowth),quarterGrowth:percent(q.profitGrowth),revenueGrowth:firm?percent(r.revenueGrowth):null,
+      roe:percent(over(profit,equity)),netMargin:firm?percent(over(r.netProfit,r.revenue)):null,grossMargin:firm?percent(over(r.grossProfit,r.revenue)):null,
+      profit,debt:firm?over(debt,r.equity):null,cashShare:firm?percent(over(r.cash+firm.bridge.deposits.value,cap)):null,
+      current:firm?over(r.currentAssets,r.currentLiabilities):null,cashFlow:firm?percent(over(r.operatingCashFlow,r.netProfit)):null}];
+  });
+}
+
+// unit: dong, billion, times or percent. step: how finely the slider moves.
+const screenGroups=()=>[
+  {key:'price',name:say('Price and size','Giá và quy mô')},{key:'value',name:say('Valuation','Định giá')},
+  {key:'growth',name:say('Growth','Tăng trưởng')},{key:'return',name:say('Profitability','Sinh lời')},{key:'safety',name:say('Financial strength','Sức khỏe tài chính')}];
+const screenCriteria=()=>[
+  {key:'price',group:'price',unit:'dong',step:100,name:say('Share price','Giá cổ phiếu'),text:say('Closing price.','Giá đóng cửa.')},
+  {key:'cap',group:'price',unit:'billion',step:1000,name:say('Market value','Vốn hóa'),text:say('Share price × number of shares.','Giá × số cổ phiếu.')},
+  {key:'profit',group:'price',unit:'billion',step:100,name:say('12-month profit','Lợi nhuận 12 tháng'),text:say('Profit that belongs to the company’s own shareholders over the latest 12 months.','Lợi nhuận thuộc về cổ đông công ty mẹ trong 12 tháng gần nhất.')},
+  {key:'pe',group:'value',unit:'times',step:.1,name:'P/E',text:say('Market value ÷ 12-month profit.','Vốn hóa ÷ lợi nhuận 12 tháng.')},
+  {key:'pb',group:'value',unit:'times',step:.1,name:'P/B',text:say('Market value ÷ shareholders’ equity.','Vốn hóa ÷ vốn chủ sở hữu.')},
+  {key:'gap',group:'value',unit:'percent',step:1,name:say('FinSight estimate against price','Ước tính FinSight so với giá'),text:say('Above 0% means the estimate is higher than the price. It does not mean the share is cheap.','Trên 0% nghĩa là ước tính cao hơn giá. Không có nghĩa là cổ phiếu rẻ.')},
+  {key:'profitGrowth',group:'growth',unit:'percent',step:1,name:say('Profit growth, 9 months','Tăng trưởng lợi nhuận 9 tháng'),text:say('Against the same nine months of 2025.','So với 9 tháng năm 2025.')},
+  {key:'quarterGrowth',group:'growth',unit:'percent',step:1,name:say('Profit growth, Q3','Tăng trưởng lợi nhuận quý 3'),text:say('Against Q3 2025.','So với quý 3/2025.')},
+  {key:'revenueGrowth',group:'growth',unit:'percent',step:1,name:say('Revenue growth, 9 months','Tăng trưởng doanh thu 9 tháng'),text:say('Against the same nine months of 2025. Not used for banks and brokers.','So với 9 tháng năm 2025. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'roe',group:'return',unit:'percent',step:.5,name:'ROE',text:say('12-month profit ÷ shareholders’ equity.','Lợi nhuận 12 tháng ÷ vốn chủ sở hữu.')},
+  {key:'netMargin',group:'return',unit:'percent',step:.5,name:say('Net margin','Biên lợi nhuận ròng'),text:say('Net profit ÷ revenue, nine months. Not used for banks and brokers.','Lợi nhuận sau thuế ÷ doanh thu, 9 tháng. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'grossMargin',group:'return',unit:'percent',step:.5,name:say('Gross margin','Biên lợi nhuận gộp'),text:say('Gross profit ÷ revenue, nine months. Not used for banks and brokers.','Lợi nhuận gộp ÷ doanh thu, 9 tháng. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'debt',group:'safety',unit:'times',step:.05,name:say('Debt ÷ equity','Nợ vay ÷ vốn chủ'),text:say('Loans and bonds only. Not used for banks and brokers.','Chỉ tính các khoản vay. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'cashShare',group:'safety',unit:'percent',step:.5,name:say('Cash ÷ market value','Tiền mặt ÷ vốn hóa'),text:say('Cash and short-term investments. Not used for banks and brokers.','Tiền và đầu tư ngắn hạn. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'current',group:'safety',unit:'times',step:.05,name:say('Current ratio','Khả năng trả nợ ngắn hạn'),text:say('Current assets ÷ current liabilities. Not used for banks and brokers.','Tài sản ngắn hạn ÷ nợ ngắn hạn. Không dùng cho ngân hàng và chứng khoán.')},
+  {key:'cashFlow',group:'safety',unit:'percent',step:1,name:say('Operating cash ÷ profit','Tiền kinh doanh ÷ lợi nhuận'),text:say('Above 100% means more cash came in than profit, nine months. Not used for banks and brokers.','Trên 100% nghĩa là tiền thu về nhiều hơn lợi nhuận, 9 tháng. Không dùng cho ngân hàng và chứng khoán.')}];
+
+// Ready-made examples. They show how to combine criteria and are not advice.
+const screenExamples=()=>[
+  {key:'cheap',name:say('Low P/E, high ROE','P/E thấp, ROE cao'),rules:{pe:[null,8],roe:[18,null]}},
+  {key:'growing',name:say('Growing profit','Lợi nhuận đang tăng'),rules:{profitGrowth:[20,null],quarterGrowth:[20,null]}},
+  {key:'solid',name:say('Little debt, strong cash flow','Ít nợ, dòng tiền tốt'),rules:{debt:[null,.5],cashFlow:[80,null]}},
+  {key:'banks',name:say('Banks below 1.5× book','Ngân hàng P/B dưới 1,5'),sectors:['Banking'],rules:{pb:[null,1.5]}}];
+
+// The slider stops at each company's own figure, so one step adds or removes about one company and
+// a single extreme figure cannot squeeze everyone else into a corner. The last stop is rounded up.
+function screenStops(rows,{key,step}){
+  const known=rows.map(r=>r[key]).filter(x=>x!=null), tidy=x=>Number(x.toFixed(4));
+  return [...new Set([...known.map(x=>tidy(Math.floor(x/step+1e-9)*step)),tidy(Math.ceil(Math.max(...known)/step-1e-9)*step)])].sort((a,b)=>a-b);
+}
+const passes=(value,[low,high])=>value!=null&&(low==null||value>=low)&&(high==null||value<=high);
+function screenMatches(rows,{sectors=[],rules={}}){
+  return rows.filter(r=>(!sectors.length||sectors.includes(r.sector))&&Object.entries(rules).every(([key,rule])=>passes(r[key],rule)));
+}
+function sortScreen(rows,key,ascending){
+  const way=ascending?1:-1;
+  return [...rows].sort((a,b)=>key==='ticker'?way*a.ticker.localeCompare(b.ticker):a[key]==null?(b[key]==null?0:1):b[key]==null?-1:way*(a[key]-b[key])||a.ticker.localeCompare(b.ticker));
+}
+// Saved filters come from browser storage, so anything unexpected in them is dropped.
+function cleanScreen(saved,sectors){
+  const keys=new Set(screenCriteria().map(c=>c.key)), edge=x=>Number.isFinite(x)?x:null, rules={};
+  for(const [key,rule] of Object.entries(saved?.rules??{}))if(keys.has(key)&&Array.isArray(rule))rules[key]=[edge(rule[0]),edge(rule[1])];
+  return {sectors:(Array.isArray(saved?.sectors)?saved.sectors:[]).filter(s=>sectors.includes(s)),rules};
+}
+function screenCSV(rows,priceDate){
+  const list=screenCriteria(), unit={dong:'VND',billion:'VND billion',times:'x',percent:'%'};
+  return [['Ticker','Company','Sector',...list.map(c=>`${c.key} (${unit[c.unit]})`),'Prices on'],
+    ...rows.map(r=>[r.ticker,r.company.name,r.sector,...list.map(c=>r[c.key]==null?'':Number(r[c.key].toFixed(2))),priceDate])]
     .map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 
@@ -2859,7 +2942,8 @@ function content() {
     case 'financials':return statementsPanel();
     case 'overview':return overview();
     case 'charts':return chartPanel();
-    case 'industry':case 'dashboard':case 'compare':case 'screener':case 'watchlist':
+    case 'screener':return isBuiltIn()?screenPanel():comparePanel();
+    case 'industry':case 'dashboard':case 'compare':case 'watchlist':
       return comparePanel()+(view==='dashboard'?heading('Net profit by company')+chart(data.companies,'netProfit'):'');
     case 'estimates':return guidance();
     case 'news':return heading('Company results')+resultsCard(company)+(profile()?eventCard(company):'')+`<p>${external(marketUrl(company),say('More company updates on TradingView','Thêm tin doanh nghiệp trên TradingView'))}</p>`;
@@ -2953,6 +3037,7 @@ function render() {
   updateValuation();
   if(view==='modeling') project();
   if(view==='financials') filterRows();
+  if(view==='screener'&&isBuiltIn()) screenPasses();
   for(const active of document.querySelectorAll('.tabs .active, .rail .active')){
     const nav=active.parentElement;
     if(active.offsetLeft+active.offsetWidth>nav.clientWidth) nav.scrollLeft=active.offsetLeft-14;
@@ -3044,7 +3129,7 @@ function changeData(next) {
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
-  document.querySelectorAll('details[open]').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
+  document.querySelectorAll('details[open]:not(.pick-box)').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
 
   // Launch immediately on ordinary taps. Leave new tabs and modified clicks native.
@@ -3122,6 +3207,7 @@ document.addEventListener('click',e=>{
     else{const grid=sensitivity(draft);set('wacc',grid.rows[i].wacc);set('terminal',grid.growths[j]);}
     return updateValuation();
   }
+  if(screenClick(d))return;
   if(d.boardGroup){boardGroup=d.boardGroup;render();return root.querySelector(`[data-board-group="${boardGroup}"]`)?.focus({preventScroll:true});}
   if(d.boardSort){
     boardUp=d.boardSort===boardKey?!boardUp:d.boardSort==='ticker';boardKey=d.boardSort;
@@ -3134,6 +3220,11 @@ document.addEventListener('click',e=>{
       if(document.querySelector('#dcf-result [role=alert]'))return notify(say('Check the valuation inputs before exporting.','Kiểm tra lại số liệu định giá trước khi xuất.'));
       if(view==='value')return download(company.ticker+'-valuation.csv',bankCSV(company,dcfDrafts.get(company.ticker),bankRow(company)),'text/csv;charset=utf-8');
       return download(company.ticker+'-DCF.csv',valuationCSV(company,dcfDrafts.get(company.ticker),valuationRow(company)),'text/csv;charset=utf-8');
+    }
+    if(view==='screener'&&isBuiltIn()){
+      const list=screenFound();
+      if(!list.length)return notify(say('No company passes this filter.','Không có doanh nghiệp nào qua bộ lọc này.'));
+      return download('stock-filter.csv',screenCSV(list,packagedValuation.priceDate),'text/csv;charset=utf-8');
     }
     if(['screener','watchlist','industry','compare','dashboard'].includes(view)){
       const list=[...document.querySelectorAll('.panel tbody [data-watch]')].map(el=>data.companies.find(c=>c.ticker===el.dataset.watch));
@@ -3169,6 +3260,7 @@ document.addEventListener('click',e=>{
   render();
 });
 document.addEventListener('input',({target:el})=>{
+  if(el.dataset.edge)return screenSlide(el);
   if(el.dataset.dcfRange||el.dataset.dcf)act(view==='value'?'slider-bank':'slider-dcf');
   if(el.dataset.dcfRange){document.querySelector(`[data-dcf="${el.dataset.dcfRange}"]`).value=el.value;return updateValuation();}
   if(el.dataset.dcf)return updateValuation();
@@ -3183,11 +3275,13 @@ document.addEventListener('input',({target:el})=>{
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='request')act('signup-message');
+  if(e.target.id==='screen-save'){e.preventDefault();return saveScreen(e.target.elements.name.value);}
   if(e.target.id!=='criteria')return;
   e.preventDefault();threshold=document.querySelector('#threshold').value;render();
 });
 document.addEventListener('change',async({target:el})=>{
   const value=el.value;
+  if(el.dataset.exact)return screenType(el);
   switch(el.id){
     case 'file':try {
       const file=el.files[0];if(!file)return;
@@ -3561,6 +3655,133 @@ function boardPanel(){
     <div class="cards">${past(say('Non-financial companies','Doanh nghiệp phi tài chính'),packagedRecord,say('That is too few to trust.','Như vậy là quá ít để tin cậy.'))}
       ${past(say('Banks and brokers','Ngân hàng và chứng khoán'),packagedBankRecord,say('Simply ranking them by equity ÷ price did about as well.','Chỉ xếp hạng theo vốn chủ sở hữu ÷ giá cũng cho kết quả tương đương.'))}</div>
   </div>`;
+}
+// The stock filter. The figures and rules are in src/screener.js. A slider at either end sets no limit.
+let screenData, screenSort='cap', screenUp=false;
+const screenAll=()=>screenData??=screenRows(data.companies,packagedValuation,packagedBanks,packagedProfits,valuationBoard(data.companies,packagedValuation,packagedBanks));
+const screenSectors=()=>[...new Set(screenAll().map(r=>r.sector))];
+const parsed=text=>{try{return JSON.parse(text);}catch{return null;}};
+let screenNow;
+const screenState=()=>screenNow??=cleanScreen(parsed(read('screen'))??screenExamples()[0],screenSectors());
+const savedScreens=()=>{const list=parsed(read('screens'));return (Array.isArray(list)?list:[]).filter(s=>typeof s?.name==='string').slice(0,12);};
+const screenFound=()=>sortScreen(screenMatches(screenAll(),screenState()),screenSort,screenUp);
+const screenUnit=u=>({dong:say('VND','đồng'),billion:say('VND billion','tỷ đồng'),times:say('times','lần'),percent:'%'})[u];
+const screenDigits=c=>c.unit==='dong'||c.unit==='billion'?0:c.step<.1?2:1;
+const screenValue=(c,v)=>v==null?'—':num(v,screenDigits(c))+({times:'×',percent:'%'}[c.unit]??'');
+function screenRule(c){
+  const rule=screenState().rules[c.key], stops=screenStops(screenAll(),c), last=stops.length-1;
+  // A typed limit may fall between two stops. The handle then rests on the nearest stop inside it.
+  const low=rule[0]==null?0:Math.max(0,stops.findIndex(x=>x>=rule[0])<0?last:stops.findIndex(x=>x>=rule[0]));
+  const high=rule[1]==null?last:Math.max(0,stops.findLastIndex(x=>x<=rule[1]));
+  const slide=(edge,at,label)=>`<input type="range" min="0" max="${last}" step="1" value="${at}" data-edge="${edge}" data-rule="${c.key}" aria-label="${c.name}: ${label}" aria-valuetext="${screenValue(c,stops[at])}">`;
+  const type=(edge,label)=>`<label>${label}<input type="number" step="any" data-exact="${edge}" data-rule="${c.key}" value="${rule[edge]??''}" placeholder="${say('Any','Tất cả')}" aria-label="${c.name}: ${label}"></label>`;
+  return `<article class="rule" data-rule-card="${c.key}"><div class="rule-head"><h3>${c.name}</h3><span data-passes></span><button class="plain" data-screen-remove="${c.key}" aria-label="${say('Remove','Bỏ')} ${c.name}">×</button></div>
+    <p>${c.text}</p>
+    <div class="rule-range" style="--a:${low/last};--b:${1-high/last}">${slide(0,low,say('from','từ'))}${slide(1,high,say('to','đến'))}</div>
+    <div class="rule-ends"><span>${screenValue(c,stops[0])}</span><span>${screenValue(c,stops[last])}</span></div>
+    <div class="rule-exact">${type(0,say('From','Từ'))}${type(1,say('To','Đến'))}<em>${screenUnit(c.unit)}</em></div></article>`;
+}
+function screenResults(){
+  const state=screenState(), list=screenFound(), all=screenAll(), chosen=screenCriteria().filter(c=>Object.hasOwn(state.rules,c.key));
+  const base=['price','cap','pe','pb','roe'], columns=[...chosen,...screenCriteria().filter(c=>base.includes(c.key)&&!Object.hasOwn(state.rules,c.key))];
+  const head=(key,label,used)=>`<th class="${used?'used':''}" aria-sort="${key!==screenSort?'none':screenUp?'ascending':'descending'}"><button class="plain" data-screen-sort="${key}">${label} ${key===screenSort?screenUp?'↑':'↓':'↕'}</button></th>`;
+  // When nothing passes, name the criterion whose removal would bring back the most companies.
+  const loosen=()=>chosen.map(c=>{const rules={...state.rules};delete rules[c.key];return {c,n:screenMatches(all,{...state,rules}).length};}).sort((a,b)=>b.n-a.n)[0];
+  const way=list.length?null:loosen();
+  return `<div class="screen-count" role="status"><strong>${list.length}</strong><span>${say(`of ${all.length} companies pass`,`trong ${all.length} doanh nghiệp đạt`)}</span></div>
+  ${list.length?`<div class="scroll"><table class="peers"><thead><tr>${head('ticker',say('Company','Doanh nghiệp'))}${join(columns,c=>head(c.key,c.name+(c.unit==='billion'?` (${say('VND bn','tỷ')})`:''),chosen.includes(c)))}</tr></thead><tbody>
+    ${join(list,r=>`<tr><td><div class="wrap"><a class="company-link" href="#${available('dcf',r.company)?'dcf':'value'}/${r.ticker}">${logo(r.company)}<span><b>${r.ticker}</b><small>${escapeHTML(tell(r.company.name))}</small></span></a>${bookmark(r.company)}</div></td>${join(columns,c=>`<td class="${chosen.includes(c)?'used':''}">${screenValue(c,r[c.key])}</td>`)}</tr>`)}</tbody></table></div>`
+  :`<div class="screen-none"><h3>${say('No company passes every criterion.','Không có doanh nghiệp nào đạt mọi tiêu chí.')}</h3>${way?.n?`<p>${say(`Without “${way.c.name}”, ${way.n} would pass.`,`Nếu bỏ “${way.c.name}”, sẽ có ${way.n} doanh nghiệp đạt.`)}</p><button data-screen-remove="${way.c.key}">${say('Remove it','Bỏ tiêu chí này')}</button>`:`<p>${say('Widen a range or remove a criterion.','Hãy nới khoảng hoặc bỏ bớt tiêu chí.')}</p>`}</div>`}`;
+}
+function screenPanel(){
+  const state=screenState(), criteria=screenCriteria(), chosen=criteria.filter(c=>Object.hasOwn(state.rules,c.key)), saved=savedScreens();
+  const same=s=>JSON.stringify(cleanScreen(s,screenSectors()))===JSON.stringify(state);
+  const chip=(attribute,label,on)=>`<button ${attribute} class="chip ${on?'on':''}" aria-pressed="${on}">${label}</button>`;
+  return `<div class="screen">${heading(say('Stock filter','Bộ lọc cổ phiếu'),`<button data-screen-clear>${say('Start over','Làm lại')}</button>`)}
+  <p>${say('Choose criteria, then drag the range. The list updates as you drag.','Chọn tiêu chí rồi kéo khoảng giá trị. Danh sách đổi ngay khi bạn kéo.')}</p>
+  <p class="hint">${say(`VN30 companies · September 2026 filings · Prices on ${priceDay()}, not live`,`Doanh nghiệp VN30 · Báo cáo tháng 9/2026 · Giá ngày ${priceDay()}, không phải giá trực tiếp`)}</p>
+  <div class="chips"><b>${say('Examples','Bộ lọc mẫu')}</b>${join(screenExamples(),s=>chip(`data-screen-example="${s.key}"`,s.name,same(s)))}</div>
+  ${saved.length?`<div class="chips"><b>${say('Your filters','Bộ lọc của bạn')}</b>${join(saved.map((s,i)=>({s,i})),({s,i})=>`<span class="chip-pair">${chip(`data-screen-saved="${i}"`,escapeHTML(s.name),same(s))}<button class="chip" data-screen-forget="${i}" aria-label="${say('Delete','Xóa')} ${escapeHTML(s.name)}">×</button></span>`)}</div>`:''}
+  <div class="screen-body"><section class="screen-pick"><details class="pick-box" ${matchMedia('(max-width:900px)').matches?'':'open'}><summary>${say('Add criteria','Thêm tiêu chí')}</summary>
+    ${join(screenGroups(),g=>`<h4>${g.name}</h4><div class="chips">${join(criteria.filter(c=>c.group===g.key),c=>chip(`data-screen-toggle="${c.key}"`,c.name,Object.hasOwn(state.rules,c.key)))}</div>`)}
+    <h4>${say('Sector','Ngành')}</h4><div class="chips">${join(screenSectors(),s=>chip(`data-screen-sector="${escapeHTML(s)}"`,escapeHTML(tell(s)),state.sectors.includes(s)))}</div></details></section>
+  <section class="screen-rules"><h3>${say('Your criteria','Tiêu chí đang dùng')}<span data-total></span></h3>${chosen.length?`<div class="rule-grid">${join(chosen,screenRule)}</div>`:`<p class="empty-rules">${say('No criteria yet. Add one to start filtering.','Chưa có tiêu chí nào. Thêm một tiêu chí để bắt đầu lọc.')}</p>`}
+    <form id="screen-save"><input name="name" maxlength="40" required placeholder="${say('Name this filter','Đặt tên bộ lọc')}" aria-label="${say('Filter name','Tên bộ lọc')}"><button class="gold">${say('Save','Lưu')}</button></form>
+    <div id="screen-results">${screenResults()}</div></section></div>
+  <p class="scope-note"><b>${say('A company that passes is not a recommendation to buy.','Doanh nghiệp đạt bộ lọc không phải là khuyến nghị mua.')}</b> ${say('A dash means the figure is unavailable or does not apply, and a filter on it leaves the company out. FPT stopped consolidating FPT Telecom in 2026, so its growth is not like for like. Filters are saved only in this browser.','Dấu gạch nghĩa là không có số liệu hoặc không áp dụng, và lọc theo tiêu chí đó sẽ loại doanh nghiệp này. FPT ngừng hợp nhất FPT Telecom từ 2026 nên tăng trưởng không cùng cơ sở so sánh. Bộ lọc chỉ được lưu trong trình duyệt này.')}</p></div>`;
+}
+function screenRefresh(){
+  const state=screenState();
+  save('screen',JSON.stringify(state));
+  document.querySelector('#screen-results').innerHTML=screenResults();
+  screenPasses();
+}
+// Beside each criterion: how many companies pass it alone.
+function screenPasses(){
+  document.querySelector('[data-total]').textContent=say(`${screenFound().length} of ${screenAll().length} pass`,`${screenFound().length}/${screenAll().length} mã đạt`);
+  for(const card of document.querySelectorAll('[data-rule-card]')){
+    const key=card.dataset.ruleCard, n=screenAll().filter(r=>passes(r[key],screenState().rules[key])).length;
+    card.querySelector('[data-passes]').textContent=say(`${n} pass`,`${n} mã đạt`);
+  }
+}
+function screenRedraw(focus){
+  save('screen',JSON.stringify(screenState()));
+  const open=document.querySelector('.pick-box')?.open, y=scrollY;
+  render();
+  if(open!=null)document.querySelector('.pick-box').open=open;
+  scrollTo({top:y,behavior:'instant'});
+  if(focus)document.querySelector(focus)?.focus({preventScroll:true});
+}
+function screenSlide(el){
+  const key=el.dataset.rule, edge=Number(el.dataset.edge), c=screenCriteria().find(x=>x.key===key), stops=screenStops(screenAll(),c), last=stops.length-1;
+  const box=el.parentElement, both=[...box.querySelectorAll('input')];
+  // The handles may touch but not cross.
+  el.value=edge?Math.max(Number(el.value),Number(both[0].value)):Math.min(Number(el.value),Number(both[1].value));
+  const at=Number(el.value), limit=at===(edge?last:0)?null:stops[at];
+  screenState().rules[key][edge]=limit;
+  el.setAttribute('aria-valuetext',screenValue(c,stops[at]));
+  box.style.setProperty(edge?'--b':'--a',edge?1-at/last:at/last);
+  // At the right end both handles sit on top of each other: keep the one that can still move in front.
+  both[0].style.zIndex=Number(both[0].value)===last?3:'';
+  box.parentElement.querySelector(`[data-exact="${edge}"]`).value=limit??'';
+  screenRefresh();
+}
+function screenType(el){
+  const value=el.value.trim()===''?null:Number(el.value), rule=screenState().rules[el.dataset.rule];
+  rule[Number(el.dataset.exact)]=Number.isFinite(value)?value:null;
+  // A range typed the wrong way round is turned the right way.
+  if(rule[0]!=null&&rule[1]!=null&&rule[0]>rule[1])rule.reverse();
+  screenRedraw();
+}
+function saveScreen(name){
+  const label=name.trim();if(!label)return;
+  const list=savedScreens().filter(s=>s.name!==label);
+  if(list.length>=12)return notify(say('You can keep up to 12 filters. Delete one first.','Bạn có thể lưu tối đa 12 bộ lọc. Hãy xóa bớt một bộ lọc.'));
+  if(save('screens',JSON.stringify([...list,{name:label,...screenState()}]))){notify(say('Filter saved in this browser.','Đã lưu bộ lọc trong trình duyệt này.'));screenRedraw();}
+}
+function screenClick(d){
+  const state=view==='screener'&&isBuiltIn()?screenState():null;
+  if(!state)return false;
+  if(d.screenSort){
+    screenUp=d.screenSort===screenSort?!screenUp:d.screenSort==='ticker';screenSort=d.screenSort;
+    screenRefresh();document.querySelector(`[data-screen-sort="${screenSort}"]`)?.focus({preventScroll:true});
+  }
+  else if(d.screenToggle){
+    const key=d.screenToggle;
+    if(Object.hasOwn(state.rules,key))delete state.rules[key];else state.rules[key]=[null,null];
+    screenRedraw(`[data-screen-toggle="${key}"]`);
+  }
+  else if(d.screenRemove){delete state.rules[d.screenRemove];screenRedraw('.pick-box summary');}
+  else if(d.screenSector!=null){
+    state.sectors=state.sectors.includes(d.screenSector)?state.sectors.filter(s=>s!==d.screenSector):[...state.sectors,d.screenSector];
+    screenRedraw(`[data-screen-sector="${CSS.escape(d.screenSector)}"]`);
+  }
+  else if(d.screenExample){screenNow=cleanScreen(screenExamples().find(s=>s.key===d.screenExample),screenSectors());screenRedraw(`[data-screen-example="${d.screenExample}"]`);}
+  else if(d.screenSaved){screenNow=cleanScreen(savedScreens()[d.screenSaved],screenSectors());screenRedraw(`[data-screen-saved="${d.screenSaved}"]`);}
+  else if(d.screenForget){save('screens',JSON.stringify(savedScreens().filter((s,i)=>i!==Number(d.screenForget))));screenRedraw();}
+  else if('screenClear'in d){screenNow={sectors:[],rules:{}};screenRedraw('[data-screen-clear]');}
+  else return false;
+  return true;
 }
 // Banks and securities firms: the Valuation tab. The model is in src/banks.js.
 const bankRow=c=>isBuiltIn()?packagedBanks.companies[c.ticker]:null;
