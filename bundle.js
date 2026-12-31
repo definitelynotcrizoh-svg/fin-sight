@@ -610,18 +610,20 @@ function boardCSV(rows,priceDate){
 // Profit over the latest twelve months: last year, plus this year so far, minus the same months last year.
 const lastTwelve=p=>p.year+p.now-p.before;
 
-function screenRows(companies,valuation,banks,profits,board){
+// typed: the visitor's own prices, as {ticker: [price, date]}. They replace the saved closing price.
+function screenRows(companies,valuation,banks,profits,board,typed={}){
   const estimates=new Map(board.map(r=>[r.ticker,r]));
   return companies.flatMap(company=>{
     const t=company.ticker, bank=banks.companies[t], firm=valuation.companies[t], row=bank??firm, p=profits.companies[t];
     if(!row||!p)return [];
     const r=interimRows(company)[0], q=interimRows(company,true)[0];
     const shares=bank?bank.shares:firm.shares.value, minority=(bank?bank.minority:firm.bridge.minority).value;
-    const cap=row.price*shares/1000, equity=r.equity-minority, profit=lastTwelve(p);
+    const own=typed[t], price=own?own[0]:row.price, value=estimates.get(t)?.value??null;
+    const cap=price*shares/1000, equity=r.equity-minority, profit=lastTwelve(p);
     const debt=firm?firm.bridge.shortDebt.value+firm.bridge.longDebt.value:null;
     const over=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?a/b:null, percent=x=>x==null?null:x*100;
-    return [{company,ticker:t,sector:company.sector,price:row.price,cap,
-      pe:over(cap,profit),pb:over(cap,equity),gap:estimates.get(t)?.gap??null,
+    return [{company,ticker:t,sector:company.sector,price,savedPrice:row.price,typedOn:own?.[1]??null,cap,
+      pe:over(cap,profit),pb:over(cap,equity),gap:value==null?null:(value/price-1)*100,
       profitGrowth:percent(r.profitGrowth),quarterGrowth:percent(q.profitGrowth),revenueGrowth:firm?percent(r.revenueGrowth):null,
       roe:percent(over(profit,equity)),netMargin:firm?percent(over(r.netProfit,r.revenue)):null,grossMargin:firm?percent(over(r.grossProfit,r.revenue)):null,
       profit,debt:firm?over(debt,r.equity):null,cashShare:firm?percent(over(r.cash+firm.bridge.deposits.value,cap)):null,
@@ -629,12 +631,31 @@ function screenRows(companies,valuation,banks,profits,board){
   });
 }
 
+// Reads a price the way people write it. Trading boards quote thousands of dong, so 54.9, 54,9 and
+// 54.90 mean 54,900, and so do 54.900, 54,900 and 54900. Returns null when it cannot be a price.
+function readPrice(text){
+  const clean=String(text).replace(/[\s₫đ]/gi,'');
+  if(!/^\d+([.,]\d+)*$/.test(clean))return null;
+  const parts=clean.split(/[.,]/), grouped=parts.length>1&&parts.slice(1).every(x=>x.length===3);
+  if(parts.length>2&&!grouped)return null;
+  let price=grouped?Number(parts.join('')):Number(parts.join('.'));
+  if(!grouped&&(parts.length===2||price<1000))price*=1000;
+  price=Math.round(price);
+  return price>=100&&price<=1e7?price:null;
+}
+// Typed prices come from browser storage. One older than the saved prices is dropped.
+function cleanTyped(saved,tickers,priceDate){
+  const list=saved&&typeof saved==='object'?Object.entries(saved):[];
+  return Object.fromEntries(list.filter(([t,v])=>tickers.includes(t)&&Array.isArray(v)&&Number.isFinite(v[0])&&v[0]>=100&&v[0]<=1e7
+    &&/^\d{4}-\d\d-\d\d$/.test(v[1])&&v[1]>=priceDate).map(([t,v])=>[t,[v[0],v[1]]]));
+}
+
 // unit: dong, billion, times or percent. step: how finely the slider moves.
 const screenGroups=()=>[
   {key:'price',name:say('Price and size','Giá và quy mô')},{key:'value',name:say('Valuation','Định giá')},
   {key:'growth',name:say('Growth','Tăng trưởng')},{key:'return',name:say('Profitability','Sinh lời')},{key:'safety',name:say('Financial strength','Sức khỏe tài chính')}];
 const screenCriteria=()=>[
-  {key:'price',group:'price',unit:'dong',step:100,name:say('Share price','Giá cổ phiếu'),text:say('Closing price.','Giá đóng cửa.')},
+  {key:'price',group:'price',unit:'dong',step:100,name:say('Share price','Giá cổ phiếu'),text:say('Saved closing price, or the price you typed.','Giá đóng cửa đã lưu hoặc giá bạn nhập.')},
   {key:'cap',group:'price',unit:'billion',step:1000,name:say('Market value','Vốn hóa'),text:say('Share price × number of shares.','Giá × số cổ phiếu.')},
   {key:'profit',group:'price',unit:'billion',step:100,name:say('12-month profit','Lợi nhuận 12 tháng'),text:say('Profit that belongs to the company’s own shareholders over the latest 12 months.','Lợi nhuận thuộc về cổ đông công ty mẹ trong 12 tháng gần nhất.')},
   {key:'pe',group:'value',unit:'times',step:.1,name:'P/E',text:say('Market value ÷ 12-month profit.','Vốn hóa ÷ lợi nhuận 12 tháng.')},
@@ -680,8 +701,8 @@ function cleanScreen(saved,sectors){
 }
 function screenCSV(rows,priceDate){
   const list=screenCriteria(), unit={dong:'VND',billion:'VND billion',times:'x',percent:'%'};
-  return [['Ticker','Company','Sector',...list.map(c=>`${c.key} (${unit[c.unit]})`),'Prices on'],
-    ...rows.map(r=>[r.ticker,r.company.name,r.sector,...list.map(c=>r[c.key]==null?'':Number(r[c.key].toFixed(2))),priceDate])]
+  return [['Ticker','Company','Sector',...list.map(c=>`${c.key} (${unit[c.unit]})`),'Price date','Price source'],
+    ...rows.map(r=>[r.ticker,r.company.name,r.sector,...list.map(c=>r[c.key]==null?'':Number(r[c.key].toFixed(2))),r.typedOn??priceDate,r.typedOn?'Typed by you':'FinSight'])]
     .map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
 
@@ -3129,7 +3150,7 @@ function changeData(next) {
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button,a');
-  document.querySelectorAll('details[open]:not(.pick-box)').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
+  document.querySelectorAll('details[open]:not(.pick-box,.price-box)').forEach(d=>{if(!d.contains(e.target)||el)d.open=false;});
   if(!el)return;
 
   // Launch immediately on ordinary taps. Leave new tabs and modified clicks native.
@@ -3282,6 +3303,7 @@ document.addEventListener('submit',e=>{
 document.addEventListener('change',async({target:el})=>{
   const value=el.value;
   if(el.dataset.exact)return screenType(el);
+  if(el.dataset.price)return typePrice(el);
   switch(el.id){
     case 'file':try {
       const file=el.files[0];if(!file)return;
@@ -3658,10 +3680,12 @@ function boardPanel(){
 }
 // The stock filter. The figures and rules are in src/screener.js. A slider at either end sets no limit.
 let screenData, screenSort='cap', screenUp=false;
-const screenAll=()=>screenData??=screenRows(data.companies,packagedValuation,packagedBanks,packagedProfits,valuationBoard(data.companies,packagedValuation,packagedBanks));
+const screenAll=()=>screenData??=screenRows(data.companies,packagedValuation,packagedBanks,packagedProfits,valuationBoard(data.companies,packagedValuation,packagedBanks),typedPrices());
 const screenSectors=()=>[...new Set(screenAll().map(r=>r.sector))];
 const parsed=text=>{try{return JSON.parse(text);}catch{return null;}};
-let screenNow;
+let screenNow, typedNow;
+const typedPrices=()=>typedNow??=cleanTyped(parsed(read('prices')),data.companies.map(c=>c.ticker),packagedValuation.priceDate);
+const shortDay=day=>new Date(day+'T00:00Z').toLocaleDateString(say('en-GB','vi-VN'),{day:'numeric',month:say('short','numeric'),timeZone:'UTC'});
 const screenState=()=>screenNow??=cleanScreen(parsed(read('screen'))??screenExamples()[0],screenSectors());
 const savedScreens=()=>{const list=parsed(read('screens'));return (Array.isArray(list)?list:[]).filter(s=>typeof s?.name==='string').slice(0,12);};
 const screenFound=()=>sortScreen(screenMatches(screenAll(),screenState()),screenSort,screenUp);
@@ -3690,8 +3714,50 @@ function screenResults(){
   const way=list.length?null:loosen();
   return `<div class="screen-count" role="status"><strong>${list.length}</strong><span>${say(`of ${all.length} companies pass`,`trong ${all.length} doanh nghiệp đạt`)}</span></div>
   ${list.length?`<div class="scroll"><table class="peers"><thead><tr>${head('ticker',say('Company','Doanh nghiệp'))}${join(columns,c=>head(c.key,c.name+(c.unit==='billion'?` (${say('VND bn','tỷ')})`:''),chosen.includes(c)))}</tr></thead><tbody>
-    ${join(list,r=>`<tr><td><div class="wrap"><a class="company-link" href="#${available('dcf',r.company)?'dcf':'value'}/${r.ticker}">${logo(r.company)}<span><b>${r.ticker}</b><small>${escapeHTML(tell(r.company.name))}</small></span></a>${bookmark(r.company)}</div></td>${join(columns,c=>`<td class="${chosen.includes(c)?'used':''}">${screenValue(c,r[c.key])}</td>`)}</tr>`)}</tbody></table></div>`
+    ${join(list,r=>`<tr><td><div class="wrap"><a class="company-link" href="#${available('dcf',r.company)?'dcf':'value'}/${r.ticker}">${logo(r.company)}<span><b>${r.ticker}</b><small>${escapeHTML(tell(r.company.name))}</small></span></a>${bookmark(r.company)}</div></td>${join(columns,c=>`<td class="${chosen.includes(c)?'used':''}">${c.key==='price'?`<button class="plain price-link" data-price-open="${r.ticker}" title="${say('Change this price','Đổi giá này')}">${num(r.price)}${r.typedOn?`<small>${say('yours','bạn nhập')} ${shortDay(r.typedOn)}</small>`:''}</button>`:screenValue(c,r[c.key])}</td>`)}</tr>`)}</tbody></table></div>`
   :`<div class="screen-none"><h3>${say('No company passes every criterion.','Không có doanh nghiệp nào đạt mọi tiêu chí.')}</h3>${way?.n?`<p>${say(`Without “${way.c.name}”, ${way.n} would pass.`,`Nếu bỏ “${way.c.name}”, sẽ có ${way.n} doanh nghiệp đạt.`)}</p><button data-screen-remove="${way.c.key}">${say('Remove it','Bỏ tiêu chí này')}</button>`:`<p>${say('Widen a range or remove a criterion.','Hãy nới khoảng hoặc bỏ bớt tiêu chí.')}</p>`}</div>`}`;
+}
+// The visitor's own prices. They stay in this browser and change only this page.
+function priceNote(r){
+  if(!r.typedOn)return '';
+  const move=(r.price/r.savedPrice-1)*100;
+  // A large move is usually a typing slip or new shares, and new shares make the saved share count wrong.
+  const change=`${move>0?'+':''}${num(move,Math.abs(move)>40?0:1)}%`;
+  return Math.abs(move)>40?`<b>${change} · ${say('check it','xem lại')}</b>`:change;
+}
+const typedCount=()=>{const n=Object.keys(typedPrices()).length;return n?say(`${n} typed`,`đã nhập ${n} mã`):say(`saved prices from ${priceDay()}`,`đang dùng giá ngày ${priceDay()}`);};
+function priceBoxes(){
+  return `<details class="price-box"><summary>${say('Type today’s prices','Nhập giá hôm nay')}<span data-typed-count>${typedCount()}</span></summary>
+    <p>${say('Fill in only the companies you follow; grey numbers are the saved prices. You can type 54.9 or 54,900. P/E, P/B, market value and the gap to the estimate change at once.','Chỉ cần nhập những mã bạn quan tâm, số mờ là giá đã lưu. Gõ 54,9 hay 54.900 đều được. P/E, P/B, vốn hóa và chênh lệch với ước tính đổi ngay.')} <a href="${route('market')}">${say('See current prices','Xem giá hiện tại')} →</a></p>
+    <div class="price-grid">${join([...screenAll()].sort((a,b)=>a.ticker.localeCompare(b.ticker)),r=>`<label data-price-card="${r.ticker}" class="${r.typedOn?'own':''}"><b>${r.ticker}</b><input inputmode="decimal" autocomplete="off" enterkeyhint="next" data-price="${r.ticker}" value="${r.typedOn?num(r.price):''}" placeholder="${num(r.savedPrice)}" aria-label="${say('Price of','Giá')} ${r.ticker}, ${say('VND','đồng')}"><small>${priceNote(r)}</small></label>`)}</div>
+    <div class="price-foot"><button data-prices-clear ${Object.keys(typedPrices()).length?'':'hidden'}>${say('Clear my prices','Xóa giá đã nhập')}</button><small>${say('After a bonus issue or split, these figures are wrong until FinSight updates the share count. Your prices are saved only in this browser and do not change the Valuations page.','Nếu công ty vừa phát hành cổ phiếu thưởng hoặc chia tách, các chỉ số này sẽ sai cho đến khi FinSight cập nhật số cổ phiếu. Giá bạn nhập chỉ lưu trong trình duyệt này và không làm đổi trang Định giá.')}</small></div></details>`;
+}
+function typePrice(el){
+  const t=el.dataset.price, text=el.value.trim(), price=text?readPrice(text):null;
+  if(text&&price==null){
+    notify(say(`That does not look like a price for ${t}. Try 54.9 or 54,900.`,`Giá ${t} chưa đúng. Hãy thử 54,9 hoặc 54.900.`));
+    const own=typedPrices()[t];el.value=own?num(own[0]):'';return;
+  }
+  if(price==null)delete typedPrices()[t];
+  // sv-SE writes the visitor's local date as year-month-day.
+  else typedPrices()[t]=[price,new Date().toLocaleDateString('sv-SE')];
+  pricesChanged();
+}
+// Only the numbers are redrawn, so the keyboard can move on to the next box.
+function pricesChanged(){
+  save('prices',JSON.stringify(typedPrices()));
+  screenData=null;
+  const grid=document.querySelector('.rule-grid'), criteria=screenCriteria().filter(c=>Object.hasOwn(screenState().rules,c.key));
+  if(grid)grid.innerHTML=join(criteria,screenRule);
+  for(const r of screenAll()){
+    const card=document.querySelector(`[data-price-card="${r.ticker}"]`);
+    card.classList.toggle('own',!!r.typedOn);
+    card.querySelector('input').value=r.typedOn?num(r.price):'';
+    card.querySelector('small').innerHTML=priceNote(r);
+  }
+  document.querySelector('[data-typed-count]').textContent=typedCount();
+  document.querySelector('[data-prices-clear]').hidden=!Object.keys(typedPrices()).length;
+  screenRefresh();
 }
 function screenPanel(){
   const state=screenState(), criteria=screenCriteria(), chosen=criteria.filter(c=>Object.hasOwn(state.rules,c.key)), saved=savedScreens();
@@ -3699,15 +3765,16 @@ function screenPanel(){
   const chip=(attribute,label,on)=>`<button ${attribute} class="chip ${on?'on':''}" aria-pressed="${on}">${label}</button>`;
   return `<div class="screen">${heading(say('Stock filter','Bộ lọc cổ phiếu'),`<button data-screen-clear>${say('Start over','Làm lại')}</button>`)}
   <p>${say('Choose criteria, then drag the range. The list updates as you drag.','Chọn tiêu chí rồi kéo khoảng giá trị. Danh sách đổi ngay khi bạn kéo.')}</p>
-  <p class="hint">${say(`VN30 companies · September 2026 filings · Prices on ${priceDay()}, not live`,`Doanh nghiệp VN30 · Báo cáo tháng 9/2026 · Giá ngày ${priceDay()}, không phải giá trực tiếp`)}</p>
+  <p class="hint">${say(`VN30 companies · September 2026 filings · Saved prices from ${priceDay()}, not live`,`Doanh nghiệp VN30 · Báo cáo tháng 9/2026 · Giá đã lưu ngày ${priceDay()}, không phải giá trực tiếp`)}</p>
   <div class="chips"><b>${say('Examples','Bộ lọc mẫu')}</b>${join(screenExamples(),s=>chip(`data-screen-example="${s.key}"`,s.name,same(s)))}</div>
   ${saved.length?`<div class="chips"><b>${say('Your filters','Bộ lọc của bạn')}</b>${join(saved.map((s,i)=>({s,i})),({s,i})=>`<span class="chip-pair">${chip(`data-screen-saved="${i}"`,escapeHTML(s.name),same(s))}<button class="chip" data-screen-forget="${i}" aria-label="${say('Delete','Xóa')} ${escapeHTML(s.name)}">×</button></span>`)}</div>`:''}
   <div class="screen-body"><section class="screen-pick"><details class="pick-box" ${matchMedia('(max-width:900px)').matches?'':'open'}><summary>${say('Add criteria','Thêm tiêu chí')}</summary>
     ${join(screenGroups(),g=>`<h4>${g.name}</h4><div class="chips">${join(criteria.filter(c=>c.group===g.key),c=>chip(`data-screen-toggle="${c.key}"`,c.name,Object.hasOwn(state.rules,c.key)))}</div>`)}
     <h4>${say('Sector','Ngành')}</h4><div class="chips">${join(screenSectors(),s=>chip(`data-screen-sector="${escapeHTML(s)}"`,escapeHTML(tell(s)),state.sectors.includes(s)))}</div></details></section>
   <section class="screen-rules"><h3>${say('Your criteria','Tiêu chí đang dùng')}<span data-total></span></h3>${chosen.length?`<div class="rule-grid">${join(chosen,screenRule)}</div>`:`<p class="empty-rules">${say('No criteria yet. Add one to start filtering.','Chưa có tiêu chí nào. Thêm một tiêu chí để bắt đầu lọc.')}</p>`}
-    <form id="screen-save"><input name="name" maxlength="40" required placeholder="${say('Name this filter','Đặt tên bộ lọc')}" aria-label="${say('Filter name','Tên bộ lọc')}"><button class="gold">${say('Save','Lưu')}</button></form>
-    <div id="screen-results">${screenResults()}</div></section></div>
+    ${priceBoxes()}
+    <div id="screen-results">${screenResults()}</div>
+    <form id="screen-save"><input name="name" maxlength="40" required placeholder="${say('Name this filter','Đặt tên bộ lọc')}" aria-label="${say('Filter name','Tên bộ lọc')}"><button class="gold">${say('Save','Lưu')}</button></form></section></div>
   <p class="scope-note"><b>${say('A company that passes is not a recommendation to buy.','Doanh nghiệp đạt bộ lọc không phải là khuyến nghị mua.')}</b> ${say('A dash means the figure is unavailable or does not apply, and a filter on it leaves the company out. FPT stopped consolidating FPT Telecom in 2026, so its growth is not like for like. Filters are saved only in this browser.','Dấu gạch nghĩa là không có số liệu hoặc không áp dụng, và lọc theo tiêu chí đó sẽ loại doanh nghiệp này. FPT ngừng hợp nhất FPT Telecom từ 2026 nên tăng trưởng không cùng cơ sở so sánh. Bộ lọc chỉ được lưu trong trình duyệt này.')}</p></div>`;
 }
 function screenRefresh(){
@@ -3726,9 +3793,9 @@ function screenPasses(){
 }
 function screenRedraw(focus){
   save('screen',JSON.stringify(screenState()));
-  const open=document.querySelector('.pick-box')?.open, y=scrollY;
+  const boxes=['.pick-box','.price-box'], open=boxes.map(b=>document.querySelector(b)?.open), y=scrollY;
   render();
-  if(open!=null)document.querySelector('.pick-box').open=open;
+  boxes.forEach((b,i)=>{if(open[i]!=null)document.querySelector(b).open=open[i];});
   scrollTo({top:y,behavior:'instant'});
   if(focus)document.querySelector(focus)?.focus({preventScroll:true});
 }
@@ -3779,6 +3846,12 @@ function screenClick(d){
   else if(d.screenExample){screenNow=cleanScreen(screenExamples().find(s=>s.key===d.screenExample),screenSectors());screenRedraw(`[data-screen-example="${d.screenExample}"]`);}
   else if(d.screenSaved){screenNow=cleanScreen(savedScreens()[d.screenSaved],screenSectors());screenRedraw(`[data-screen-saved="${d.screenSaved}"]`);}
   else if(d.screenForget){save('screens',JSON.stringify(savedScreens().filter((s,i)=>i!==Number(d.screenForget))));screenRedraw();}
+  else if(d.priceOpen){
+    document.querySelector('.price-box').open=true;
+    const box=document.querySelector(`[data-price="${d.priceOpen}"]`);
+    box.scrollIntoView({block:'center'});box.focus({preventScroll:true});box.select();
+  }
+  else if('pricesClear'in d){typedNow={};pricesChanged();document.querySelector('.price-box summary').focus({preventScroll:true});}
   else if('screenClear'in d){screenNow={sectors:[],rules:{}};screenRedraw('[data-screen-clear]');}
   else return false;
   return true;

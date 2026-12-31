@@ -848,7 +848,7 @@ dialog:has(.peek.wide){width:min(1180px,94vw)}
 .screen-rules>h3 span{display:none}
 .rule-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
 .rule-grid .rule{margin:0}
-#screen-save{max-width:460px;margin-bottom:28px}
+#screen-save{max-width:460px;margin:20px 0 0}
 .screen .peers thead th:first-child{text-align:left}
 .screen .peers thead th:first-child button{margin-left:0;justify-content:flex-start}
 .screen .peers .wrap{width:clamp(200px,19vw,270px)}
@@ -857,3 +857,24 @@ dialog:has(.peek.wide){width:min(1180px,94vw)}
  .screen-rules>h3 span{display:inline;color:var(--gold)}
 }
 @media(max-width:480px){.screen .peers .wrap{width:clamp(106px,34vw,164px)}}
+.price-box{background:var(--control);border-radius:14px;padding:10px 20px;margin:12px 0 24px}
+.price-box summary{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:650;list-style:none;min-height:32px}
+.price-box summary::-webkit-details-marker{display:none}
+.price-box summary::after{content:"+";color:var(--gold);font-size:20px}
+.price-box[open] summary::after{content:"−"}
+.price-box summary span{margin-left:auto;color:var(--dim);font-size:13px;font-weight:400;text-align:right}
+.price-box>p{color:var(--dim);margin:8px 0 16px}
+.price-box>p a{color:var(--gold)}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 14px}
+.price-grid label{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;align-content:start;gap:2px 8px}
+.price-grid input{width:100%;background:var(--night);text-align:right}
+.price-grid .own input{border-color:var(--gold);color:var(--gold)}
+.price-grid small:empty{display:none}
+.price-grid small{white-space:nowrap;grid-column:2;text-align:right;font-size:12px}
+.price-grid small b{color:var(--loss);font-weight:600}
+.price-foot{display:flex;align-items:flex-start;gap:16px;margin-top:18px}
+.price-foot button{flex-shrink:0}
+.price-link{display:inline-block;text-align:right;min-height:32px;text-decoration:underline dotted;text-underline-offset:4px}
+.price-link small{color:var(--gold);white-space:nowrap}
+@media(max-width:480px){.price-box{padding:12px 14px}.price-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.price-grid label{grid-template-columns:36px minmax(0,1fr);gap:2px 6px}.price-grid input{padding-inline:8px}.price-foot{flex-direction:column}}
+@media(pointer:coarse){.price-grid input,.rule-exact input,#screen-save input{font-size:16px}}

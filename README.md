@@ -10,7 +10,7 @@ Built as a first-year university fintech project using **HTML, CSS, and plain Ja
 
 ## Stock filter
 
-`#screener` filters the VN30 by up to 16 criteria and by sector. The calculations are in `src/screener.js`; `data/profits.json` holds the profit that belongs to each parent company's shareholders, with filing page numbers. P/E, ROE and 12-month profit use full-year 2025 plus nine months of 2026 minus the same nine months of 2025. ROE divides by equity at 30 September 2026. Prices are the dated closing prices used by the valuations, not live quotes. Saved filters stay in the browser. Imported datasets keep the earlier single-metric screener.
+`#screener` filters the VN30 by up to 16 criteria and by sector. The calculations are in `src/screener.js`; `data/profits.json` holds the profit that belongs to each parent company's shareholders, with filing page numbers. P/E, ROE and 12-month profit use full-year 2025 plus nine months of 2026 minus the same nine months of 2025. ROE divides by equity at 30 September 2026. Prices are the dated closing prices used by the valuations, not live quotes. Visitors can type their own current prices; those stay in their browser, change only this page and are dropped once the saved prices are newer. Saved filters stay in the browser. Imported datasets keep the earlier single-metric screener.
 
 ## What it does
 

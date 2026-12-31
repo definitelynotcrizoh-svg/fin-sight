@@ -7,18 +7,20 @@ import { say } from './language.js';
 // Profit over the latest twelve months: last year, plus this year so far, minus the same months last year.
 export const lastTwelve=p=>p.year+p.now-p.before;
 
-export function screenRows(companies,valuation,banks,profits,board){
+// typed: the visitor's own prices, as {ticker: [price, date]}. They replace the saved closing price.
+export function screenRows(companies,valuation,banks,profits,board,typed={}){
   const estimates=new Map(board.map(r=>[r.ticker,r]));
   return companies.flatMap(company=>{
     const t=company.ticker, bank=banks.companies[t], firm=valuation.companies[t], row=bank??firm, p=profits.companies[t];
     if(!row||!p)return [];
     const r=interimRows(company)[0], q=interimRows(company,true)[0];
     const shares=bank?bank.shares:firm.shares.value, minority=(bank?bank.minority:firm.bridge.minority).value;
-    const cap=row.price*shares/1000, equity=r.equity-minority, profit=lastTwelve(p);
+    const own=typed[t], price=own?own[0]:row.price, value=estimates.get(t)?.value??null;
+    const cap=price*shares/1000, equity=r.equity-minority, profit=lastTwelve(p);
     const debt=firm?firm.bridge.shortDebt.value+firm.bridge.longDebt.value:null;
     const over=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&b>0?a/b:null, percent=x=>x==null?null:x*100;
-    return [{company,ticker:t,sector:company.sector,price:row.price,cap,
-      pe:over(cap,profit),pb:over(cap,equity),gap:estimates.get(t)?.gap??null,
+    return [{company,ticker:t,sector:company.sector,price,savedPrice:row.price,typedOn:own?.[1]??null,cap,
+      pe:over(cap,profit),pb:over(cap,equity),gap:value==null?null:(value/price-1)*100,
       profitGrowth:percent(r.profitGrowth),quarterGrowth:percent(q.profitGrowth),revenueGrowth:firm?percent(r.revenueGrowth):null,
       roe:percent(over(profit,equity)),netMargin:firm?percent(over(r.netProfit,r.revenue)):null,grossMargin:firm?percent(over(r.grossProfit,r.revenue)):null,
       profit,debt:firm?over(debt,r.equity):null,cashShare:firm?percent(over(r.cash+firm.bridge.deposits.value,cap)):null,
@@ -26,12 +28,31 @@ export function screenRows(companies,valuation,banks,profits,board){
   });
 }
 
+// Reads a price the way people write it. Trading boards quote thousands of dong, so 54.9, 54,9 and
+// 54.90 mean 54,900, and so do 54.900, 54,900 and 54900. Returns null when it cannot be a price.
+export function readPrice(text){
+  const clean=String(text).replace(/[\s₫đ]/gi,'');
+  if(!/^\d+([.,]\d+)*$/.test(clean))return null;
+  const parts=clean.split(/[.,]/), grouped=parts.length>1&&parts.slice(1).every(x=>x.length===3);
+  if(parts.length>2&&!grouped)return null;
+  let price=grouped?Number(parts.join('')):Number(parts.join('.'));
+  if(!grouped&&(parts.length===2||price<1000))price*=1000;
+  price=Math.round(price);
+  return price>=100&&price<=1e7?price:null;
+}
+// Typed prices come from browser storage. One older than the saved prices is dropped.
+export function cleanTyped(saved,tickers,priceDate){
+  const list=saved&&typeof saved==='object'?Object.entries(saved):[];
+  return Object.fromEntries(list.filter(([t,v])=>tickers.includes(t)&&Array.isArray(v)&&Number.isFinite(v[0])&&v[0]>=100&&v[0]<=1e7
+    &&/^\d{4}-\d\d-\d\d$/.test(v[1])&&v[1]>=priceDate).map(([t,v])=>[t,[v[0],v[1]]]));
+}
+
 // unit: dong, billion, times or percent. step: how finely the slider moves.
 export const screenGroups=()=>[
   {key:'price',name:say('Price and size','Giá và quy mô')},{key:'value',name:say('Valuation','Định giá')},
   {key:'growth',name:say('Growth','Tăng trưởng')},{key:'return',name:say('Profitability','Sinh lời')},{key:'safety',name:say('Financial strength','Sức khỏe tài chính')}];
 export const screenCriteria=()=>[
-  {key:'price',group:'price',unit:'dong',step:100,name:say('Share price','Giá cổ phiếu'),text:say('Closing price.','Giá đóng cửa.')},
+  {key:'price',group:'price',unit:'dong',step:100,name:say('Share price','Giá cổ phiếu'),text:say('Saved closing price, or the price you typed.','Giá đóng cửa đã lưu hoặc giá bạn nhập.')},
   {key:'cap',group:'price',unit:'billion',step:1000,name:say('Market value','Vốn hóa'),text:say('Share price × number of shares.','Giá × số cổ phiếu.')},
   {key:'profit',group:'price',unit:'billion',step:100,name:say('12-month profit','Lợi nhuận 12 tháng'),text:say('Profit that belongs to the company’s own shareholders over the latest 12 months.','Lợi nhuận thuộc về cổ đông công ty mẹ trong 12 tháng gần nhất.')},
   {key:'pe',group:'value',unit:'times',step:.1,name:'P/E',text:say('Market value ÷ 12-month profit.','Vốn hóa ÷ lợi nhuận 12 tháng.')},
@@ -77,7 +98,7 @@ export function cleanScreen(saved,sectors){
 }
 export function screenCSV(rows,priceDate){
   const list=screenCriteria(), unit={dong:'VND',billion:'VND billion',times:'x',percent:'%'};
-  return [['Ticker','Company','Sector',...list.map(c=>`${c.key} (${unit[c.unit]})`),'Prices on'],
-    ...rows.map(r=>[r.ticker,r.company.name,r.sector,...list.map(c=>r[c.key]==null?'':Number(r[c.key].toFixed(2))),priceDate])]
+  return [['Ticker','Company','Sector',...list.map(c=>`${c.key} (${unit[c.unit]})`),'Price date','Price source'],
+    ...rows.map(r=>[r.ticker,r.company.name,r.sector,...list.map(c=>r[c.key]==null?'':Number(r[c.key].toFixed(2))),r.typedOn??priceDate,r.typedOn?'Typed by you':'FinSight'])]
     .map(row=>row.map(csvCell).join(',')).join('\r\n');
 }
