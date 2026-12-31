@@ -317,7 +317,7 @@ function landing(){
   return `<div class="home" id="home">
     <div class="progress" aria-hidden="true"></div>
     <header class="mast"><div class="frame"><a href="#home" class="brand">${logoImage}</a>
-      <nav id="anchor-menu"><a href="#signal">${say('The Signal','Tín hiệu')}</a><a href="#process">${say('Methodology','Phương pháp')}</a><a href="#letter">${say("Founder's Note","Lời ngỏ")}</a><a href="#access">${say('Simulator','Mô phỏng')}</a><a href="#briefing">${say('Sign up','Đăng ký')}</a></nav>
+      <nav id="anchor-menu"><a href="#signal">${say('The Signal','Tín hiệu')}</a><a href="#process">${say('Methodology','Phương pháp')}</a><a href="#letter">${say("Founder's Note","Lời ngỏ")}</a><a href="#access">${say('Simulator','Mô phỏng')}</a><a href="#briefing">${say('Sign up','Đăng ký')}</a><a data-launch href="#offers">${say('Learning kit','Bộ học')}</a></nav>
       ${languageSwitch()}
       <a class="primary" data-launch href="#values">${say('Valuations','Định giá')} ${upRight}</a>
       <button class="menu-button" aria-controls="anchor-menu" aria-label="${say('Navigation','Trình đơn')}" aria-expanded="false">${lineIcon('M3 8h18M3 16h18')}</button>
@@ -338,7 +338,8 @@ function landing(){
           <h1 class="pairline">${say(`<span>See the signal</span> <em>beneath the noise.</em>`,`<span>Thấy tín hiệu</span> <em>giữa những ồn ào.</em>`)}</h1>
           <p>${say(`See what Vietnam’s largest listed companies could be worth, and read the filings behind each estimate.`,`Xem các doanh nghiệp lớn nhất sàn chứng khoán Việt Nam đáng giá bao nhiêu và đọc báo cáo gốc phía sau.`)}</p>
           <div class="links"><a class="primary" data-launch href="#values">${say('See valuations','Xem định giá')} ${upRight}</a>
-          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} ${say('Open terminal','Mở ứng dụng')}</a></div>
+          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} ${say('Open terminal','Mở ứng dụng')}</a>
+          <a class="terminal-button" data-launch href="#offers">${lineIcon('M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14',17)} ${say('Learning kit','Bộ học định giá')}</a></div>
         </div>
         ${beats()}
       </div>

@@ -31,7 +31,7 @@ export function supportPage(){
       <h3>${say('Other ways to help','Cách giúp khác')}</h3>${points([
       say('Share FinSight with a friend who is learning finance.','Chia sẻ FinSight với một người bạn đang học tài chính.'),
       say('Tell Chris if you find a wrong number.','Báo cho Chris nếu bạn thấy số liệu sai.')])}${message(say('Message on Instagram','Nhắn trên Instagram'))}</article></div>
-    <p><a href="#offers">${say('See the packages','Xem các gói')} →</a></p></div>`;
+    <p><a href="#offers">${say('See the learning kit','Xem bộ học định giá')} →</a></p></div>`;
 }
 
 // Pictures of the real files, saved in kit-preview/. Remake them when the kit changes.
@@ -78,4 +78,4 @@ export function offersPage(){
     <section class="kit-free"><div><h3>${say('Only want to see the results?','Chỉ muốn xem kết quả?')}</h3><p>${say('The site stays free: estimates for all 30 companies, sliders, filings and CSV downloads.','Trang vẫn miễn phí: giá trị ước tính của cả 30 doanh nghiệp, thanh trượt, báo cáo và tệp CSV.')}</p></div><a class="offer-button" href="#values">${say('Open the valuations','Mở bảng định giá')} →</a></section>
     <p><a href="#support">${say('Or support FinSight with any amount','Hoặc ủng hộ FinSight với số tiền bất kỳ')} →</a></p></div>`;
 }
-export const offerLinks=()=>` <a href="#support">${say('Support','Ủng hộ')}</a> <a href="#offers">${say('Packages','Các gói')}</a>`;
+export const offerLinks=()=>` <a href="#support">${say('Support','Ủng hộ')}</a> <a href="#offers">${say('Learning kit','Bộ học')}</a>`;

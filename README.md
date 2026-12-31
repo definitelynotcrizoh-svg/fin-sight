@@ -87,7 +87,7 @@ Share links as `?utm_source=ig&utm_campaign=ep5` before the `#` to see which pos
 
 ## Donate and packages
 
-`#support` and `#offers` are linked from the footers and found by search. Their settings are the four values at the top of `src/offers.js`; run `node scripts/build.mjs` after changing them.
+`#support` and `#offers` are linked from the footers and found by search. The learning kit (`#offers`) also has a homepage button and a place in both menus. Their settings are the four values at the top of `src/offers.js`; run `node scripts/build.mjs` after changing them.
 
 - `supportQR`: save the payment code beside `index.html` as `support-qr.png` (or `.jpg`, `.svg`) and enter that name. If it is empty, the page shows an empty space.
 - `supportName`: the account name people should see before they pay. This is public.

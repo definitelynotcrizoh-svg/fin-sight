@@ -792,3 +792,4 @@ dialog:has(.peek.wide){width:min(1180px,94vw)}
   .peek .swipe+p{margin-top:4px}
 }
 @media(prefers-reduced-motion:reduce){.kit img{transition:none!important;transform:none!important}}
+@media(min-width:981px) and (max-height:920px){.rail a{padding:7px 2px;margin-bottom:2px}}

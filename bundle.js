@@ -70,7 +70,7 @@ const words={
   'Beverage (Alcoholic)':'đồ uống có cồn','Real Estate (Development)':'phát triển bất động sản','Air Transport':'hàng không','Hotel/Gaming':'khách sạn & giải trí','Real Estate (Operations & Services)':'vận hành bất động sản',
   'Total Market (without financials)':'toàn thị trường, trừ tài chính',
   // Bank valuation and data/banks.json
-  'Valuation':'Định giá','Valuations':'Định giá','Support FinSight':'Ủng hộ FinSight','Packages':'Các gói','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
+  'Valuation':'Định giá','Valuations':'Định giá','Support FinSight':'Ủng hộ FinSight','Learning kit':'Bộ học','Bank valuation':'Định giá ngân hàng','Securities firm valuation':'Định giá công ty chứng khoán',
   'Bank (Money Center)':'ngân hàng lớn',
   'Brokerage & Investment Banking':'môi giới & ngân hàng đầu tư',
   'Profit in 2025 included a large one-off gain from selling an investment.':'Lợi nhuận 2025 có một khoản lãi lớn không lặp lại từ bán khoản đầu tư.',
@@ -1824,7 +1824,7 @@ function landing(){
   return `<div class="home" id="home">
     <div class="progress" aria-hidden="true"></div>
     <header class="mast"><div class="frame"><a href="#home" class="brand">${logoImage}</a>
-      <nav id="anchor-menu"><a href="#signal">${say('The Signal','Tín hiệu')}</a><a href="#process">${say('Methodology','Phương pháp')}</a><a href="#letter">${say("Founder's Note","Lời ngỏ")}</a><a href="#access">${say('Simulator','Mô phỏng')}</a><a href="#briefing">${say('Sign up','Đăng ký')}</a></nav>
+      <nav id="anchor-menu"><a href="#signal">${say('The Signal','Tín hiệu')}</a><a href="#process">${say('Methodology','Phương pháp')}</a><a href="#letter">${say("Founder's Note","Lời ngỏ")}</a><a href="#access">${say('Simulator','Mô phỏng')}</a><a href="#briefing">${say('Sign up','Đăng ký')}</a><a data-launch href="#offers">${say('Learning kit','Bộ học')}</a></nav>
       ${languageSwitch()}
       <a class="primary" data-launch href="#values">${say('Valuations','Định giá')} ${upRight}</a>
       <button class="menu-button" aria-controls="anchor-menu" aria-label="${say('Navigation','Trình đơn')}" aria-expanded="false">${lineIcon('M3 8h18M3 16h18')}</button>
@@ -1845,7 +1845,8 @@ function landing(){
           <h1 class="pairline">${say(`<span>See the signal</span> <em>beneath the noise.</em>`,`<span>Thấy tín hiệu</span> <em>giữa những ồn ào.</em>`)}</h1>
           <p>${say(`See what Vietnam’s largest listed companies could be worth, and read the filings behind each estimate.`,`Xem các doanh nghiệp lớn nhất sàn chứng khoán Việt Nam đáng giá bao nhiêu và đọc báo cáo gốc phía sau.`)}</p>
           <div class="links"><a class="primary" data-launch href="#values">${say('See valuations','Xem định giá')} ${upRight}</a>
-          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} ${say('Open terminal','Mở ứng dụng')}</a></div>
+          <a class="terminal-button" data-launch href="#market/FPT">${lineIcon('M4 6l6 6-6 6M12 18h8',17)} ${say('Open terminal','Mở ứng dụng')}</a>
+          <a class="terminal-button" data-launch href="#offers">${lineIcon('M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14',17)} ${say('Learning kit','Bộ học định giá')}</a></div>
         </div>
         ${beats()}
       </div>
@@ -2357,7 +2358,7 @@ function supportPage(){
       <h3>${say('Other ways to help','Cách giúp khác')}</h3>${points([
       say('Share FinSight with a friend who is learning finance.','Chia sẻ FinSight với một người bạn đang học tài chính.'),
       say('Tell Chris if you find a wrong number.','Báo cho Chris nếu bạn thấy số liệu sai.')])}${message(say('Message on Instagram','Nhắn trên Instagram'))}</article></div>
-    <p><a href="#offers">${say('See the packages','Xem các gói')} →</a></p></div>`;
+    <p><a href="#offers">${say('See the learning kit','Xem bộ học định giá')} →</a></p></div>`;
 }
 
 // Pictures of the real files, saved in kit-preview/. Remake them when the kit changes.
@@ -2404,7 +2405,7 @@ function offersPage(){
     <section class="kit-free"><div><h3>${say('Only want to see the results?','Chỉ muốn xem kết quả?')}</h3><p>${say('The site stays free: estimates for all 30 companies, sliders, filings and CSV downloads.','Trang vẫn miễn phí: giá trị ước tính của cả 30 doanh nghiệp, thanh trượt, báo cáo và tệp CSV.')}</p></div><a class="offer-button" href="#values">${say('Open the valuations','Mở bảng định giá')} →</a></section>
     <p><a href="#support">${say('Or support FinSight with any amount','Hoặc ủng hộ FinSight với số tiền bất kỳ')} →</a></p></div>`;
 }
-const offerLinks=()=>` <a href="#support">${say('Support','Ủng hộ')}</a> <a href="#offers">${say('Packages','Các gói')}</a>`;
+const offerLinks=()=>` <a href="#support">${say('Support','Ủng hộ')}</a> <a href="#offers">${say('Learning kit','Bộ học')}</a>`;
 
 
 // The build script supplies packagedData and the reviewed issuer profiles.
@@ -2444,8 +2445,8 @@ const statements = {
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',value:'Valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {market:'Markets',values:'Valuations',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
-// Pages reached from the footers, the Guide and search. They stay out of the side menu.
-const extras = {support:'Support FinSight',offers:'Packages'};
+// Pages without company tools or a tour. The learning kit also sits in the side menu, after Valuations.
+const extras = {support:'Support FinSight',offers:'Learning kit'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
@@ -2453,6 +2454,7 @@ const icons = {
   screener:'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11M9 4v4h4V4zM15 10v4h4v-4zM6 16v4h4v-4z',
   watchlist:'M5 3h14v18l-7-5-7 5z',calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h1m4 0h1',
   market:'M2 12h5l3-8 4 16 3-8h5',values:'M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',sources:'M4 5Q12 0 20 5V19Q12 24 4 19zM4 5Q12 10 20 5M4 12Q12 17 20 12',
+  offers:'M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14',
   methodology:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
   search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',notes:'M13 5H4v15h15v-9M9 15l1-4 9-9 3 3-9 9z',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
@@ -2512,7 +2514,7 @@ function select(id,items,value,label,names={}) {
 function logo(c) {
   return `<span class="logo ${isBuiltIn()?c.ticker:''}">${c.ticker.slice(0,3)}</span>`;
 }
-function route(key) { return '#'+key+'/'+company.ticker; }
+function route(key) { return '#'+key+(Object.hasOwn(extras,key)?'':'/'+company.ticker); }
 function companyLink(c,tab='financials') {
   return `<a class="company-link" href="#${tab}/${c.ticker}">${logo(c)}<span>${escapeHTML(tell(c.name))}<small>${c.ticker} · ${escapeHTML(tell(c.sector))}</small></span></a>`;
 }
@@ -2554,7 +2556,7 @@ function shell() {
   const r=isQuarter?interimRows(company,true)[0]:row();
   const sideKey=analysis?'financials':view;
   return `<div class="terminal"><nav class="rail" aria-label="${say('Workspace','Khu vực làm việc')}"><a href="#home" aria-label="${say('FinSight home','Trang chủ FinSight')}"><img width="36" height="45" src="./logo.svg?v=1" alt=""><small>v3.1</small></a>
-    ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${tell(t)}</a>`)}</nav>
+    ${join(Object.entries(side).flatMap(e=>e[0]==='values'?[e,['offers',extras.offers]]:[e]),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${tell(t)}</a>`)}</nav>
     <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?say('Search VN30 or tools','Tìm mã VN30 hoặc công cụ'):say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ')} <kbd>/</kbd></button>
     <a title="${tell('How it works')}" aria-label="${tell('How it works')}" href="#methodology">${icon('methodology')}</a>
     <a title="${tell('Watchlist')}" aria-label="${say('My watchlist','Danh sách theo dõi')}" href="#watchlist">${icon('watchlist')}</a>

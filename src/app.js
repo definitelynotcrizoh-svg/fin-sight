@@ -45,8 +45,8 @@ const statements = {
 };
 const companyViews = {overview:'Overview',financials:'Financials',updates:'Price & quarters',dcf:'DCF valuation',value:'Valuation',ir:'Investor Relations',research:'Research',estimates:'Estimates',news:'News',ownership:'Ownership',industry:'Industry',dividends:'Dividends',modeling:'Modeling',filings:'Filings'};
 const side = {market:'Markets',values:'Valuations',dashboard:'Dashboard',financials:'Analysis',charts:'Charting',compare:'Compare',screener:'Screener',watchlist:'Watchlist',calendar:'Calendar',sources:'Data',methodology:'Guide'};
-// Pages reached from the footers, the Guide and search. They stay out of the side menu.
-const extras = {support:'Support FinSight',offers:'Packages'};
+// Pages without company tools or a tour. The learning kit also sits in the side menu, after Valuations.
+const extras = {support:'Support FinSight',offers:'Learning kit'};
 const icons = {
   dashboard:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
   financials:'M5 3h10l4 4v14H5z M14 3v5h5 M9 17v-3m3 3v-6m3 6v-4',
@@ -54,6 +54,7 @@ const icons = {
   screener:'M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11M9 4v4h4V4zM15 10v4h4v-4zM6 16v4h4v-4z',
   watchlist:'M5 3h14v18l-7-5-7 5z',calendar:'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h1m4 0h1',
   market:'M2 12h5l3-8 4 16 3-8h5',values:'M12 3v18M7 21h10M5 7h14M5 7l-3 7h6zM19 7l-3 7h6z',sources:'M4 5Q12 0 20 5V19Q12 24 4 19zM4 5Q12 10 20 5M4 12Q12 17 20 12',
+  offers:'M12 6q-4-3-9-2v14q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v14',
   methodology:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.01',
   search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',notes:'M13 5H4v15h15v-9M9 15l1-4 9-9 3 3-9 9z',
   download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',arrow:'M5 5v7q0 3 3 3h11m-4-4 4 4-4 4'
@@ -113,7 +114,7 @@ function select(id,items,value,label,names={}) {
 function logo(c) {
   return `<span class="logo ${isBuiltIn()?c.ticker:''}">${c.ticker.slice(0,3)}</span>`;
 }
-function route(key) { return '#'+key+'/'+company.ticker; }
+function route(key) { return '#'+key+(Object.hasOwn(extras,key)?'':'/'+company.ticker); }
 function companyLink(c,tab='financials') {
   return `<a class="company-link" href="#${tab}/${c.ticker}">${logo(c)}<span>${escapeHTML(tell(c.name))}<small>${c.ticker} · ${escapeHTML(tell(c.sector))}</small></span></a>`;
 }
@@ -155,7 +156,7 @@ function shell() {
   const r=isQuarter?interimRows(company,true)[0]:row();
   const sideKey=analysis?'financials':view;
   return `<div class="terminal"><nav class="rail" aria-label="${say('Workspace','Khu vực làm việc')}"><a href="#home" aria-label="${say('FinSight home','Trang chủ FinSight')}"><img width="36" height="45" src="./logo.svg?v=1" alt=""><small>v3.1</small></a>
-    ${join(Object.entries(side),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${tell(t)}</a>`)}</nav>
+    ${join(Object.entries(side).flatMap(e=>e[0]==='values'?[e,['offers',extras.offers]]:[e]),([k,t])=>`<a href="${route(k)}" class="${sideKey===k?'active':''}">${icon(k)}${tell(t)}</a>`)}</nav>
     <main><header class="bar"><button id="search">${icon('search')} ${isBuiltIn()?say('Search VN30 or tools','Tìm mã VN30 hoặc công cụ'):say('Search companies or tools','Tìm doanh nghiệp hoặc công cụ')} <kbd>/</kbd></button>
     <a title="${tell('How it works')}" aria-label="${tell('How it works')}" href="#methodology">${icon('methodology')}</a>
     <a title="${tell('Watchlist')}" aria-label="${say('My watchlist','Danh sách theo dõi')}" href="#watchlist">${icon('watchlist')}</a>
