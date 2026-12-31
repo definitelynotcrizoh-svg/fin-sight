@@ -6,7 +6,7 @@ export const supportQR='support-qr.png';
 export const supportName='LAM HOANG LONG';
 // The learning kit is on sale while this is true. Set it to false to show it as coming soon.
 export const kitReady=true;
-export const kitPrice=99000;
+export const kitPrice=49000;
 
 const instagram='https://ig.me/m/finsight_ai_fsa';
 const dong=n=>say(n.toLocaleString('en-US')+' VND',n.toLocaleString('vi-VN')+' đồng');
