@@ -94,6 +94,8 @@ Share links as `?utm_source=ig&utm_campaign=ep5` before the `#` to see which pos
 - `kitReady`: `true` puts the learning kit on sale, with the payment code and steps on the packages page. `false` shows it as coming soon.
 - `kitPrice`: the kit's price in dong.
 
+`kit-preview/` holds pictures of a few real pages from the kit. They are public. Remake them when the kit changes, and never add the kit's own files here.
+
 The site cannot take payments or lock pages. Orders are handled by hand on Instagram.
 
 ## Opening page

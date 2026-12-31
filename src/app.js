@@ -1,6 +1,6 @@
 import { cashGap, startingPoint } from './valuation.js';
 import { endTour, modelStops, refreshTour, startTour, tourOpen, tourSteps } from './tour.js';
-import { offerLinks, offersPage, supportPage } from './offers.js';
+import { kitPeek, offerLinks, offersPage, supportPage } from './offers.js';
 import { countAction, countPage, refuseStats, statsCode, statsPath, statsRefused } from './stats.js';
 import { plainBank, plainDCF } from './plain.js';
 import { boardCSV, sortBoard, valuationBoard } from './board.js';
@@ -502,6 +502,12 @@ function modal(html) {
   dialog.showModal();
   dialogMotion(dialog);
 }
+// The kit's pictures share one dialog. Moving between them keeps it open and keeps the keyboard's place.
+function peek(index,step) {
+  if(!dialog.open||!dialog.querySelector('.peek'))return modal(kitPeek(index));
+  dialog.querySelector('.peek').outerHTML=kitPeek(index);
+  dialog.querySelectorAll('.peek-move button')[step].focus({preventScroll:true});
+}
 function audit(k,y) {
   const r=analyze(company,y), calc=formulas[k];
   const inputs={
@@ -695,6 +701,8 @@ document.addEventListener('click',e=>{
   }
   if(d.language)return switchLanguage(d.language);
   if('close'in d)return dialog.close();
+  if(d.jump)return glideTo(document.getElementById(d.jump).getBoundingClientRect().top+scrollY-84);
+  if(d.peek)return peek(Number(d.peek),d.peek>+(dialog.querySelector('.peek')?.dataset.at??0)?1:0);
   if(d.tour)return openTour(d.tour);
   if(d.count){
     if(refuseStats(d.count==='off')){render();root.querySelector('[data-count]')?.focus({preventScroll:true});}
@@ -804,6 +812,8 @@ document.addEventListener('change',async({target:el})=>{
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='query')return document.querySelector('#results a')?.click();
+  const shown=dialog.open&&dialog.querySelector('.peek');
+  if(shown&&(e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.target.matches('.peek-view')){const step=e.key==='ArrowRight'?1:0;return peek(+shown.dataset.at+(step||-1),step);}
   if(e.target.matches('input,select,textarea')||dialog.open||tourOpen())return;
   if(e.key==='/'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k')){e.preventDefault();search();}
 });

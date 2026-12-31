@@ -11,6 +11,7 @@ http.createServer(async (request, response) => {
     const pathname = new URL(request.url, 'http://localhost').pathname;
     const file = pathname === '/' ? 'index.html' : pathname.slice(1);
     if (!['index.html', 'styles.css', 'home.css', 'favicon.svg', 'logo.svg', 'bundle.js', 'garden.jpg', 'preview.jpg', 'skyline.svg', 'support-qr.png', 'support-qr.jpg', 'support-qr.svg'].includes(file)
+        && !/^kit-preview\/[a-z0-9-]+\.jpg$/.test(file)
         && !/^(src|data|vendor|fonts)\/[a-zA-Z0-9_.-]+\.(js|json|woff2)$/.test(file)) {
       response.writeHead(404).end('Not found'); return;
     }
